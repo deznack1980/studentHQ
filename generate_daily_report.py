@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from prediction_ledger import record_predictions
+
 # ── Config ────────────────────────────────────────────────────────────────────
 DB_FILE           = "sports_intelligence.db"
 FEATURES_CSV      = "mlb_features.csv"
@@ -235,6 +237,9 @@ def build_live_picks(live_games: pd.DataFrame, team_stats: dict,
             "Confidence Score":   conf_score,
             "Recommendation":     get_recommendation(edge, validation_passes),
             "Data Source":        "LIVE",
+            "_event_id":          row["event_id"],
+            "_home_team":         full_home,
+            "_away_team":         full_away,
         })
 
     return pd.DataFrame(rows).sort_values("Edge", ascending=False).reset_index(drop=True)
@@ -288,7 +293,38 @@ def main():
     if not live.empty:
         print(f"  Live games from DB: {len(live)}")
         picks = build_live_picks(live, team_stats, validation_passes)
+        ledger_rows = []
+        for _, pick_row in picks.iterrows():
+            ledger_rows.append({
+                "event_id": pick_row["_event_id"],
+                "snapshot_time": datetime.utcnow().isoformat() + "Z",
+                "sport": "baseball_mlb",
+                "commence_time": pick_row["Game Time (UTC)"],
+                "home_team": pick_row["_home_team"],
+                "away_team": pick_row["_away_team"],
+                "market": "h2h",
+                "selection": (
+                    pick_row["_home_team"]
+                    if pick_row["Pick"] == MLB_TEAM_MAP.get(pick_row["_home_team"], pick_row["_home_team"])
+                    else pick_row["_away_team"]
+                ),
+                "point": None,
+                "odds": int(pick_row["Pick Odds"]),
+                "bookmaker": "best-available",
+                "model_probability": float(pick_row["Model Probability"]),
+                "market_probability": float(pick_row["Market Probability"]),
+                "edge_pct": float(pick_row["Edge"]) * 100,
+                "signal_tier": str(pick_row["Recommendation"]),
+            })
+        new_count, repeat_count = record_predictions(
+            DB_FILE,
+            ledger_rows,
+            model_name="mlb-edge-model",
+            model_version="frozen-v1",
+        )
+        picks = picks.drop(columns=["_event_id", "_home_team", "_away_team"])
         print(f"  Picks generated: {len(picks)}")
+        print(f"  Prediction ledger: {new_count} new, {repeat_count} repeats")
     else:
         print(f"  No live games found — using historical top-{TOP_FALLBACK} from edge_analysis.csv")
         picks = build_fallback_picks(validation_passes)
