@@ -271,3 +271,37 @@ BET_SIZE             = 100
 ```
 
 These constants are frozen pending a positive walk-forward validation result. Any change to these values requires re-running the full walk-forward validation before drawing conclusions.
+
+
+---
+
+## Sprint 1 — Canonical Prediction Ledger
+
+The development branch `sportsmodel-pro/sprint-1-ledger` adds an additive SQLite
+ledger for paper-only tracking:
+
+- `events` stores one normalized event and its provider ID.
+- `model_versions` separates scanner signals from MLB model predictions.
+- `predictions` keeps one canonical entry per event/model/market/selection/line.
+  Later scans increment `observation_count` instead of creating duplicate picks.
+- `results` stores final scores retrieved from The Odds API.
+- `settlements` grades moneylines, spreads, totals, and pushes exactly once.
+
+The original `line_snapshots` table remains the full line-movement history. Existing
+tables are not deleted or rewritten.
+
+### Run and verify
+
+```bash
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python main.py
+python settle_predictions.py --days-from 3
+```
+
+`daily_run.py` now runs settlement automatically. Re-running settlement is safe:
+the same prediction cannot receive duplicate settlement rows.
+
+Daily reporting no longer substitutes historical games when no live games are
+available. It removes a stale `daily_report.csv` rather than presenting old picks
+as current.
