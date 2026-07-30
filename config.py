@@ -39,6 +39,12 @@ class AppConfig:
     log_file: str
 
 
+def _clean_api_key(value: str | None) -> str:
+    if value is None:
+        return ""
+    return value.strip().strip('"').strip("'")
+
+
 def load_config(config_file: str = "config.yaml") -> AppConfig:
     try:
         with open(config_file, "r", encoding="utf-8") as f:
@@ -46,7 +52,7 @@ def load_config(config_file: str = "config.yaml") -> AppConfig:
     except FileNotFoundError as exc:
         raise FileNotFoundError(f"Missing config file: {config_file}") from exc
 
-    api_key = os.environ.get("ODDS_API_KEY")
+    api_key = _clean_api_key(os.environ.get("ODDS_API_KEY"))
     if not api_key:
         raise ValueError("ODDS_API_KEY environment variable not set.")
 
