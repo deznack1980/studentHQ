@@ -43,6 +43,7 @@ log = logging.getLogger("daily_run")
 # ── Pipeline definition ───────────────────────────────────────────────────────
 # Each entry: (label, script, stop_on_failure)
 PIPELINE = [
+    ("Settle tracked picks",    "settle_predictions.py",       False),
     ("Build MLB features",     "build_mlb_features.py",     True),
     ("Generate picks",         "mlb_pick_engine.py",         True),
     ("Backtest",               "backtest_mlb.py",            True),
