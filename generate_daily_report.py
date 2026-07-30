@@ -326,11 +326,15 @@ def main():
         print(f"  Picks generated: {len(picks)}")
         print(f"  Prediction ledger: {new_count} new, {repeat_count} repeats")
     else:
-        print(f"  No live games found — using historical top-{TOP_FALLBACK} from edge_analysis.csv")
-        picks = build_fallback_picks(validation_passes)
+        print("  No live games found — no current report will be published.")
+        picks = pd.DataFrame()
 
     if picks.empty:
-        print("  [ERROR] No data available for daily report.")
+        stale_report = Path(OUTPUT_CSV)
+        if stale_report.exists():
+            stale_report.unlink()
+            print(f"  Removed stale report: {OUTPUT_CSV}")
+        print("  No current picks available.")
         return
 
     # Save
