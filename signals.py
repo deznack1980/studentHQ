@@ -291,6 +291,7 @@ def build_best_line_rows_for_game(game: dict, sport: str, cfg: AppConfig) -> Lis
                             "snapshot_time": snapshot_time,
                             "sport": sport,
                             "event_id": event_id,
+                            "provider_event_id": game.get("id"),
                             "commence_time": commence_time,
                             "home_team": home_team,
                             "away_team": away_team,
