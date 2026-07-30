@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from typing import Iterable, Mapping, Optional
 
@@ -21,7 +22,7 @@ def _stable_id(*parts: object) -> str:
 
 def init_prediction_ledger(db_file: str) -> None:
     """Create the additive Sprint 1 schema without changing legacy tables."""
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn, conn:
         conn.executescript(
             """
             PRAGMA foreign_keys = ON;
@@ -123,7 +124,7 @@ def record_predictions(
     observed = 0
     model_version_id = _stable_id(model_name, model_version)
 
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn, conn:
         conn.execute("PRAGMA foreign_keys = ON")
         now = _utc_now()
         conn.execute(
@@ -266,7 +267,7 @@ def settle_completed_event(
     now = _utc_now()
     settled = 0
 
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn, conn:
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON")
         event = conn.execute(
