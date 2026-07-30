@@ -1,5 +1,6 @@
 import sqlite3
 import tempfile
+from contextlib import closing
 import unittest
 from pathlib import Path
 
@@ -45,7 +46,7 @@ class PredictionLedgerTests(unittest.TestCase):
         init_prediction_ledger(self.db)
         self.assertEqual(record_predictions(self.db, [_row()]), (1, 0))
         self.assertEqual(record_predictions(self.db, [_row()]), (0, 1))
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             count, observations = conn.execute(
                 "SELECT COUNT(*), MAX(observation_count) FROM predictions"
             ).fetchone()
@@ -56,7 +57,7 @@ class PredictionLedgerTests(unittest.TestCase):
         record_predictions(self.db, [_row()])
         self.assertEqual(settle_completed_event(self.db, "event-1", 5, 3), 1)
         self.assertEqual(settle_completed_event(self.db, "event-1", 5, 3), 0)
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             result, pnl = conn.execute(
                 "SELECT result, pnl_units FROM settlements"
             ).fetchone()
