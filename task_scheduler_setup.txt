@@ -1,0 +1,155 @@
+SportsModel — Windows Task Scheduler Setup
+==========================================
+
+Run these commands in PowerShell or Command Prompt as Administrator.
+Replace the paths and Python executable as needed for your machine.
+
+IMPORTANT: Set ODDS_API_KEY as a System environment variable first so
+all scheduled tasks can read it (see Step 0 below).
+
+
+STEP 0: Set ODDS_API_KEY as a persistent system environment variable
+--------------------------------------------------------------------
+Run in PowerShell (as Administrator):
+
+  [System.Environment]::SetEnvironmentVariable(
+      "ODDS_API_KEY",
+      "6a13fd68edbbe3e6fb715253fd125d39",
+      [System.EnvironmentVariableTarget]::Machine
+  )
+
+Verify:
+  [System.Environment]::GetEnvironmentVariable("ODDS_API_KEY", "Machine")
+
+
+STEP 1: Find your Python executable path
+-----------------------------------------
+Run in PowerShell:
+
+  (Get-Command python).Source
+
+Example output: C:\Users\dezna\AppData\Local\Programs\Python\Python314\python.exe
+
+Use that path below in the /tr argument. The examples below use:
+  PYTHON = C:\Users\dezna\AppData\Local\Programs\Python\Python314\python.exe
+  DIR    = C:\Dev\SportsModel
+
+
+STEP 2: Create the three scheduled tasks
+------------------------------------------
+
+-- 6:00 AM (Morning — full pipeline + alert) --
+
+schtasks /create ^
+  /tn "SportsModel-6AM" ^
+  /tr "\"C:\Users\dezna\AppData\Local\Programs\Python\Python314\python.exe\" \"C:\Dev\SportsModel\daily_run.py\" --fetch-odds" ^
+  /sc daily ^
+  /st 06:00 ^
+  /ru SYSTEM ^
+  /f
+
+-- 12:00 PM (Midday — odds refresh + report) --
+
+schtasks /create ^
+  /tn "SportsModel-12PM" ^
+  /tr "\"C:\Users\dezna\AppData\Local\Programs\Python\Python314\python.exe\" \"C:\Dev\SportsModel\daily_run.py\" --fetch-odds" ^
+  /sc daily ^
+  /st 12:00 ^
+  /ru SYSTEM ^
+  /f
+
+-- 3:00 PM (Afternoon — report + alert, no new odds fetch) --
+
+schtasks /create ^
+  /tn "SportsModel-3PM" ^
+  /tr "\"C:\Users\dezna\AppData\Local\Programs\Python\Python314\python.exe\" \"C:\Dev\SportsModel\daily_run.py\" --report-only" ^
+  /sc daily ^
+  /st 15:00 ^
+  /ru SYSTEM ^
+  /f
+
+
+STEP 3: Verify tasks were created
+-----------------------------------
+
+  schtasks /query /tn "SportsModel-6AM"
+  schtasks /query /tn "SportsModel-12PM"
+  schtasks /query /tn "SportsModel-3PM"
+
+
+STEP 4: Test a task manually
+------------------------------
+
+  schtasks /run /tn "SportsModel-6AM"
+
+Check output in:
+  C:\Dev\SportsModel\logs\
+  C:\Dev\SportsModel\daily_reports\
+  C:\Dev\SportsModel\alerts\
+
+
+STEP 5: Delete tasks (if needed)
+----------------------------------
+
+  schtasks /delete /tn "SportsModel-6AM"  /f
+  schtasks /delete /tn "SportsModel-12PM" /f
+  schtasks /delete /tn "SportsModel-3PM"  /f
+
+
+ALTERNATIVE: PowerShell New-ScheduledTask (more control)
+----------------------------------------------------------
+Run in PowerShell as Administrator:
+
+  $python  = "C:\Users\dezna\AppData\Local\Programs\Python\Python314\python.exe"
+  $script  = "C:\Dev\SportsModel\daily_run.py"
+  $action6 = New-ScheduledTaskAction -Execute $python -Argument "`"$script`" --fetch-odds"
+  $action12= New-ScheduledTaskAction -Execute $python -Argument "`"$script`" --fetch-odds"
+  $action3 = New-ScheduledTaskAction -Execute $python -Argument "`"$script`" --report-only"
+
+  $t6  = New-ScheduledTaskTrigger -Daily -At "06:00AM"
+  $t12 = New-ScheduledTaskTrigger -Daily -At "12:00PM"
+  $t3  = New-ScheduledTaskTrigger -Daily -At "03:00PM"
+
+  $settings = New-ScheduledTaskSettingsSet `
+      -ExecutionTimeLimit (New-TimeSpan -Minutes 30) `
+      -StartWhenAvailable `
+      -WakeToRun
+
+  Register-ScheduledTask -TaskName "SportsModel-6AM"  -Action $action6  -Trigger $t6  -Settings $settings -RunLevel Highest -Force
+  Register-ScheduledTask -TaskName "SportsModel-12PM" -Action $action12 -Trigger $t12 -Settings $settings -RunLevel Highest -Force
+  Register-ScheduledTask -TaskName "SportsModel-3PM"  -Action $action3  -Trigger $t3  -Settings $settings -RunLevel Highest -Force
+
+
+NOTES
+------
+- /ru SYSTEM runs as the SYSTEM account which has access to machine-level env vars.
+  Alternatively use /ru "your_username" and add /rp for password — but SYSTEM avoids
+  password prompts and handles reboots cleanly.
+
+- If the script needs internet access but a VPN blocks it, set the task to run
+  "Only when the following network connection is available" in Task Scheduler GUI
+  (Advanced conditions tab).
+
+- API quota: The Odds API free tier allows ~500 requests/month. Running --fetch-odds
+  twice daily uses ~60 requests/month for MLB only. Monitor quota at:
+  https://the-odds-api.com/account/
+
+- Log rotation: logs/ accumulates one file per day indefinitely. Archive or delete
+  logs older than 30 days periodically.
+
+
+TROUBLESHOOTING
+----------------
+Task runs but nothing happens:
+  - Check that ODDS_API_KEY is set as a Machine (not User) environment variable
+  - Verify Python path with: schtasks /query /tn "SportsModel-6AM" /fo LIST /v
+  - Check logs/daily_run_YYYY-MM-DD.log for error output
+
+Email not sending:
+  - Verify Gmail App Password (not your account password)
+  - Confirm 2FA is enabled on the Gmail account
+  - Check alerts/ directory — alert text is always saved even if email fails
+
+Task shows "Last Run Result: 0x1":
+  - Exit code 1 means a critical pipeline step failed (build or pick engine)
+  - Check the log file for the FAIL line and the stderr output below it

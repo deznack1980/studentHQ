@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+API_KEY.txt
+Openai API Keys.txt
+*API*Key*.txt
+*api*key*.txt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Generated reports and data
+daily_reports/
+alerts/
+*.csv
+*.xlsx
+
+# Editor/system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

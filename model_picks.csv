@@ -1,0 +1,523 @@
+timestamp,sport,game,bet_team,sportsbook,odds,edge_percent
+2026-03-05 11:05:21.764539,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,FanDuel,-405,80.2
+2026-03-05 11:05:21.765247,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,DraftKings,-395,79.8
+2026-03-05 11:05:21.765771,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,LowVig.ag,-380,79.17
+2026-03-05 11:05:21.766110,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,BetOnline.ag,-385,79.38
+2026-03-05 11:05:21.766469,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,BetMGM,-400,80.0
+2026-03-05 11:05:21.766966,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,BetRivers,-400,80.0
+2026-03-05 11:05:21.767286,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,BetUS,-385,79.38
+2026-03-05 11:05:21.767645,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,MyBookie.ag,-400,80.0
+2026-03-05 11:05:21.767975,basketball_nba,Orlando Magic vs Dallas Mavericks,Orlando Magic,Bovada,-420,80.77
+2026-03-05 11:05:21.768210,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,DraftKings,-175,63.64
+2026-03-05 11:05:21.768664,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,BetOnline.ag,-170,62.96
+2026-03-05 11:05:21.768985,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,LowVig.ag,-170,62.96
+2026-03-05 11:05:21.769446,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,FanDuel,-180,64.29
+2026-03-05 11:05:21.769720,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,BetMGM,-185,64.91
+2026-03-05 11:05:21.769974,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,BetUS,-170,62.96
+2026-03-05 11:05:21.770199,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,MyBookie.ag,-185,64.91
+2026-03-05 11:05:21.770529,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,Bovada,-175,63.64
+2026-03-05 11:05:21.770838,basketball_nba,Washington Wizards vs Utah Jazz,Washington Wizards,BetRivers,-175,63.64
+2026-03-05 11:05:21.771197,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,FanDuel,-800,88.89
+2026-03-05 11:05:21.771475,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,DraftKings,-800,88.89
+2026-03-05 11:05:21.771940,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,BetOnline.ag,-800,88.89
+2026-03-05 11:05:21.772247,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,LowVig.ag,-786,88.71
+2026-03-05 11:05:21.772770,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,BetMGM,-800,88.89
+2026-03-05 11:05:21.773134,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,BetRivers,-835,89.3
+2026-03-05 11:05:21.773366,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,BetUS,-800,88.89
+2026-03-05 11:05:21.773605,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,MyBookie.ag,-841,89.37
+2026-03-05 11:05:21.774018,basketball_nba,Miami Heat vs Brooklyn Nets,Miami Heat,Bovada,-850,89.47
+2026-03-05 11:05:21.774449,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,FanDuel,-355,78.02
+2026-03-05 11:05:21.774719,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,DraftKings,-380,79.17
+2026-03-05 11:05:21.774950,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,BetOnline.ag,-370,78.72
+2026-03-05 11:05:21.775167,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,LowVig.ag,-366,78.54
+2026-03-05 11:05:21.775464,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,BetMGM,-375,78.95
+2026-03-05 11:05:21.775798,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,BetUS,-370,78.72
+2026-03-05 11:05:21.776164,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,BetRivers,-400,80.0
+2026-03-05 11:05:21.776387,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,MyBookie.ag,-377,79.04
+2026-03-05 11:05:21.776577,basketball_nba,Houston Rockets vs Golden State Warriors,Houston Rockets,Bovada,-380,79.17
+2026-03-05 11:05:21.776771,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,FanDuel,-156,60.94
+2026-03-05 11:05:21.776997,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,DraftKings,-155,60.78
+2026-03-05 11:05:21.777253,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,BetOnline.ag,-160,61.54
+2026-03-05 11:05:21.777630,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,LowVig.ag,-160,61.54
+2026-03-05 11:05:21.777990,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,BetMGM,-165,62.26
+2026-03-05 11:05:21.778381,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,BetRivers,-162,61.83
+2026-03-05 11:05:21.778744,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,BetUS,-160,61.54
+2026-03-05 11:05:21.779092,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,MyBookie.ag,-167,62.55
+2026-03-05 11:05:21.779672,basketball_nba,San Antonio Spurs vs Detroit Pistons,San Antonio Spurs,Bovada,-160,61.54
+2026-03-05 11:05:21.780238,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,FanDuel,-200,66.67
+2026-03-05 11:05:21.780732,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,DraftKings,-218,68.55
+2026-03-05 11:05:21.781285,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,LowVig.ag,-204,67.11
+2026-03-05 11:05:21.781794,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,BetOnline.ag,-205,67.21
+2026-03-05 11:05:21.782300,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,BetMGM,-210,67.74
+2026-03-05 11:05:21.782797,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,BetRivers,-200,66.67
+2026-03-05 11:05:21.783241,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,BetUS,-200,66.67
+2026-03-05 11:05:21.784182,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,MyBookie.ag,-196,66.22
+2026-03-05 11:05:21.784789,basketball_nba,Minnesota Timberwolves vs Toronto Raptors,Minnesota Timberwolves,Bovada,-200,66.67
+2026-03-05 11:05:21.785293,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,FanDuel,-500,83.33
+2026-03-05 11:05:21.785605,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,DraftKings,-535,84.25
+2026-03-05 11:05:21.785894,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,LowVig.ag,-503,83.42
+2026-03-05 11:05:21.786095,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,BetOnline.ag,-510,83.61
+2026-03-05 11:05:21.786386,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,BetMGM,-550,84.62
+2026-03-05 11:05:21.786743,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,BetRivers,-480,82.76
+2026-03-05 11:05:21.786946,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,BetUS,-510,83.61
+2026-03-05 11:05:21.787182,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,MyBookie.ag,-556,84.76
+2026-03-05 11:05:21.787385,basketball_nba,Phoenix Suns vs Chicago Bulls,Phoenix Suns,Bovada,-525,84.0
+2026-03-05 11:05:21.787578,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,FanDuel,-196,66.22
+2026-03-05 11:05:21.787771,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,DraftKings,-198,66.44
+2026-03-05 11:05:21.787987,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,LowVig.ag,-185,64.91
+2026-03-05 11:05:21.788177,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,BetOnline.ag,-185,64.91
+2026-03-05 11:05:21.788365,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,BetMGM,-200,66.67
+2026-03-05 11:05:21.788658,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,BetRivers,-205,67.21
+2026-03-05 11:05:21.789058,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,BetUS,-185,64.91
+2026-03-05 11:05:21.789410,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,MyBookie.ag,-196,66.22
+2026-03-05 11:05:21.789672,basketball_nba,Denver Nuggets vs Los Angeles Lakers,Denver Nuggets,Bovada,-185,64.91
+2026-03-05 11:05:21.790163,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,FanDuel,-200,66.67
+2026-03-05 11:05:21.790454,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,DraftKings,-218,68.55
+2026-03-05 11:05:21.790689,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,LowVig.ag,-209,67.64
+2026-03-05 11:05:21.790915,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,BetOnline.ag,-210,67.74
+2026-03-05 11:05:21.791136,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,BetMGM,-210,67.74
+2026-03-05 11:05:21.791374,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,BetRivers,-225,69.23
+2026-03-05 11:05:21.791613,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,BetUS,-210,67.74
+2026-03-05 11:05:21.791827,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,MyBookie.ag,-204,67.11
+2026-03-05 11:05:21.792013,basketball_nba,Sacramento Kings vs New Orleans Pelicans,New Orleans Pelicans,Bovada,-220,68.75
+2026-03-05 11:05:21.792198,basketball_nba,Boston Celtics vs Dallas Mavericks,Boston Celtics,FanDuel,-1000,90.91
+2026-03-05 11:05:21.792448,basketball_nba,Boston Celtics vs Dallas Mavericks,Boston Celtics,BetRivers,-1115,91.77
+2026-03-05 11:05:21.792658,basketball_nba,Boston Celtics vs Dallas Mavericks,Boston Celtics,DraftKings,-1050,91.3
+2026-03-05 11:05:22.377200,basketball_ncaab,Southern Illinois Salukis vs Drake Bulldogs,Southern Illinois Salukis,BetOnline.ag,-215,68.25
+2026-03-05 11:05:22.377929,basketball_ncaab,Southern Illinois Salukis vs Drake Bulldogs,Southern Illinois Salukis,LowVig.ag,-215,68.25
+2026-03-05 11:05:22.378469,basketball_ncaab,Southern Illinois Salukis vs Drake Bulldogs,Southern Illinois Salukis,FanDuel,-205,67.21
+2026-03-05 11:05:22.378915,basketball_ncaab,Southern Illinois Salukis vs Drake Bulldogs,Southern Illinois Salukis,BetRivers,-225,69.23
+2026-03-05 11:05:22.379292,basketball_ncaab,Southern Illinois Salukis vs Drake Bulldogs,Southern Illinois Salukis,Bovada,-200,66.67
+2026-03-05 11:05:22.379767,basketball_ncaab,Southern Illinois Salukis vs Drake Bulldogs,Southern Illinois Salukis,DraftKings,-225,69.23
+2026-03-05 11:05:22.380063,basketball_ncaab,Southern Illinois Salukis vs Drake Bulldogs,Southern Illinois Salukis,BetMGM,-210,67.74
+2026-03-05 11:05:22.380336,basketball_ncaab,Southern Illinois Salukis vs Drake Bulldogs,Southern Illinois Salukis,BetUS,-215,68.25
+2026-03-05 11:05:22.380663,basketball_ncaab,North Carolina Central Eagles vs South Carolina St Bulldogs,North Carolina Central Eagles,FanDuel,-330,76.74
+2026-03-05 11:05:22.381100,basketball_ncaab,North Carolina Central Eagles vs South Carolina St Bulldogs,North Carolina Central Eagles,DraftKings,-345,77.53
+2026-03-05 11:05:22.381394,basketball_ncaab,North Carolina Central Eagles vs South Carolina St Bulldogs,North Carolina Central Eagles,BetMGM,-325,76.47
+2026-03-05 11:05:22.381796,basketball_ncaab,North Carolina Central Eagles vs South Carolina St Bulldogs,North Carolina Central Eagles,BetRivers,-375,78.95
+2026-03-05 11:05:22.382077,basketball_ncaab,North Carolina Central Eagles vs South Carolina St Bulldogs,North Carolina Central Eagles,Bovada,-350,77.78
+2026-03-05 11:05:22.382492,basketball_ncaab,Iona Gaels vs Sacred Heart Pioneers,Iona Gaels,BetOnline.ag,-180,64.29
+2026-03-05 11:05:22.382776,basketball_ncaab,Iona Gaels vs Sacred Heart Pioneers,Iona Gaels,LowVig.ag,-180,64.29
+2026-03-05 11:05:22.383036,basketball_ncaab,Iona Gaels vs Sacred Heart Pioneers,Iona Gaels,FanDuel,-172,63.24
+2026-03-05 11:05:22.383334,basketball_ncaab,Iona Gaels vs Sacred Heart Pioneers,Iona Gaels,BetRivers,-205,67.21
+2026-03-05 11:05:22.383702,basketball_ncaab,Iona Gaels vs Sacred Heart Pioneers,Iona Gaels,Bovada,-180,64.29
+2026-03-05 11:05:22.384274,basketball_ncaab,Iona Gaels vs Sacred Heart Pioneers,Iona Gaels,BetMGM,-190,65.52
+2026-03-05 11:05:22.384871,basketball_ncaab,Iona Gaels vs Sacred Heart Pioneers,Iona Gaels,BetUS,-180,64.29
+2026-03-05 11:05:22.385248,basketball_ncaab,Southern Miss Golden Eagles vs James Madison Dukes,James Madison Dukes,DraftKings,-120,54.55
+2026-03-05 11:05:22.385505,basketball_ncaab,Southern Miss Golden Eagles vs James Madison Dukes,James Madison Dukes,BetMGM,-118,54.13
+2026-03-05 11:05:22.385740,basketball_ncaab,Southern Miss Golden Eagles vs James Madison Dukes,James Madison Dukes,FanDuel,-122,54.95
+2026-03-05 11:05:22.386065,basketball_ncaab,Southern Miss Golden Eagles vs James Madison Dukes,James Madison Dukes,BetOnline.ag,-120,54.55
+2026-03-05 11:05:22.386315,basketball_ncaab,Southern Miss Golden Eagles vs James Madison Dukes,James Madison Dukes,LowVig.ag,-120,54.55
+2026-03-05 11:05:22.386699,basketball_ncaab,Southern Miss Golden Eagles vs James Madison Dukes,James Madison Dukes,BetRivers,-121,54.75
+2026-03-05 11:05:22.387007,basketball_ncaab,Southern Miss Golden Eagles vs James Madison Dukes,James Madison Dukes,Bovada,-125,55.56
+2026-03-05 11:05:22.387255,basketball_ncaab,Southern Miss Golden Eagles vs James Madison Dukes,James Madison Dukes,BetUS,-120,54.55
+2026-03-05 11:05:22.387542,basketball_ncaab,Boston Univ. Terriers vs American Eagles,Boston Univ. Terriers,BetOnline.ag,-127,55.95
+2026-03-05 11:05:22.387777,basketball_ncaab,Boston Univ. Terriers vs American Eagles,Boston Univ. Terriers,LowVig.ag,-127,55.95
+2026-03-05 11:05:22.388106,basketball_ncaab,Boston Univ. Terriers vs American Eagles,Boston Univ. Terriers,DraftKings,-125,55.56
+2026-03-05 11:05:22.388375,basketball_ncaab,Boston Univ. Terriers vs American Eagles,Boston Univ. Terriers,BetMGM,-125,55.56
+2026-03-05 11:05:22.388959,basketball_ncaab,Boston Univ. Terriers vs American Eagles,Boston Univ. Terriers,BetRivers,-132,56.9
+2026-03-05 11:05:22.389241,basketball_ncaab,Boston Univ. Terriers vs American Eagles,Boston Univ. Terriers,Bovada,-130,56.52
+2026-03-05 11:05:22.389672,basketball_ncaab,Boston Univ. Terriers vs American Eagles,Boston Univ. Terriers,FanDuel,-130,56.52
+2026-03-05 11:05:22.389926,basketball_ncaab,Navy Midshipmen vs Bucknell Bison,Navy Midshipmen,DraftKings,-1200,92.31
+2026-03-05 11:05:22.390269,basketball_ncaab,Navy Midshipmen vs Bucknell Bison,Navy Midshipmen,BetRivers,-1430,93.46
+2026-03-05 11:05:22.390541,basketball_ncaab,Navy Midshipmen vs Bucknell Bison,Navy Midshipmen,FanDuel,-2000,95.24
+2026-03-05 11:05:22.390850,basketball_ncaab,Navy Midshipmen vs Bucknell Bison,Navy Midshipmen,BetMGM,-1400,93.33
+2026-03-05 11:05:22.391077,basketball_ncaab,Colgate Raiders vs Loyola (MD) Greyhounds,Colgate Raiders,BetOnline.ag,-260,72.22
+2026-03-05 11:05:22.391381,basketball_ncaab,Colgate Raiders vs Loyola (MD) Greyhounds,Colgate Raiders,LowVig.ag,-260,72.22
+2026-03-05 11:05:22.391606,basketball_ncaab,Colgate Raiders vs Loyola (MD) Greyhounds,Colgate Raiders,BetMGM,-235,70.15
+2026-03-05 11:05:22.391911,basketball_ncaab,Colgate Raiders vs Loyola (MD) Greyhounds,Colgate Raiders,BetRivers,-265,72.6
+2026-03-05 11:05:22.392190,basketball_ncaab,Colgate Raiders vs Loyola (MD) Greyhounds,Colgate Raiders,Bovada,-260,72.22
+2026-03-05 11:05:22.392508,basketball_ncaab,Colgate Raiders vs Loyola (MD) Greyhounds,Colgate Raiders,FanDuel,-300,75.0
+2026-03-05 11:05:22.392800,basketball_ncaab,Delaware Blue Hens vs Sam Houston St Bearkats,Sam Houston St Bearkats,BetOnline.ag,-345,77.53
+2026-03-05 11:05:22.393079,basketball_ncaab,Delaware Blue Hens vs Sam Houston St Bearkats,Sam Houston St Bearkats,LowVig.ag,-345,77.53
+2026-03-05 11:05:22.393601,basketball_ncaab,Delaware Blue Hens vs Sam Houston St Bearkats,Sam Houston St Bearkats,FanDuel,-315,75.9
+2026-03-05 11:05:22.393819,basketball_ncaab,Delaware Blue Hens vs Sam Houston St Bearkats,Sam Houston St Bearkats,DraftKings,-340,77.27
+2026-03-05 11:05:22.394106,basketball_ncaab,Delaware Blue Hens vs Sam Houston St Bearkats,Sam Houston St Bearkats,BetMGM,-325,76.47
+2026-03-05 11:05:22.394329,basketball_ncaab,Delaware Blue Hens vs Sam Houston St Bearkats,Sam Houston St Bearkats,BetRivers,-335,77.01
+2026-03-05 11:05:22.394570,basketball_ncaab,Delaware Blue Hens vs Sam Houston St Bearkats,Sam Houston St Bearkats,BetUS,-310,75.61
+2026-03-05 11:05:22.394781,basketball_ncaab,Delaware Blue Hens vs Sam Houston St Bearkats,Sam Houston St Bearkats,Bovada,-300,75.0
+2026-03-05 11:05:22.395151,basketball_ncaab,Maryland-Eastern Shore Hawks vs Delaware St Hornets,Maryland-Eastern Shore Hawks,DraftKings,-245,71.01
+2026-03-05 11:05:22.395404,basketball_ncaab,Maryland-Eastern Shore Hawks vs Delaware St Hornets,Maryland-Eastern Shore Hawks,BetMGM,-225,69.23
+2026-03-05 11:05:22.395696,basketball_ncaab,Maryland-Eastern Shore Hawks vs Delaware St Hornets,Maryland-Eastern Shore Hawks,BetRivers,-250,71.43
+2026-03-05 11:05:22.395925,basketball_ncaab,Maryland-Eastern Shore Hawks vs Delaware St Hornets,Maryland-Eastern Shore Hawks,Bovada,-240,70.59
+2026-03-05 11:05:22.396201,basketball_ncaab,Maryland-Eastern Shore Hawks vs Delaware St Hornets,Maryland-Eastern Shore Hawks,FanDuel,-260,72.22
+2026-03-05 11:05:22.396426,basketball_ncaab,East Carolina Pirates vs Tulsa Golden Hurricane,Tulsa Golden Hurricane,BetOnline.ag,-500,83.33
+2026-03-05 11:05:22.396687,basketball_ncaab,East Carolina Pirates vs Tulsa Golden Hurricane,Tulsa Golden Hurricane,LowVig.ag,-500,83.33
+2026-03-05 11:05:22.396911,basketball_ncaab,East Carolina Pirates vs Tulsa Golden Hurricane,Tulsa Golden Hurricane,FanDuel,-430,81.13
+2026-03-05 11:05:22.397161,basketball_ncaab,East Carolina Pirates vs Tulsa Golden Hurricane,Tulsa Golden Hurricane,BetRivers,-530,84.13
+2026-03-05 11:05:22.397388,basketball_ncaab,East Carolina Pirates vs Tulsa Golden Hurricane,Tulsa Golden Hurricane,DraftKings,-500,83.33
+2026-03-05 11:05:22.397604,basketball_ncaab,East Carolina Pirates vs Tulsa Golden Hurricane,Tulsa Golden Hurricane,BetMGM,-475,82.61
+2026-03-05 11:05:22.397856,basketball_ncaab,East Carolina Pirates vs Tulsa Golden Hurricane,Tulsa Golden Hurricane,Bovada,-550,84.62
+2026-03-05 11:05:22.398077,basketball_ncaab,East Carolina Pirates vs Tulsa Golden Hurricane,Tulsa Golden Hurricane,BetUS,-500,83.33
+2026-03-05 11:05:22.398294,basketball_ncaab,Tenn-Martin Skyhawks vs Eastern Illinois Panthers,Tenn-Martin Skyhawks,DraftKings,-440,81.48
+2026-03-05 11:05:22.398509,basketball_ncaab,Tenn-Martin Skyhawks vs Eastern Illinois Panthers,Tenn-Martin Skyhawks,BetMGM,-475,82.61
+2026-03-05 11:05:22.398740,basketball_ncaab,Tenn-Martin Skyhawks vs Eastern Illinois Panthers,Tenn-Martin Skyhawks,BetRivers,-530,84.13
+2026-03-05 11:05:22.399001,basketball_ncaab,Tenn-Martin Skyhawks vs Eastern Illinois Panthers,Tenn-Martin Skyhawks,BetOnline.ag,-450,81.82
+2026-03-05 11:05:22.399220,basketball_ncaab,Tenn-Martin Skyhawks vs Eastern Illinois Panthers,Tenn-Martin Skyhawks,LowVig.ag,-450,81.82
+2026-03-05 11:05:22.399435,basketball_ncaab,Tenn-Martin Skyhawks vs Eastern Illinois Panthers,Tenn-Martin Skyhawks,FanDuel,-450,81.82
+2026-03-05 11:05:22.399648,basketball_ncaab,Tenn-Martin Skyhawks vs Eastern Illinois Panthers,Tenn-Martin Skyhawks,Bovada,-440,81.48
+2026-03-05 11:05:22.399858,basketball_ncaab,Tenn-Martin Skyhawks vs Eastern Illinois Panthers,Tenn-Martin Skyhawks,BetUS,-450,81.82
+2026-03-05 11:05:22.400118,basketball_ncaab,Florida Int'l Golden Panthers vs Middle Tennessee Blue Raiders,Florida Int'l Golden Panthers,BetOnline.ag,-118,54.13
+2026-03-05 11:05:22.400441,basketball_ncaab,Florida Int'l Golden Panthers vs Middle Tennessee Blue Raiders,Florida Int'l Golden Panthers,LowVig.ag,-118,54.13
+2026-03-05 11:05:22.400821,basketball_ncaab,Florida Int'l Golden Panthers vs Middle Tennessee Blue Raiders,Florida Int'l Golden Panthers,FanDuel,-120,54.55
+2026-03-05 11:05:22.401133,basketball_ncaab,Florida Int'l Golden Panthers vs Middle Tennessee Blue Raiders,Florida Int'l Golden Panthers,BetRivers,-130,56.52
+2026-03-05 11:05:22.401610,basketball_ncaab,Florida Int'l Golden Panthers vs Middle Tennessee Blue Raiders,Florida Int'l Golden Panthers,DraftKings,-122,54.95
+2026-03-05 11:05:22.402164,basketball_ncaab,Florida Int'l Golden Panthers vs Middle Tennessee Blue Raiders,Florida Int'l Golden Panthers,BetMGM,-115,53.49
+2026-03-05 11:05:22.402564,basketball_ncaab,Florida Int'l Golden Panthers vs Middle Tennessee Blue Raiders,Florida Int'l Golden Panthers,BetUS,-120,54.55
+2026-03-05 11:05:22.402906,basketball_ncaab,Florida Int'l Golden Panthers vs Middle Tennessee Blue Raiders,Florida Int'l Golden Panthers,Bovada,-120,54.55
+2026-03-05 11:05:22.403156,basketball_ncaab,Lehigh Mountain Hawks vs Holy Cross Crusaders,Lehigh Mountain Hawks,DraftKings,-270,72.97
+2026-03-05 11:05:22.403390,basketball_ncaab,Lehigh Mountain Hawks vs Holy Cross Crusaders,Lehigh Mountain Hawks,BetOnline.ag,-240,70.59
+2026-03-05 11:05:22.403789,basketball_ncaab,Lehigh Mountain Hawks vs Holy Cross Crusaders,Lehigh Mountain Hawks,LowVig.ag,-240,70.59
+2026-03-05 11:05:22.404043,basketball_ncaab,Lehigh Mountain Hawks vs Holy Cross Crusaders,Lehigh Mountain Hawks,BetRivers,-240,70.59
+2026-03-05 11:05:22.404266,basketball_ncaab,Lehigh Mountain Hawks vs Holy Cross Crusaders,Lehigh Mountain Hawks,FanDuel,-290,74.36
+2026-03-05 11:05:22.404739,basketball_ncaab,Lehigh Mountain Hawks vs Holy Cross Crusaders,Lehigh Mountain Hawks,BetMGM,-225,69.23
+2026-03-05 11:05:22.405163,basketball_ncaab,Norfolk St Spartans vs Howard Bison,Howard Bison,DraftKings,-250,71.43
+2026-03-05 11:05:22.405553,basketball_ncaab,Norfolk St Spartans vs Howard Bison,Howard Bison,BetMGM,-235,70.15
+2026-03-05 11:05:22.405930,basketball_ncaab,Norfolk St Spartans vs Howard Bison,Howard Bison,BetRivers,-225,69.23
+2026-03-05 11:05:22.406253,basketball_ncaab,Norfolk St Spartans vs Howard Bison,Howard Bison,Bovada,-230,69.7
+2026-03-05 11:05:22.406478,basketball_ncaab,Norfolk St Spartans vs Howard Bison,Howard Bison,FanDuel,-260,72.22
+2026-03-05 11:05:22.406725,basketball_ncaab,Valparaiso Beacons vs Indiana St Sycamores,Valparaiso Beacons,BetOnline.ag,-173,63.37
+2026-03-05 11:05:22.406964,basketball_ncaab,Valparaiso Beacons vs Indiana St Sycamores,Valparaiso Beacons,LowVig.ag,-173,63.37
+2026-03-05 11:05:22.407163,basketball_ncaab,Valparaiso Beacons vs Indiana St Sycamores,Valparaiso Beacons,FanDuel,-162,61.83
+2026-03-05 11:05:22.407350,basketball_ncaab,Valparaiso Beacons vs Indiana St Sycamores,Valparaiso Beacons,BetRivers,-180,64.29
+2026-03-05 11:05:22.407612,basketball_ncaab,Valparaiso Beacons vs Indiana St Sycamores,Valparaiso Beacons,DraftKings,-175,63.64
+2026-03-05 11:05:22.407852,basketball_ncaab,Valparaiso Beacons vs Indiana St Sycamores,Valparaiso Beacons,BetMGM,-170,62.96
+2026-03-05 11:05:22.408075,basketball_ncaab,Valparaiso Beacons vs Indiana St Sycamores,Valparaiso Beacons,Bovada,-170,62.96
+2026-03-05 11:05:22.408300,basketball_ncaab,Valparaiso Beacons vs Indiana St Sycamores,Valparaiso Beacons,BetUS,-175,63.64
+2026-03-05 11:05:22.408695,basketball_ncaab,Liberty Flames vs Louisiana Tech Bulldogs,Liberty Flames,BetOnline.ag,-500,83.33
+2026-03-05 11:05:22.408990,basketball_ncaab,Liberty Flames vs Louisiana Tech Bulldogs,Liberty Flames,LowVig.ag,-500,83.33
+2026-03-05 11:05:22.409273,basketball_ncaab,Liberty Flames vs Louisiana Tech Bulldogs,Liberty Flames,FanDuel,-465,82.3
+2026-03-05 11:05:22.409487,basketball_ncaab,Liberty Flames vs Louisiana Tech Bulldogs,Liberty Flames,BetRivers,-530,84.13
+2026-03-05 11:05:22.409688,basketball_ncaab,Liberty Flames vs Louisiana Tech Bulldogs,Liberty Flames,DraftKings,-470,82.46
+2026-03-05 11:05:22.409887,basketball_ncaab,Liberty Flames vs Louisiana Tech Bulldogs,Liberty Flames,BetMGM,-500,83.33
+2026-03-05 11:05:22.410083,basketball_ncaab,Liberty Flames vs Louisiana Tech Bulldogs,Liberty Flames,Bovada,-490,83.05
+2026-03-05 11:05:22.410276,basketball_ncaab,Liberty Flames vs Louisiana Tech Bulldogs,Liberty Flames,BetUS,-450,81.82
+2026-03-05 11:05:22.410505,basketball_ncaab,North Dakota St Bison vs Oral Roberts Golden Eagles,North Dakota St Bison,DraftKings,-800,88.89
+2026-03-05 11:05:22.410724,basketball_ncaab,North Dakota St Bison vs Oral Roberts Golden Eagles,North Dakota St Bison,BetMGM,-800,88.89
+2026-03-05 11:05:22.410920,basketball_ncaab,North Dakota St Bison vs Oral Roberts Golden Eagles,North Dakota St Bison,FanDuel,-780,88.64
+2026-03-05 11:05:22.411156,basketball_ncaab,North Dakota St Bison vs Oral Roberts Golden Eagles,North Dakota St Bison,BetOnline.ag,-750,88.24
+2026-03-05 11:05:22.411385,basketball_ncaab,North Dakota St Bison vs Oral Roberts Golden Eagles,North Dakota St Bison,LowVig.ag,-750,88.24
+2026-03-05 11:05:22.411594,basketball_ncaab,North Dakota St Bison vs Oral Roberts Golden Eagles,North Dakota St Bison,Bovada,-700,87.5
+2026-03-05 11:05:22.411864,basketball_ncaab,North Dakota St Bison vs Oral Roberts Golden Eagles,North Dakota St Bison,BetRivers,-670,87.01
+2026-03-05 11:05:22.412063,basketball_ncaab,North Dakota St Bison vs Oral Roberts Golden Eagles,North Dakota St Bison,BetUS,-750,88.24
+2026-03-05 11:05:22.412349,basketball_ncaab,Temple Owls vs Tulane Green Wave,Temple Owls,BetOnline.ag,-210,67.74
+2026-03-05 11:05:22.412540,basketball_ncaab,Temple Owls vs Tulane Green Wave,Temple Owls,LowVig.ag,-210,67.74
+2026-03-05 11:05:22.412736,basketball_ncaab,Temple Owls vs Tulane Green Wave,Temple Owls,FanDuel,-200,66.67
+2026-03-05 11:05:22.412926,basketball_ncaab,Temple Owls vs Tulane Green Wave,Temple Owls,BetRivers,-230,69.7
+2026-03-05 11:05:22.413120,basketball_ncaab,Temple Owls vs Tulane Green Wave,Temple Owls,DraftKings,-205,67.21
+2026-03-05 11:05:22.413348,basketball_ncaab,Temple Owls vs Tulane Green Wave,Temple Owls,BetMGM,-210,67.74
+2026-03-05 11:05:22.413598,basketball_ncaab,Temple Owls vs Tulane Green Wave,Temple Owls,Bovada,-195,66.1
+2026-03-05 11:05:22.413822,basketball_ncaab,Temple Owls vs Tulane Green Wave,Temple Owls,BetUS,-210,67.74
+2026-03-05 11:05:22.414025,basketball_ncaab,Florida A&M Rattlers vs Bethune-Cookman Wildcats,Bethune-Cookman Wildcats,FanDuel,-152,60.32
+2026-03-05 11:05:22.414219,basketball_ncaab,Florida A&M Rattlers vs Bethune-Cookman Wildcats,Bethune-Cookman Wildcats,DraftKings,-148,59.68
+2026-03-05 11:05:22.414409,basketball_ncaab,Florida A&M Rattlers vs Bethune-Cookman Wildcats,Bethune-Cookman Wildcats,BetMGM,-150,60.0
+2026-03-05 11:05:22.414634,basketball_ncaab,Florida A&M Rattlers vs Bethune-Cookman Wildcats,Bethune-Cookman Wildcats,BetRivers,-143,58.85
+2026-03-05 11:05:22.414828,basketball_ncaab,Alabama St Hornets vs Grambling St Tigers,Alabama St Hornets,DraftKings,-142,58.68
+2026-03-05 11:05:22.415019,basketball_ncaab,Alabama St Hornets vs Grambling St Tigers,Alabama St Hornets,BetMGM,-135,57.45
+2026-03-05 11:05:22.415230,basketball_ncaab,Alabama St Hornets vs Grambling St Tigers,Alabama St Hornets,BetRivers,-134,57.26
+2026-03-05 11:05:22.415435,basketball_ncaab,Alabama St Hornets vs Grambling St Tigers,Alabama St Hornets,Bovada,-125,55.56
+2026-03-05 11:05:22.415635,basketball_ncaab,Alabama St Hornets vs Grambling St Tigers,Alabama St Hornets,FanDuel,-128,56.14
+2026-03-05 11:05:22.415863,basketball_ncaab,Morgan St Bears vs Coppin St Eagles,Morgan St Bears,DraftKings,-298,74.87
+2026-03-05 11:05:22.416060,basketball_ncaab,Morgan St Bears vs Coppin St Eagles,Morgan St Bears,BetMGM,-285,74.03
+2026-03-05 11:05:22.416285,basketball_ncaab,Morgan St Bears vs Coppin St Eagles,Morgan St Bears,BetRivers,-286,74.09
+2026-03-05 11:05:22.416487,basketball_ncaab,Morgan St Bears vs Coppin St Eagles,Morgan St Bears,Bovada,-280,73.68
+2026-03-05 11:05:22.416684,basketball_ncaab,Morgan St Bears vs Coppin St Eagles,Morgan St Bears,FanDuel,-300,75.0
+2026-03-05 11:05:22.417018,basketball_ncaab,Iowa Hawkeyes vs Michigan Wolverines,Michigan Wolverines,DraftKings,-395,79.8
+2026-03-05 11:05:22.417413,basketball_ncaab,Iowa Hawkeyes vs Michigan Wolverines,Michigan Wolverines,FanDuel,-385,79.38
+2026-03-05 11:05:22.417821,basketball_ncaab,Iowa Hawkeyes vs Michigan Wolverines,Michigan Wolverines,LowVig.ag,-400,80.0
+2026-03-05 11:05:22.418128,basketball_ncaab,Iowa Hawkeyes vs Michigan Wolverines,Michigan Wolverines,BetOnline.ag,-400,80.0
+2026-03-05 11:05:22.418544,basketball_ncaab,Iowa Hawkeyes vs Michigan Wolverines,Michigan Wolverines,BetRivers,-435,81.31
+2026-03-05 11:05:22.419100,basketball_ncaab,Iowa Hawkeyes vs Michigan Wolverines,Michigan Wolverines,BetMGM,-375,78.95
+2026-03-05 11:05:22.419502,basketball_ncaab,Iowa Hawkeyes vs Michigan Wolverines,Michigan Wolverines,BetUS,-400,80.0
+2026-03-05 11:05:22.419741,basketball_ncaab,Iowa Hawkeyes vs Michigan Wolverines,Michigan Wolverines,Bovada,-370,78.72
+2026-03-05 11:05:22.419958,basketball_ncaab,Jackson St Tigers vs Miss Valley St Delta Devils,Jackson St Tigers,DraftKings,-800,88.89
+2026-03-05 11:05:22.420206,basketball_ncaab,Jackson St Tigers vs Miss Valley St Delta Devils,Jackson St Tigers,BetMGM,-800,88.89
+2026-03-05 11:05:22.420655,basketball_ncaab,Jackson St Tigers vs Miss Valley St Delta Devils,Jackson St Tigers,BetRivers,-770,88.51
+2026-03-05 11:05:22.421082,basketball_ncaab,Jackson St Tigers vs Miss Valley St Delta Devils,Jackson St Tigers,FanDuel,-850,89.47
+2026-03-05 11:05:22.421375,basketball_ncaab,Michigan St Spartans vs Rutgers Scarlet Knights,Michigan St Spartans,DraftKings,-6500,98.48
+2026-03-05 11:05:22.421582,basketball_ncaab,Michigan St Spartans vs Rutgers Scarlet Knights,Michigan St Spartans,FanDuel,-4500,97.83
+2026-03-05 11:05:22.421776,basketball_ncaab,Michigan St Spartans vs Rutgers Scarlet Knights,Michigan St Spartans,BetRivers,-5000,98.04
+2026-03-05 11:05:22.421971,basketball_ncaab,Michigan St Spartans vs Rutgers Scarlet Knights,Michigan St Spartans,BetMGM,-5000,98.04
+2026-03-05 11:05:22.422165,basketball_ncaab,Michigan St Spartans vs Rutgers Scarlet Knights,Michigan St Spartans,Bovada,-4500,97.83
+2026-03-05 11:05:22.422368,basketball_ncaab,Missouri St Bears vs Western Kentucky Hilltoppers,Western Kentucky Hilltoppers,BetOnline.ag,-135,57.45
+2026-03-05 11:05:22.422605,basketball_ncaab,Missouri St Bears vs Western Kentucky Hilltoppers,Western Kentucky Hilltoppers,LowVig.ag,-135,57.45
+2026-03-05 11:05:22.422807,basketball_ncaab,Missouri St Bears vs Western Kentucky Hilltoppers,Western Kentucky Hilltoppers,FanDuel,-137,57.81
+2026-03-05 11:05:22.423006,basketball_ncaab,Missouri St Bears vs Western Kentucky Hilltoppers,Western Kentucky Hilltoppers,BetRivers,-134,57.26
+2026-03-05 11:05:22.423208,basketball_ncaab,Missouri St Bears vs Western Kentucky Hilltoppers,Western Kentucky Hilltoppers,DraftKings,-135,57.45
+2026-03-05 11:05:22.423409,basketball_ncaab,Missouri St Bears vs Western Kentucky Hilltoppers,Western Kentucky Hilltoppers,BetMGM,-140,58.33
+2026-03-05 11:05:22.423649,basketball_ncaab,Missouri St Bears vs Western Kentucky Hilltoppers,Western Kentucky Hilltoppers,BetUS,-135,57.45
+2026-03-05 11:05:22.423878,basketball_ncaab,Missouri St Bears vs Western Kentucky Hilltoppers,Western Kentucky Hilltoppers,Bovada,-135,57.45
+2026-03-05 11:05:22.424116,basketball_ncaab,Texas Southern Tigers vs Prairie View Panthers,Texas Southern Tigers,DraftKings,-135,57.45
+2026-03-05 11:05:22.424362,basketball_ncaab,Texas Southern Tigers vs Prairie View Panthers,Texas Southern Tigers,BetMGM,-140,58.33
+2026-03-05 11:05:22.424608,basketball_ncaab,Texas Southern Tigers vs Prairie View Panthers,Texas Southern Tigers,BetRivers,-139,58.16
+2026-03-05 11:05:22.424998,basketball_ncaab,Texas Southern Tigers vs Prairie View Panthers,Texas Southern Tigers,Bovada,-135,57.45
+2026-03-05 11:05:22.425391,basketball_ncaab,Texas Southern Tigers vs Prairie View Panthers,Texas Southern Tigers,FanDuel,-140,58.33
+2026-03-05 11:05:22.425646,basketball_ncaab,Tarleton State Texans vs UT-Arlington Mavericks,Tarleton State Texans,BetOnline.ag,-145,59.18
+2026-03-05 11:05:22.425957,basketball_ncaab,Tarleton State Texans vs UT-Arlington Mavericks,Tarleton State Texans,LowVig.ag,-145,59.18
+2026-03-05 11:05:22.426180,basketball_ncaab,Tarleton State Texans vs UT-Arlington Mavericks,Tarleton State Texans,FanDuel,-142,58.68
+2026-03-05 11:05:22.426398,basketball_ncaab,Tarleton State Texans vs UT-Arlington Mavericks,Tarleton State Texans,BetRivers,-143,58.85
+2026-03-05 11:05:22.426612,basketball_ncaab,Tarleton State Texans vs UT-Arlington Mavericks,Tarleton State Texans,DraftKings,-148,59.68
+2026-03-05 11:05:22.426822,basketball_ncaab,Tarleton State Texans vs UT-Arlington Mavericks,Tarleton State Texans,BetMGM,-145,59.18
+2026-03-05 11:05:22.427093,basketball_ncaab,Tarleton State Texans vs UT-Arlington Mavericks,Tarleton State Texans,BetUS,-145,59.18
+2026-03-05 11:05:22.427353,basketball_ncaab,Tarleton State Texans vs UT-Arlington Mavericks,Tarleton State Texans,Bovada,-150,60.0
+2026-03-05 11:05:22.427582,basketball_ncaab,Alabama A&M Bulldogs vs Southern Jaguars,Southern Jaguars,DraftKings,-118,54.13
+2026-03-05 11:05:22.427798,basketball_ncaab,Alabama A&M Bulldogs vs Southern Jaguars,Southern Jaguars,BetMGM,-120,54.55
+2026-03-05 11:05:22.428055,basketball_ncaab,Alabama A&M Bulldogs vs Southern Jaguars,Southern Jaguars,BetRivers,-115,53.49
+2026-03-05 11:05:22.428276,basketball_ncaab,Alabama A&M Bulldogs vs Southern Jaguars,Southern Jaguars,FanDuel,-122,54.95
+2026-03-05 11:05:22.428490,basketball_ncaab,Arkansas St Red Wolves vs Georgia Southern Eagles,Arkansas St Red Wolves,DraftKings,-355,78.02
+2026-03-05 11:05:22.428701,basketball_ncaab,Arkansas St Red Wolves vs Georgia Southern Eagles,Arkansas St Red Wolves,FanDuel,-310,75.61
+2026-03-05 11:05:22.428912,basketball_ncaab,Arkansas St Red Wolves vs Georgia Southern Eagles,Arkansas St Red Wolves,BetRivers,-335,77.01
+2026-03-05 11:05:22.429155,basketball_ncaab,Arkansas St Red Wolves vs Georgia Southern Eagles,Arkansas St Red Wolves,BetOnline.ag,-380,79.17
+2026-03-05 11:05:22.429376,basketball_ncaab,Arkansas St Red Wolves vs Georgia Southern Eagles,Arkansas St Red Wolves,LowVig.ag,-380,79.17
+2026-03-05 11:05:22.429588,basketball_ncaab,Arkansas St Red Wolves vs Georgia Southern Eagles,Arkansas St Red Wolves,BetUS,-375,78.95
+2026-03-05 11:05:22.429846,basketball_ncaab,Arkansas St Red Wolves vs Georgia Southern Eagles,Arkansas St Red Wolves,BetMGM,-350,77.78
+2026-03-05 11:05:22.430069,basketball_ncaab,Fairfield Stags vs Manhattan Jaspers,Fairfield Stags,BetOnline.ag,-235,70.15
+2026-03-05 11:05:22.430375,basketball_ncaab,Fairfield Stags vs Manhattan Jaspers,Fairfield Stags,LowVig.ag,-235,70.15
+2026-03-05 11:05:22.430599,basketball_ncaab,Fairfield Stags vs Manhattan Jaspers,Fairfield Stags,FanDuel,-235,70.15
+2026-03-05 11:05:22.430811,basketball_ncaab,Fairfield Stags vs Manhattan Jaspers,Fairfield Stags,BetMGM,-220,68.75
+2026-03-05 11:05:22.431021,basketball_ncaab,Fairfield Stags vs Manhattan Jaspers,Fairfield Stags,BetRivers,-225,69.23
+2026-03-05 11:05:22.431234,basketball_ncaab,Fairfield Stags vs Manhattan Jaspers,Fairfield Stags,BetUS,-235,70.15
+2026-03-05 11:05:22.431629,basketball_ncaab,Fairfield Stags vs Manhattan Jaspers,Fairfield Stags,Bovada,-225,69.23
+2026-03-05 11:05:22.431973,basketball_ncaab,Southern Utah Thunderbirds vs Utah Valley Wolverines,Utah Valley Wolverines,BetOnline.ag,-485,82.91
+2026-03-05 11:05:22.432220,basketball_ncaab,Southern Utah Thunderbirds vs Utah Valley Wolverines,Utah Valley Wolverines,LowVig.ag,-485,82.91
+2026-03-05 11:05:22.432434,basketball_ncaab,Southern Utah Thunderbirds vs Utah Valley Wolverines,Utah Valley Wolverines,DraftKings,-470,82.46
+2026-03-05 11:05:22.432626,basketball_ncaab,Southern Utah Thunderbirds vs Utah Valley Wolverines,Utah Valley Wolverines,BetMGM,-425,80.95
+2026-03-05 11:05:22.432817,basketball_ncaab,Southern Utah Thunderbirds vs Utah Valley Wolverines,Utah Valley Wolverines,BetUS,-485,82.91
+2026-03-05 11:05:22.433015,basketball_ncaab,Southern Utah Thunderbirds vs Utah Valley Wolverines,Utah Valley Wolverines,BetRivers,-420,80.77
+2026-03-05 11:05:22.433203,basketball_ncaab,Southern Utah Thunderbirds vs Utah Valley Wolverines,Utah Valley Wolverines,Bovada,-500,83.33
+2026-03-05 11:05:22.433390,basketball_ncaab,Southern Utah Thunderbirds vs Utah Valley Wolverines,Utah Valley Wolverines,FanDuel,-550,84.62
+2026-03-05 11:05:22.433748,basketball_ncaab,Alcorn St Braves vs Arkansas-Pine Bluff Golden Lions,Arkansas-Pine Bluff Golden Lions,DraftKings,-135,57.45
+2026-03-05 11:05:22.434125,basketball_ncaab,Alcorn St Braves vs Arkansas-Pine Bluff Golden Lions,Arkansas-Pine Bluff Golden Lions,BetMGM,-135,57.45
+2026-03-05 11:05:22.434958,basketball_ncaab,Alcorn St Braves vs Arkansas-Pine Bluff Golden Lions,Arkansas-Pine Bluff Golden Lions,BetRivers,-143,58.85
+2026-03-05 11:05:22.435562,basketball_ncaab,Alcorn St Braves vs Arkansas-Pine Bluff Golden Lions,Arkansas-Pine Bluff Golden Lions,Bovada,-135,57.45
+2026-03-05 11:05:22.435987,basketball_ncaab,Alcorn St Braves vs Arkansas-Pine Bluff Golden Lions,Arkansas-Pine Bluff Golden Lions,FanDuel,-152,60.32
+2026-03-05 11:05:22.436318,basketball_ncaab,New Mexico St Aggies vs Jacksonville St Gamecocks,New Mexico St Aggies,BetOnline.ag,-260,72.22
+2026-03-05 11:05:22.437063,basketball_ncaab,New Mexico St Aggies vs Jacksonville St Gamecocks,New Mexico St Aggies,LowVig.ag,-260,72.22
+2026-03-05 11:05:22.437497,basketball_ncaab,New Mexico St Aggies vs Jacksonville St Gamecocks,New Mexico St Aggies,DraftKings,-265,72.6
+2026-03-05 11:05:22.437841,basketball_ncaab,New Mexico St Aggies vs Jacksonville St Gamecocks,New Mexico St Aggies,BetMGM,-275,73.33
+2026-03-05 11:05:22.438066,basketball_ncaab,New Mexico St Aggies vs Jacksonville St Gamecocks,New Mexico St Aggies,BetUS,-255,71.83
+2026-03-05 11:05:22.438268,basketball_ncaab,New Mexico St Aggies vs Jacksonville St Gamecocks,New Mexico St Aggies,BetRivers,-250,71.43
+2026-03-05 11:05:22.438464,basketball_ncaab,New Mexico St Aggies vs Jacksonville St Gamecocks,New Mexico St Aggies,Bovada,-250,71.43
+2026-03-05 11:05:22.438657,basketball_ncaab,New Mexico St Aggies vs Jacksonville St Gamecocks,New Mexico St Aggies,FanDuel,-260,72.22
+2026-03-05 11:05:22.438853,basketball_ncaab,UTEP Miners vs Kennesaw St Owls,Kennesaw St Owls,BetOnline.ag,-155,60.78
+2026-03-05 11:05:22.439087,basketball_ncaab,UTEP Miners vs Kennesaw St Owls,Kennesaw St Owls,LowVig.ag,-155,60.78
+2026-03-05 11:05:22.439285,basketball_ncaab,UTEP Miners vs Kennesaw St Owls,Kennesaw St Owls,DraftKings,-148,59.68
+2026-03-05 11:05:22.439492,basketball_ncaab,UTEP Miners vs Kennesaw St Owls,Kennesaw St Owls,BetMGM,-150,60.0
+2026-03-05 11:05:22.439676,basketball_ncaab,UTEP Miners vs Kennesaw St Owls,Kennesaw St Owls,BetUS,-155,60.78
+2026-03-05 11:05:22.439869,basketball_ncaab,UTEP Miners vs Kennesaw St Owls,Kennesaw St Owls,BetRivers,-150,60.0
+2026-03-05 11:05:22.440076,basketball_ncaab,UTEP Miners vs Kennesaw St Owls,Kennesaw St Owls,Bovada,-145,59.18
+2026-03-05 11:05:22.440296,basketball_ncaab,UTEP Miners vs Kennesaw St Owls,Kennesaw St Owls,FanDuel,-146,59.35
+2026-03-05 11:05:22.440503,basketball_ncaab,Memphis Tigers vs South Florida Bulls,South Florida Bulls,BetOnline.ag,-295,74.68
+2026-03-05 11:05:22.440696,basketball_ncaab,Memphis Tigers vs South Florida Bulls,South Florida Bulls,LowVig.ag,-295,74.68
+2026-03-05 11:05:22.440889,basketball_ncaab,Memphis Tigers vs South Florida Bulls,South Florida Bulls,FanDuel,-285,74.03
+2026-03-05 11:05:22.441080,basketball_ncaab,Memphis Tigers vs South Florida Bulls,South Florida Bulls,BetRivers,-315,75.9
+2026-03-05 11:05:22.441281,basketball_ncaab,Memphis Tigers vs South Florida Bulls,South Florida Bulls,DraftKings,-298,74.87
+2026-03-05 11:05:22.441536,basketball_ncaab,Memphis Tigers vs South Florida Bulls,South Florida Bulls,BetMGM,-295,74.68
+2026-03-05 11:05:22.441745,basketball_ncaab,Memphis Tigers vs South Florida Bulls,South Florida Bulls,BetUS,-310,75.61
+2026-03-05 11:05:22.441973,basketball_ncaab,Memphis Tigers vs South Florida Bulls,South Florida Bulls,Bovada,-270,72.97
+2026-03-05 11:05:22.442173,basketball_ncaab,Portland Pilots vs Pepperdine Waves,Portland Pilots,BetOnline.ag,-135,57.45
+2026-03-05 11:05:22.442401,basketball_ncaab,Portland Pilots vs Pepperdine Waves,Portland Pilots,LowVig.ag,-135,57.45
+2026-03-05 11:05:22.442617,basketball_ncaab,Portland Pilots vs Pepperdine Waves,Portland Pilots,DraftKings,-135,57.45
+2026-03-05 11:05:22.442832,basketball_ncaab,Portland Pilots vs Pepperdine Waves,Portland Pilots,BetMGM,-140,58.33
+2026-03-05 11:05:22.443030,basketball_ncaab,Portland Pilots vs Pepperdine Waves,Portland Pilots,BetUS,-135,57.45
+2026-03-05 11:05:22.443235,basketball_ncaab,Portland Pilots vs Pepperdine Waves,Portland Pilots,BetRivers,-155,60.78
+2026-03-05 11:05:22.443416,basketball_ncaab,Portland Pilots vs Pepperdine Waves,Portland Pilots,Bovada,-135,57.45
+2026-03-05 11:05:22.443642,basketball_ncaab,Portland Pilots vs Pepperdine Waves,Portland Pilots,FanDuel,-138,57.98
+2026-03-05 11:05:22.443849,basketball_ncaab,CSU Bakersfield Roadrunners vs CSU Northridge Matadors,CSU Northridge Matadors,BetOnline.ag,-335,77.01
+2026-03-05 11:05:22.444044,basketball_ncaab,CSU Bakersfield Roadrunners vs CSU Northridge Matadors,CSU Northridge Matadors,LowVig.ag,-335,77.01
+2026-03-05 11:05:22.444281,basketball_ncaab,CSU Bakersfield Roadrunners vs CSU Northridge Matadors,CSU Northridge Matadors,DraftKings,-355,78.02
+2026-03-05 11:05:22.444477,basketball_ncaab,CSU Bakersfield Roadrunners vs CSU Northridge Matadors,CSU Northridge Matadors,BetMGM,-325,76.47
+2026-03-05 11:05:22.444670,basketball_ncaab,CSU Bakersfield Roadrunners vs CSU Northridge Matadors,CSU Northridge Matadors,BetUS,-335,77.01
+2026-03-05 11:05:22.444860,basketball_ncaab,CSU Bakersfield Roadrunners vs CSU Northridge Matadors,CSU Northridge Matadors,Bovada,-360,78.26
+2026-03-05 11:05:22.445053,basketball_ncaab,CSU Bakersfield Roadrunners vs CSU Northridge Matadors,CSU Northridge Matadors,BetRivers,-315,75.9
+2026-03-05 11:05:22.445243,basketball_ncaab,CSU Bakersfield Roadrunners vs CSU Northridge Matadors,CSU Northridge Matadors,FanDuel,-385,79.38
+2026-03-05 11:05:22.445496,basketball_ncaab,Northern Iowa Panthers vs Evansville Purple Aces,Northern Iowa Panthers,BetOnline.ag,-1500,93.75
+2026-03-05 11:05:22.445709,basketball_ncaab,Northern Iowa Panthers vs Evansville Purple Aces,Northern Iowa Panthers,LowVig.ag,-1500,93.75
+2026-03-05 11:05:22.445947,basketball_ncaab,Northern Iowa Panthers vs Evansville Purple Aces,Northern Iowa Panthers,FanDuel,-1800,94.74
+2026-03-05 11:05:22.446164,basketball_ncaab,Northern Iowa Panthers vs Evansville Purple Aces,Northern Iowa Panthers,BetRivers,-1430,93.46
+2026-03-05 11:05:22.446362,basketball_ncaab,Northern Iowa Panthers vs Evansville Purple Aces,Northern Iowa Panthers,DraftKings,-1600,94.12
+2026-03-05 11:05:22.446562,basketball_ncaab,Northern Iowa Panthers vs Evansville Purple Aces,Northern Iowa Panthers,BetMGM,-1600,94.12
+2026-03-05 11:05:22.446768,basketball_ncaab,Northern Iowa Panthers vs Evansville Purple Aces,Northern Iowa Panthers,BetUS,-1500,93.75
+2026-03-05 11:05:22.446970,basketball_ncaab,Northern Iowa Panthers vs Evansville Purple Aces,Northern Iowa Panthers,Bovada,-1600,94.12
+2026-03-05 11:05:22.447165,basketball_ncaab,SE Missouri St Redhawks vs Lindenwood Lions,SE Missouri St Redhawks,DraftKings,-192,65.75
+2026-03-05 11:05:22.447357,basketball_ncaab,SE Missouri St Redhawks vs Lindenwood Lions,SE Missouri St Redhawks,LowVig.ag,-190,65.52
+2026-03-05 11:05:22.447549,basketball_ncaab,SE Missouri St Redhawks vs Lindenwood Lions,SE Missouri St Redhawks,BetOnline.ag,-190,65.52
+2026-03-05 11:05:22.447757,basketball_ncaab,SE Missouri St Redhawks vs Lindenwood Lions,SE Missouri St Redhawks,Bovada,-180,64.29
+2026-03-05 11:05:22.447947,basketball_ncaab,SE Missouri St Redhawks vs Lindenwood Lions,SE Missouri St Redhawks,FanDuel,-170,62.96
+2026-03-05 11:05:22.448165,basketball_ncaab,SE Missouri St Redhawks vs Lindenwood Lions,SE Missouri St Redhawks,BetRivers,-175,63.64
+2026-03-05 11:05:22.448374,basketball_ncaab,SE Missouri St Redhawks vs Lindenwood Lions,SE Missouri St Redhawks,BetUS,-195,66.1
+2026-03-05 11:05:22.448565,basketball_ncaab,SE Missouri St Redhawks vs Lindenwood Lions,SE Missouri St Redhawks,BetMGM,-190,65.52
+2026-03-05 11:05:22.448744,basketball_ncaab,St. Thomas (MN) Tommies vs South Dakota St Jackrabbits,St. Thomas (MN) Tommies,BetOnline.ag,-225,69.23
+2026-03-05 11:05:22.448935,basketball_ncaab,St. Thomas (MN) Tommies vs South Dakota St Jackrabbits,St. Thomas (MN) Tommies,LowVig.ag,-225,69.23
+2026-03-05 11:05:22.449125,basketball_ncaab,St. Thomas (MN) Tommies vs South Dakota St Jackrabbits,St. Thomas (MN) Tommies,FanDuel,-230,69.7
+2026-03-05 11:05:22.449316,basketball_ncaab,St. Thomas (MN) Tommies vs South Dakota St Jackrabbits,St. Thomas (MN) Tommies,BetRivers,-275,73.33
+2026-03-05 11:05:22.449547,basketball_ncaab,St. Thomas (MN) Tommies vs South Dakota St Jackrabbits,St. Thomas (MN) Tommies,DraftKings,-238,70.41
+2026-03-05 11:05:22.449770,basketball_ncaab,St. Thomas (MN) Tommies vs South Dakota St Jackrabbits,St. Thomas (MN) Tommies,BetMGM,-220,68.75
+2026-03-05 11:05:22.449972,basketball_ncaab,St. Thomas (MN) Tommies vs South Dakota St Jackrabbits,St. Thomas (MN) Tommies,BetUS,-225,69.23
+2026-03-05 11:05:22.450237,basketball_ncaab,St. Thomas (MN) Tommies vs South Dakota St Jackrabbits,St. Thomas (MN) Tommies,Bovada,-240,70.59
+2026-03-05 11:05:22.450446,basketball_ncaab,Cal Baptist Lancers vs Abilene Christian Wildcats,Cal Baptist Lancers,BetOnline.ag,-525,84.0
+2026-03-05 11:05:22.450873,basketball_ncaab,Cal Baptist Lancers vs Abilene Christian Wildcats,Cal Baptist Lancers,LowVig.ag,-525,84.0
+2026-03-05 11:05:22.451314,basketball_ncaab,Cal Baptist Lancers vs Abilene Christian Wildcats,Cal Baptist Lancers,DraftKings,-520,83.87
+2026-03-05 11:05:22.451832,basketball_ncaab,Cal Baptist Lancers vs Abilene Christian Wildcats,Cal Baptist Lancers,BetMGM,-500,83.33
+2026-03-05 11:05:22.452367,basketball_ncaab,Cal Baptist Lancers vs Abilene Christian Wildcats,Cal Baptist Lancers,BetUS,-500,83.33
+2026-03-05 11:05:22.452807,basketball_ncaab,Cal Baptist Lancers vs Abilene Christian Wildcats,Cal Baptist Lancers,Bovada,-480,82.76
+2026-03-05 11:05:22.453214,basketball_ncaab,Cal Baptist Lancers vs Abilene Christian Wildcats,Cal Baptist Lancers,BetRivers,-500,83.33
+2026-03-05 11:05:22.453679,basketball_ncaab,Cal Baptist Lancers vs Abilene Christian Wildcats,Cal Baptist Lancers,FanDuel,-590,85.51
+2026-03-05 11:05:22.454022,basketball_ncaab,CSU Fullerton Titans vs UC San Diego Tritons,UC San Diego Tritons,BetOnline.ag,-175,63.64
+2026-03-05 11:05:22.454294,basketball_ncaab,CSU Fullerton Titans vs UC San Diego Tritons,UC San Diego Tritons,LowVig.ag,-175,63.64
+2026-03-05 11:05:22.454533,basketball_ncaab,CSU Fullerton Titans vs UC San Diego Tritons,UC San Diego Tritons,DraftKings,-175,63.64
+2026-03-05 11:05:22.454755,basketball_ncaab,CSU Fullerton Titans vs UC San Diego Tritons,UC San Diego Tritons,BetMGM,-175,63.64
+2026-03-05 11:05:22.455033,basketball_ncaab,CSU Fullerton Titans vs UC San Diego Tritons,UC San Diego Tritons,BetUS,-175,63.64
+2026-03-05 11:05:22.455234,basketball_ncaab,CSU Fullerton Titans vs UC San Diego Tritons,UC San Diego Tritons,Bovada,-165,62.26
+2026-03-05 11:05:22.455432,basketball_ncaab,CSU Fullerton Titans vs UC San Diego Tritons,UC San Diego Tritons,BetRivers,-175,63.64
+2026-03-05 11:05:22.455640,basketball_ncaab,CSU Fullerton Titans vs UC San Diego Tritons,UC San Diego Tritons,FanDuel,-176,63.77
+2026-03-05 11:05:22.455831,basketball_ncaab,UC Irvine Anteaters vs Cal Poly Mustangs,UC Irvine Anteaters,BetOnline.ag,-500,83.33
+2026-03-05 11:05:22.456072,basketball_ncaab,UC Irvine Anteaters vs Cal Poly Mustangs,UC Irvine Anteaters,LowVig.ag,-500,83.33
+2026-03-05 11:05:22.456272,basketball_ncaab,UC Irvine Anteaters vs Cal Poly Mustangs,UC Irvine Anteaters,FanDuel,-450,81.82
+2026-03-05 11:05:22.456463,basketball_ncaab,UC Irvine Anteaters vs Cal Poly Mustangs,UC Irvine Anteaters,DraftKings,-500,83.33
+2026-03-05 11:05:22.456691,basketball_ncaab,UC Irvine Anteaters vs Cal Poly Mustangs,UC Irvine Anteaters,BetMGM,-475,82.61
+2026-03-05 11:05:22.456886,basketball_ncaab,UC Irvine Anteaters vs Cal Poly Mustangs,UC Irvine Anteaters,BetUS,-500,83.33
+2026-03-05 11:05:22.457075,basketball_ncaab,UC Irvine Anteaters vs Cal Poly Mustangs,UC Irvine Anteaters,BetRivers,-530,84.13
+2026-03-05 11:05:22.457301,basketball_ncaab,UC Irvine Anteaters vs Cal Poly Mustangs,UC Irvine Anteaters,Bovada,-500,83.33
+2026-03-05 11:05:22.457489,basketball_ncaab,Long Beach St 49ers vs UC Davis Aggies,UC Davis Aggies,BetOnline.ag,-130,56.52
+2026-03-05 11:05:22.457680,basketball_ncaab,Long Beach St 49ers vs UC Davis Aggies,UC Davis Aggies,LowVig.ag,-130,56.52
+2026-03-05 11:05:22.457871,basketball_ncaab,Long Beach St 49ers vs UC Davis Aggies,UC Davis Aggies,DraftKings,-130,56.52
+2026-03-05 11:05:22.458059,basketball_ncaab,Long Beach St 49ers vs UC Davis Aggies,UC Davis Aggies,BetMGM,-135,57.45
+2026-03-05 11:05:22.458282,basketball_ncaab,Long Beach St 49ers vs UC Davis Aggies,UC Davis Aggies,BetUS,-130,56.52
+2026-03-05 11:05:22.458477,basketball_ncaab,Long Beach St 49ers vs UC Davis Aggies,UC Davis Aggies,Bovada,-125,55.56
+2026-03-05 11:05:22.458696,basketball_ncaab,Long Beach St 49ers vs UC Davis Aggies,UC Davis Aggies,FanDuel,-128,56.14
+2026-03-05 11:05:22.458884,basketball_ncaab,Long Beach St 49ers vs UC Davis Aggies,UC Davis Aggies,BetRivers,-134,57.26
+2026-03-05 11:05:22.459101,basketball_ncaab,Loyola Marymount Lions vs San Diego Toreros,Loyola Marymount Lions,BetOnline.ag,-242,70.76
+2026-03-05 11:05:22.459407,basketball_ncaab,Loyola Marymount Lions vs San Diego Toreros,Loyola Marymount Lions,LowVig.ag,-242,70.76
+2026-03-05 11:05:22.459650,basketball_ncaab,Loyola Marymount Lions vs San Diego Toreros,Loyola Marymount Lions,FanDuel,-245,71.01
+2026-03-05 11:05:22.459868,basketball_ncaab,Loyola Marymount Lions vs San Diego Toreros,Loyola Marymount Lions,DraftKings,-245,71.01
+2026-03-05 11:05:22.460069,basketball_ncaab,Loyola Marymount Lions vs San Diego Toreros,Loyola Marymount Lions,BetMGM,-250,71.43
+2026-03-05 11:05:22.460263,basketball_ncaab,Loyola Marymount Lions vs San Diego Toreros,Loyola Marymount Lions,BetUS,-240,70.59
+2026-03-05 11:05:22.460454,basketball_ncaab,Loyola Marymount Lions vs San Diego Toreros,Loyola Marymount Lions,BetRivers,-245,71.01
+2026-03-05 11:05:22.460649,basketball_ncaab,Loyola Marymount Lions vs San Diego Toreros,Loyola Marymount Lions,Bovada,-235,70.15
+2026-03-05 11:05:22.460839,basketball_ncaab,Hawai'i Rainbow Warriors vs UC Riverside Highlanders,Hawai'i Rainbow Warriors,BetOnline.ag,-800,88.89
+2026-03-05 11:05:22.461053,basketball_ncaab,Hawai'i Rainbow Warriors vs UC Riverside Highlanders,Hawai'i Rainbow Warriors,LowVig.ag,-800,88.89
+2026-03-05 11:05:22.461307,basketball_ncaab,Hawai'i Rainbow Warriors vs UC Riverside Highlanders,Hawai'i Rainbow Warriors,FanDuel,-800,88.89
+2026-03-05 11:05:22.461501,basketball_ncaab,Hawai'i Rainbow Warriors vs UC Riverside Highlanders,Hawai'i Rainbow Warriors,BetRivers,-770,88.51
+2026-03-05 11:05:22.461693,basketball_ncaab,Hawai'i Rainbow Warriors vs UC Riverside Highlanders,Hawai'i Rainbow Warriors,DraftKings,-800,88.89
+2026-03-05 11:05:22.461887,basketball_ncaab,Hawai'i Rainbow Warriors vs UC Riverside Highlanders,Hawai'i Rainbow Warriors,BetMGM,-750,88.24
+2026-03-05 11:05:22.462076,basketball_ncaab,Hawai'i Rainbow Warriors vs UC Riverside Highlanders,Hawai'i Rainbow Warriors,BetUS,-800,88.89
+2026-03-05 11:05:22.462265,basketball_ncaab,Hawai'i Rainbow Warriors vs UC Riverside Highlanders,Hawai'i Rainbow Warriors,Bovada,-800,88.89
+2026-03-05 11:05:22.462561,basketball_ncaab,Ohio Bobcats vs Miami (OH) RedHawks,Miami (OH) RedHawks,DraftKings,-285,74.03
+2026-03-05 11:05:22.462764,basketball_ncaab,Ohio Bobcats vs Miami (OH) RedHawks,Miami (OH) RedHawks,FanDuel,-275,73.33
+2026-03-05 11:05:23.580342,baseball_mlb,San Francisco Giants vs New York Yankees,New York Yankees,DraftKings,-117,53.92
+2026-03-05 11:05:23.581051,baseball_mlb,San Francisco Giants vs New York Yankees,New York Yankees,BetMGM,-120,54.55
+2026-03-05 11:05:25.023130,americanfootball_ncaaf,Virginia Cavaliers vs NC State Wolfpack,Virginia Cavaliers,FanDuel,-176,63.77
+2026-03-05 11:05:25.023744,americanfootball_ncaaf,TCU Horned Frogs vs North Carolina Tar Heels,TCU Horned Frogs,FanDuel,-310,75.61
+2026-03-05 11:05:25.024233,americanfootball_ncaaf,Auburn Tigers vs Baylor Bears,Auburn Tigers,FanDuel,-295,74.68
+2026-03-05 11:05:25.024545,americanfootball_ncaaf,California Golden Bears vs UCLA Bruins,California Golden Bears,FanDuel,-170,62.96
+2026-03-05 11:05:25.024763,americanfootball_ncaaf,LSU Tigers vs Clemson Tigers,LSU Tigers,FanDuel,-465,82.3
+2026-03-05 11:05:25.024981,americanfootball_ncaaf,Notre Dame Fighting Irish vs Wisconsin Badgers,Notre Dame Fighting Irish,FanDuel,-1050,91.3
+2026-03-05 11:05:25.025193,americanfootball_ncaaf,Michigan Wolverines vs Oklahoma Sooners,Michigan Wolverines,FanDuel,-118,54.13
+2026-03-05 11:05:25.025392,americanfootball_ncaaf,Texas Longhorns vs Ohio State Buckeyes,Texas Longhorns,FanDuel,-137,57.81
+2026-03-05 11:05:25.614094,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,BetRivers,-120,54.55
+2026-03-05 11:05:25.614934,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,FanDuel,-114,53.27
+2026-03-05 11:05:25.615293,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,DraftKings,-115,53.49
+2026-03-05 11:05:25.615508,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,BetMGM,-115,53.49
+2026-03-05 11:05:25.615705,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,LowVig.ag,-112,52.83
+2026-03-05 11:05:25.615909,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,BetOnline.ag,-112,52.83
+2026-03-05 11:05:25.616110,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,BetUS,-115,53.49
+2026-03-05 11:05:25.616295,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,Bovada,-117,53.92
+2026-03-05 11:05:25.616480,icehockey_nhl,Pittsburgh Penguins vs Buffalo Sabres,Buffalo Sabres,MyBookie.ag,-116,53.7
+2026-03-05 11:05:25.616681,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,BetRivers,-117,53.92
+2026-03-05 11:05:25.616883,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,FanDuel,-118,54.13
+2026-03-05 11:05:25.617091,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,DraftKings,-115,53.49
+2026-03-05 11:05:25.617324,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,BetMGM,-110,52.38
+2026-03-05 11:05:25.617998,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Florida Panthers,BetMGM,-110,52.38
+2026-03-05 11:05:25.618317,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,BetOnline.ag,-113,53.05
+2026-03-05 11:05:25.618666,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,LowVig.ag,-113,53.05
+2026-03-05 11:05:25.618887,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,BetUS,-115,53.49
+2026-03-05 11:05:25.619098,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,Bovada,-117,53.92
+2026-03-05 11:05:25.619305,icehockey_nhl,Columbus Blue Jackets vs Florida Panthers,Columbus Blue Jackets,MyBookie.ag,-115,53.49
+2026-03-05 11:05:25.619537,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,BetRivers,-127,55.95
+2026-03-05 11:05:25.619736,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,FanDuel,-134,57.26
+2026-03-05 11:05:25.619921,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,DraftKings,-130,56.52
+2026-03-05 11:05:25.620126,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,BetMGM,-125,55.56
+2026-03-05 11:05:25.620335,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,Bovada,-130,56.52
+2026-03-05 11:05:25.620518,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,MyBookie.ag,-134,57.26
+2026-03-05 11:05:25.620701,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,LowVig.ag,-130,56.52
+2026-03-05 11:05:25.620911,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,BetOnline.ag,-130,56.52
+2026-03-05 11:05:25.621101,icehockey_nhl,New York Rangers vs Toronto Maple Leafs,New York Rangers,BetUS,-130,56.52
+2026-03-05 11:05:25.621290,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,BetRivers,-130,56.52
+2026-03-05 11:05:25.621504,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,FanDuel,-122,54.95
+2026-03-05 11:05:25.621704,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,DraftKings,-130,56.52
+2026-03-05 11:05:25.621886,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,BetMGM,-130,56.52
+2026-03-05 11:05:25.622082,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,BetOnline.ag,-127,55.95
+2026-03-05 11:05:25.622287,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,LowVig.ag,-127,55.95
+2026-03-05 11:05:25.622494,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,BetUS,-130,56.52
+2026-03-05 11:05:25.622707,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,Bovada,-128,56.14
+2026-03-05 11:05:25.623007,icehockey_nhl,Philadelphia Flyers vs Utah Mammoth,Utah Mammoth,MyBookie.ag,-131,56.71
+2026-03-05 11:05:25.623433,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,BetRivers,-118,54.13
+2026-03-05 11:05:25.623706,icehockey_nhl,Nashville Predators vs Boston Bruins,Boston Bruins,FanDuel,-110,52.38
+2026-03-05 11:05:25.624166,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,FanDuel,-110,52.38
+2026-03-05 11:05:25.624614,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,DraftKings,-115,53.49
+2026-03-05 11:05:25.624865,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,BetMGM,-118,54.13
+2026-03-05 11:05:25.625067,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,LowVig.ag,-113,53.05
+2026-03-05 11:05:25.625399,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,BetOnline.ag,-113,53.05
+2026-03-05 11:05:25.625633,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,BetUS,-115,53.49
+2026-03-05 11:05:25.625836,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,Bovada,-115,53.49
+2026-03-05 11:05:25.626055,icehockey_nhl,Nashville Predators vs Boston Bruins,Nashville Predators,MyBookie.ag,-116,53.7
+2026-03-05 11:05:25.626251,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,BetRivers,-186,65.03
+2026-03-05 11:05:25.626665,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,FanDuel,-192,65.75
+2026-03-05 11:05:25.626901,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,DraftKings,-192,65.75
+2026-03-05 11:05:25.627103,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,BetMGM,-200,66.67
+2026-03-05 11:05:25.627287,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,LowVig.ag,-190,65.52
+2026-03-05 11:05:25.627474,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,BetOnline.ag,-190,65.52
+2026-03-05 11:05:25.627709,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,BetUS,-190,65.52
+2026-03-05 11:05:25.627930,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,Bovada,-198,66.44
+2026-03-05 11:05:25.628119,icehockey_nhl,Winnipeg Jets vs Tampa Bay Lightning,Tampa Bay Lightning,MyBookie.ag,-197,66.33
+2026-03-05 11:05:25.628391,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,BetRivers,-165,62.26
+2026-03-05 11:05:25.628692,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,FanDuel,-178,64.03
+2026-03-05 11:05:25.628930,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,DraftKings,-170,62.96
+2026-03-05 11:05:25.629216,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,BetMGM,-170,62.96
+2026-03-05 11:05:25.629476,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,LowVig.ag,-171,63.1
+2026-03-05 11:05:25.629690,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,BetOnline.ag,-171,63.1
+2026-03-05 11:05:25.630057,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,BetUS,-170,62.96
+2026-03-05 11:05:25.630309,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,Bovada,-180,64.29
+2026-03-05 11:05:25.630542,icehockey_nhl,Calgary Flames vs Ottawa Senators,Ottawa Senators,MyBookie.ag,-174,63.5
+2026-03-05 11:05:25.630830,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,BetRivers,-137,57.81
+2026-03-05 11:05:25.631108,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,FanDuel,-132,56.9
+2026-03-05 11:05:25.631332,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,DraftKings,-135,57.45
+2026-03-05 11:05:25.631549,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,BetMGM,-135,57.45
+2026-03-05 11:05:25.631844,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,BetUS,-130,56.52
+2026-03-05 11:05:25.632087,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,Bovada,-135,57.45
+2026-03-05 11:05:25.632361,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,MyBookie.ag,-134,57.26
+2026-03-05 11:05:25.632596,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,LowVig.ag,-128,56.14
+2026-03-05 11:05:25.632815,icehockey_nhl,Los Angeles Kings vs New York Islanders,Los Angeles Kings,BetOnline.ag,-128,56.14
+2026-03-05 11:05:25.633160,icehockey_nhl,Detroit Red Wings vs Florida Panthers,Detroit Red Wings,BetRivers,-157,61.09
+2026-03-05 11:05:25.633394,icehockey_nhl,Detroit Red Wings vs Florida Panthers,Detroit Red Wings,FanDuel,-152,60.32
+2026-03-05 11:05:25.633613,icehockey_nhl,Detroit Red Wings vs Florida Panthers,Detroit Red Wings,DraftKings,-112,52.83
+2026-03-05 11:05:25.633831,icehockey_nhl,Detroit Red Wings vs Florida Panthers,Detroit Red Wings,BetMGM,-115,53.49
+2026-03-05 11:05:25.634077,icehockey_nhl,Dallas Stars vs Colorado Avalanche,Colorado Avalanche,BetRivers,-114,53.27
+2026-03-05 11:05:25.634316,icehockey_nhl,Dallas Stars vs Colorado Avalanche,Colorado Avalanche,FanDuel,-122,54.95
+2026-03-05 11:05:25.634531,icehockey_nhl,Dallas Stars vs Colorado Avalanche,Colorado Avalanche,DraftKings,-112,52.83
+2026-03-05 11:05:25.634743,icehockey_nhl,Dallas Stars vs Colorado Avalanche,Colorado Avalanche,BetMGM,-110,52.38
+2026-03-05 11:05:25.634953,icehockey_nhl,Dallas Stars vs Colorado Avalanche,Dallas Stars,BetMGM,-110,52.38
+2026-03-05 11:05:25.635191,icehockey_nhl,Chicago Blackhawks vs Vancouver Canucks,Chicago Blackhawks,BetRivers,-155,60.78
+2026-03-05 11:05:25.635411,icehockey_nhl,Chicago Blackhawks vs Vancouver Canucks,Chicago Blackhawks,FanDuel,-150,60.0
+2026-03-05 11:05:25.635622,icehockey_nhl,Chicago Blackhawks vs Vancouver Canucks,Chicago Blackhawks,DraftKings,-142,58.68
+2026-03-05 11:05:25.635835,icehockey_nhl,Chicago Blackhawks vs Vancouver Canucks,Chicago Blackhawks,BetMGM,-135,57.45
+2026-03-05 11:05:25.636053,icehockey_nhl,Anaheim Ducks vs Montréal Canadiens,Montréal Canadiens,BetRivers,-113,53.05
+2026-03-05 11:05:25.636274,icehockey_nhl,Anaheim Ducks vs Montréal Canadiens,Anaheim Ducks,FanDuel,-115,53.49
+2026-03-05 11:05:25.636507,icehockey_nhl,Anaheim Ducks vs Montréal Canadiens,Anaheim Ducks,DraftKings,-110,52.38
+2026-03-05 11:05:25.636712,icehockey_nhl,Anaheim Ducks vs Montréal Canadiens,Montréal Canadiens,DraftKings,-110,52.38
+2026-03-05 11:05:25.636880,icehockey_nhl,Anaheim Ducks vs Montréal Canadiens,Anaheim Ducks,BetMGM,-110,52.38
+2026-03-05 11:05:25.637042,icehockey_nhl,Anaheim Ducks vs Montréal Canadiens,Montréal Canadiens,BetMGM,-110,52.38
+2026-03-05 11:05:25.637203,icehockey_nhl,Edmonton Oilers vs Carolina Hurricanes,Carolina Hurricanes,BetRivers,-110,52.38
+2026-03-05 11:05:25.637388,icehockey_nhl,Edmonton Oilers vs Carolina Hurricanes,Edmonton Oilers,BetRivers,-110,52.38
+2026-03-05 11:05:25.637622,icehockey_nhl,Edmonton Oilers vs Carolina Hurricanes,Carolina Hurricanes,FanDuel,-113,53.05
+2026-03-05 11:05:25.637811,icehockey_nhl,Edmonton Oilers vs Carolina Hurricanes,Carolina Hurricanes,DraftKings,-115,53.49
+2026-03-05 11:05:25.637986,icehockey_nhl,Edmonton Oilers vs Carolina Hurricanes,Carolina Hurricanes,BetMGM,-115,53.49
+2026-03-05 11:05:25.638176,icehockey_nhl,Vegas Golden Knights vs Minnesota Wild,Vegas Golden Knights,BetRivers,-115,53.49
+2026-03-05 11:05:25.638359,icehockey_nhl,Vegas Golden Knights vs Minnesota Wild,Vegas Golden Knights,FanDuel,-113,53.05
+2026-03-05 11:05:25.638734,icehockey_nhl,Vegas Golden Knights vs Minnesota Wild,Vegas Golden Knights,DraftKings,-118,54.13
+2026-03-05 11:05:25.638979,icehockey_nhl,Vegas Golden Knights vs Minnesota Wild,Vegas Golden Knights,BetMGM,-115,53.49
+2026-03-05 11:05:25.639201,icehockey_nhl,San Jose Sharks vs St Louis Blues,San Jose Sharks,BetRivers,-137,57.81
+2026-03-05 11:05:25.639477,icehockey_nhl,San Jose Sharks vs St Louis Blues,San Jose Sharks,FanDuel,-146,59.35
+2026-03-05 11:05:25.639739,icehockey_nhl,San Jose Sharks vs St Louis Blues,San Jose Sharks,DraftKings,-135,57.45
+2026-03-05 11:05:25.640166,icehockey_nhl,San Jose Sharks vs St Louis Blues,San Jose Sharks,BetMGM,-140,58.33

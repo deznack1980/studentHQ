@@ -1,0 +1,19 @@
+watch_threshold: 0.15
+bet_threshold: 0.35
+
+min_odds: -300
+max_odds: 500
+
+min_minutes_ahead: 5
+max_retries: 2
+request_timeout: 30
+api_call_delay: 1
+
+keep_one_side_per_market: true
+max_report_rows: 10
+save_diagnostics_sheet: true
+
+min_books_required: 3
+min_edge_for_signal: 0.15
+movement_bonus_weight: 0.15
+disagreement_bonus_weight: 0.5
