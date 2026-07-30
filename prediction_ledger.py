@@ -115,12 +115,13 @@ def record_predictions(
     db_file: str,
     rows: Iterable[Mapping[str, object]],
     model_version: str = DEFAULT_MODEL_VERSION,
+    model_name: str = "market-consensus",
 ) -> tuple[int, int]:
     """Insert canonical paper predictions and count repeat observations."""
     init_prediction_ledger(db_file)
     inserted = 0
     observed = 0
-    model_version_id = _stable_id("market-consensus", model_version)
+    model_version_id = _stable_id(model_name, model_version)
 
     with sqlite3.connect(db_file) as conn:
         conn.execute("PRAGMA foreign_keys = ON")
@@ -129,9 +130,9 @@ def record_predictions(
             """
             INSERT OR IGNORE INTO model_versions (
                 model_version_id, model_name, version, status, created_at
-            ) VALUES (?, 'market-consensus', ?, 'paper', ?)
+            ) VALUES (?, ?, ?, 'paper', ?)
             """,
-            (model_version_id, model_version, now),
+            (model_version_id, model_name, model_version, now),
         )
 
         for row in rows:
