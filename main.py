@@ -23,6 +23,8 @@ from signals import (
 
 import pandas as pd
 
+from prediction_ledger import record_predictions
+
 
 def save_excel_report(output_file: str, signal_df: pd.DataFrame, diagnostics_df: pd.DataFrame | None) -> None:
     signal_export = signal_df.copy()
@@ -91,7 +93,10 @@ def build_signal_rows(snapshot_rows: list[dict], keep_one_side_per_market: bool,
             "snapshot_time": row["snapshot_time"],
             "sport": row["sport"],
             "event_id": row["event_id"],
+            "provider_event_id": row.get("provider_event_id"),
             "commence_time": row["commence_time"],
+            "home_team": row.get("home_team"),
+            "away_team": row.get("away_team"),
             "game": f"{row['away_team']} @ {row['home_team']}",
             "market": row["market"],
             "selection": row["outcome_name"],
@@ -100,6 +105,8 @@ def build_signal_rows(snapshot_rows: list[dict], keep_one_side_per_market: bool,
             "odds": row["odds"],
             "implied_prob": row["implied_prob"],
             "consensus_prob": row["consensus_prob"],
+            "model_probability": row["consensus_prob"],
+            "market_probability": row["implied_prob"],
             "edge_pct": row["edge_pct"],
             "signal_tier": row["signal_tier"],
             "signal_rank": row["signal_rank"],
@@ -155,6 +162,12 @@ def main() -> None:
 
     signal_rows = build_signal_rows(snapshot_rows, cfg.keep_one_side_per_market, cfg)
     total_signal_rows = insert_signals(cfg.db_file, scan_id, signal_rows)
+    new_predictions, repeat_observations = record_predictions(cfg.db_file, signal_rows)
+    logging.info(
+        "Prediction ledger | new=%s | repeat_observations=%s",
+        new_predictions,
+        repeat_observations,
+    )
 
     signal_df = get_signal_report_df(cfg.db_file, scan_id, cfg.max_report_rows)
     diagnostics_df = get_diagnostics_df(cfg.db_file, scan_id) if cfg.save_diagnostics_sheet else None
