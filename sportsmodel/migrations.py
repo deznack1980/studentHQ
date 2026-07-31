@@ -4,6 +4,8 @@ import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
 
+from .leagues import list_leagues
+
 
 MIGRATIONS: tuple[tuple[int, str, str], ...] = (
     (
@@ -79,6 +81,24 @@ def _ensure_migration_table(conn: sqlite3.Connection) -> None:
     )
 
 
+def _seed_leagues(conn: sqlite3.Connection) -> None:
+    now = _utc_now()
+    conn.executemany(
+        """
+        INSERT INTO leagues(league_id, sport, display_name, active, created_at)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(league_id) DO UPDATE SET
+            sport = excluded.sport,
+            display_name = excluded.display_name,
+            active = excluded.active
+        """,
+        [
+            (league.code, league.sport, league.code, int(league.active), now)
+            for league in list_leagues(active_only=False)
+        ],
+    )
+
+
 def current_schema_version(db_file: str) -> int:
     with closing(sqlite3.connect(db_file)) as conn:
         _ensure_migration_table(conn)
@@ -111,4 +131,6 @@ def apply_migrations(db_file: str) -> list[int]:
                     (version, name, _utc_now()),
                 )
             applied.append(version)
+        _seed_leagues(conn)
+        conn.commit()
     return applied
