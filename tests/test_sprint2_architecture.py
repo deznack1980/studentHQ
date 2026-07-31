@@ -28,6 +28,7 @@ class Sprint2ArchitectureTests(unittest.TestCase):
                     "SELECT name FROM sqlite_master WHERE type = 'table'"
                 )
             }
+            league_count = conn.execute("SELECT COUNT(*) FROM leagues").fetchone()[0]
         self.assertTrue(
             {
                 "events",
@@ -39,6 +40,7 @@ class Sprint2ArchitectureTests(unittest.TestCase):
                 "schema_migrations",
             }.issubset(tables)
         )
+        self.assertGreaterEqual(league_count, 7)
 
     def test_league_registry_maps_both_providers(self):
         mlb = get_league("mlb")
