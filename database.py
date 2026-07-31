@@ -6,6 +6,8 @@ from typing import List, Optional, Tuple
 
 import pandas as pd
 
+from sportsmodel.migrations import apply_migrations
+
 
 def init_db(db_file: str) -> None:
     with sqlite3.connect(db_file) as conn:
@@ -81,6 +83,8 @@ def init_db(db_file: str) -> None:
         """)
 
         conn.commit()
+
+    apply_migrations(db_file)
 
 
 def _point_match_sql(point: Optional[float]) -> Tuple[str, tuple]:
