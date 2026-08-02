@@ -12,6 +12,7 @@ from database import (
     insert_scan_log,
     insert_signals,
 )
+from hq_sync import sync_hq_if_configured
 from odds_api import fetch_odds_for_sport
 from signals import (
     build_best_line_rows_for_game,
@@ -183,6 +184,8 @@ def main() -> None:
         len(snapshot_rows),
         total_signal_rows,
     )
+
+    sync_hq_if_configured(cfg.db_file)
 
     logging.info(
         "Done | games=%s | snapshot_rows=%s | report_rows=%s",
