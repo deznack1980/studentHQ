@@ -317,8 +317,14 @@ Set the bridge credential only in the runtime environment:
 
 ```bash
 SPORTSMODEL_HQ_TOKEN=your_private_bridge_token
+SPORTSMODEL_HQ_SITES_TOKEN=your_private_site_access_token
 SPORTSMODEL_HQ_URL=https://sportsmodel-hq.deznack.chatgpt.site
 ```
 
-If the token is absent, the pipeline logs that HQ sync is skipped and continues
-normally. A failed HQ request also never invalidates a completed model run.
+The bridge token authenticates the ingestion route. The Sites token allows the
+machine-to-machine request through the owner-only website gate. Both are stored
+as encrypted Codespaces secrets and neither is written to the repository.
+
+If the bridge token is absent, the pipeline logs that HQ sync is skipped and
+continues normally. A failed HQ request also never invalidates a completed model
+run.
