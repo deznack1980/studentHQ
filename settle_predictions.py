@@ -5,6 +5,7 @@ import logging
 import sqlite3
 
 from config import load_config
+from hq_sync import sync_hq_if_configured
 from odds_api import fetch_scores_for_sport
 from prediction_ledger import init_prediction_ledger, settle_completed_event
 
@@ -60,6 +61,7 @@ def main() -> None:
     init_prediction_ledger(cfg.db_file)
     total = sum(settle_sport(cfg.db_file, sport, cfg, args.days_from) for sport in cfg.sports)
     logging.info("Created %s new settlements", total)
+    sync_hq_if_configured(cfg.db_file)
 
 
 if __name__ == "__main__":
