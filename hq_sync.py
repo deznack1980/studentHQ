@@ -147,18 +147,22 @@ def build_hq_payload(db_file: str) -> dict[str, Any]:
     }
 
 
-def push_hq_payload(base_url: str, token: str, payload: dict[str, Any], timeout: int = 30) -> dict[str, Any]:
+def push_hq_payload(\n    base_url: str,\n    token: str,\n    payload: dict[str, Any],\n    timeout: int = 30,\n    sites_token: str | None = None,\n) -> dict[str, Any]:
     endpoint = f"{base_url.rstrip('/')}/api/hq/ingest"
     if not endpoint.startswith("https://"):
         raise ValueError("SPORTSMODEL_HQ_URL must use HTTPS")
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+        "User-Agent": "SportsModel-HQ-Sync/1.0",
+    }
+    if sites_token:
+        headers["OAI-Sites-Authorization"] = f"Bearer {sites_token}"
+
     request = Request(
         endpoint,
         data=json.dumps(payload, separators=(",", ":")).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "User-Agent": "SportsModel-HQ-Sync/1.0",
-        },
+        headers=headers,
         method="POST",
     )
     try:
@@ -175,12 +179,13 @@ def sync_hq_if_configured(db_file: str) -> bool:
     """Push to HQ when configured; never make a successful model scan fail."""
     base_url = os.environ.get("SPORTSMODEL_HQ_URL", DEFAULT_HQ_URL).strip()
     token = os.environ.get("SPORTSMODEL_HQ_TOKEN", "").strip()
+    sites_token = os.environ.get("SPORTSMODEL_HQ_SITES_TOKEN", "").strip()
     if not token:
         logging.info("SportsModel HQ sync skipped: bridge is not configured")
         return False
     try:
         payload = build_hq_payload(db_file)
-        result = push_hq_payload(base_url, token, payload)
+        result = push_hq_payload(base_url, token, payload, sites_token=sites_token)
         logging.info(
             "SportsModel HQ sync complete | picks=%s | accepted=%s",
             len(payload["picks"]),
