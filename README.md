@@ -305,3 +305,20 @@ the same prediction cannot receive duplicate settlement rows.
 Daily reporting no longer substitutes historical games when no live games are
 available. It removes a stale `daily_report.csv` rather than presenting old picks
 as current.
+
+
+## SportsModel HQ Sync
+
+Sprint 2 can publish the canonical paper ledger to SportsModel HQ after every
+odds scan and settlement run. The sync is read-only from the model's perspective
+and never includes provider API keys or personal information.
+
+Set the bridge credential only in the runtime environment:
+
+```bash
+SPORTSMODEL_HQ_TOKEN=your_private_bridge_token
+SPORTSMODEL_HQ_URL=https://sportsmodel-hq.deznack.chatgpt.site
+```
+
+If the token is absent, the pipeline logs that HQ sync is skipped and continues
+normally. A failed HQ request also never invalidates a completed model run.
