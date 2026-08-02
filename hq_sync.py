@@ -147,7 +147,13 @@ def build_hq_payload(db_file: str) -> dict[str, Any]:
     }
 
 
-def push_hq_payload(\n    base_url: str,\n    token: str,\n    payload: dict[str, Any],\n    timeout: int = 30,\n    sites_token: str | None = None,\n) -> dict[str, Any]:
+def push_hq_payload(
+    base_url: str,
+    token: str,
+    payload: dict[str, Any],
+    timeout: int = 30,
+    sites_token: str | None = None,
+) -> dict[str, Any]:
     endpoint = f"{base_url.rstrip('/')}/api/hq/ingest"
     if not endpoint.startswith("https://"):
         raise ValueError("SPORTSMODEL_HQ_URL must use HTTPS")
