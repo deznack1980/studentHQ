@@ -6,6 +6,10 @@ from typing import List, Optional, Tuple
 
 import pandas as pd
 
+from sportsmodel_runtime import ensure_sportsmodel_package
+
+ensure_sportsmodel_package()
+
 from sportsmodel.migrations import apply_migrations
 
 
