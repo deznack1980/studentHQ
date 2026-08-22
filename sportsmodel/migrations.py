@@ -62,6 +62,67 @@ MIGRATIONS: tuple[tuple[int, str, str], ...] = (
             ON data_ingestion_runs(provider, league_id, dataset, started_at);
         """,
     ),
+    (
+        2,
+        "prediction_ledger_and_publishing",
+        """
+        CREATE TABLE IF NOT EXISTS predictions (
+            prediction_id TEXT PRIMARY KEY,
+            created_at TEXT NOT NULL,
+            prediction_time TEXT NOT NULL,
+            league_id TEXT NOT NULL,
+            event_id TEXT NOT NULL,
+            commence_time TEXT,
+            home_team TEXT,
+            away_team TEXT,
+            market TEXT NOT NULL,
+            selection TEXT NOT NULL,
+            point REAL,
+            model_probability REAL NOT NULL,
+            market_probability REAL,
+            edge_pct REAL,
+            offered_odds INTEGER,
+            bookmaker TEXT,
+            model_name TEXT NOT NULL,
+            model_version TEXT NOT NULL,
+            feature_version TEXT,
+            confidence_score REAL,
+            recommendation TEXT NOT NULL DEFAULT 'TRACK',
+            stake_units REAL NOT NULL DEFAULT 0,
+            is_published INTEGER NOT NULL DEFAULT 0 CHECK(is_published IN (0, 1)),
+            publish_channel TEXT,
+            public_slug TEXT,
+            rationale TEXT,
+            status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','settled','void')),
+            result TEXT CHECK(result IN ('win','loss','push','void') OR result IS NULL),
+            pnl_units REAL,
+            closing_odds INTEGER,
+            closing_market_probability REAL,
+            clv_pct REAL,
+            settled_at TEXT,
+            UNIQUE(event_id, market, selection, point, model_version, prediction_time)
+        );
+
+        CREATE TABLE IF NOT EXISTS prediction_audit (
+            audit_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            prediction_id TEXT NOT NULL REFERENCES predictions(prediction_id),
+            recorded_at TEXT NOT NULL,
+            action TEXT NOT NULL,
+            payload_json TEXT
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_predictions_time
+            ON predictions(prediction_time DESC);
+        CREATE INDEX IF NOT EXISTS idx_predictions_league_status
+            ON predictions(league_id, status, prediction_time DESC);
+        CREATE INDEX IF NOT EXISTS idx_predictions_publish
+            ON predictions(is_published, publish_channel, prediction_time DESC);
+        CREATE INDEX IF NOT EXISTS idx_predictions_model
+            ON predictions(model_name, model_version, prediction_time DESC);
+        CREATE INDEX IF NOT EXISTS idx_prediction_audit_prediction
+            ON prediction_audit(prediction_id, recorded_at);
+        """,
+    ),
 )
 
 
