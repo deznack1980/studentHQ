@@ -123,6 +123,19 @@ MIGRATIONS: tuple[tuple[int, str, str], ...] = (
             ON prediction_audit(prediction_id, recorded_at);
         """,
     ),
+    (
+        3,
+        "prediction_modes_and_provider_ids",
+        """
+        ALTER TABLE predictions ADD COLUMN provider_event_id TEXT;
+        ALTER TABLE predictions ADD COLUMN data_mode TEXT NOT NULL DEFAULT 'historical';
+        ALTER TABLE predictions ADD COLUMN source_type TEXT NOT NULL DEFAULT 'model';
+        CREATE INDEX IF NOT EXISTS idx_predictions_provider_event
+            ON predictions(provider_event_id, status);
+        CREATE INDEX IF NOT EXISTS idx_predictions_mode
+            ON predictions(data_mode, is_published, prediction_time DESC);
+        """,
+    ),
 )
 
 
