@@ -42,7 +42,20 @@ class AppConfig:
 def _clean_api_key(value: str | None) -> str:
     if value is None:
         return ""
-    return value.strip().strip('"').strip("'")
+    return value.strip().strip('"').strip("'").strip()
+
+
+def _load_odds_api_key() -> str:
+    """Load the one authoritative credential source: ODDS_API_KEY."""
+    api_key = _clean_api_key(os.environ.get("ODDS_API_KEY"))
+    if not api_key:
+        raise ValueError(
+            "ODDS_API_KEY environment variable not set. "
+            "SportsModel does not read API_KEY.txt or config.yaml for secrets."
+        )
+    if any(ch.isspace() for ch in api_key):
+        raise ValueError("ODDS_API_KEY contains whitespace and is not valid.")
+    return api_key
 
 
 def load_config(config_file: str = "config.yaml") -> AppConfig:
@@ -52,9 +65,7 @@ def load_config(config_file: str = "config.yaml") -> AppConfig:
     except FileNotFoundError as exc:
         raise FileNotFoundError(f"Missing config file: {config_file}") from exc
 
-    api_key = _clean_api_key(os.environ.get("ODDS_API_KEY"))
-    if not api_key:
-        raise ValueError("ODDS_API_KEY environment variable not set.")
+    api_key = _load_odds_api_key()
 
     return AppConfig(
         api_key=api_key,
