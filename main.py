@@ -21,10 +21,9 @@ from signals import (
     rank_signal_rows,
     utc_now_iso,
 )
+from sportsmodel.prediction_ledger import record_market_signals
 
 import pandas as pd
-
-from prediction_ledger import record_predictions
 
 
 def save_excel_report(output_file: str, signal_df: pd.DataFrame, diagnostics_df: pd.DataFrame | None) -> None:
@@ -42,10 +41,8 @@ def save_excel_report(output_file: str, signal_df: pd.DataFrame, diagnostics_df:
 
     with pd.ExcelWriter(output_file, engine="openpyxl") as writer:
         signal_export.to_excel(writer, sheet_name="signals", index=False)
-
         ws = writer.sheets["signals"]
         ws.freeze_panes = "A2"
-
         for col in ws.columns:
             max_len = 0
             col_letter = col[0].column_letter
@@ -58,7 +55,6 @@ def save_excel_report(output_file: str, signal_df: pd.DataFrame, diagnostics_df:
             diagnostics_df.to_excel(writer, sheet_name="diagnostics", index=False)
             dws = writer.sheets["diagnostics"]
             dws.freeze_panes = "A2"
-
             for col in dws.columns:
                 max_len = 0
                 col_letter = col[0].column_letter
@@ -72,10 +68,8 @@ def save_excel_report(output_file: str, signal_df: pd.DataFrame, diagnostics_df:
 
 def build_signal_rows(snapshot_rows: list[dict], keep_one_side_per_market: bool, cfg) -> list[dict]:
     candidate_rows = [r for r in snapshot_rows if r["signal_tier"] in ("WATCH", "BET")]
-
     if keep_one_side_per_market:
         candidate_rows = keep_best_one_side_per_market(candidate_rows)
-
     candidate_rows = rank_signal_rows(candidate_rows, cfg)
     candidate_rows = candidate_rows[:cfg.max_report_rows]
 
@@ -86,7 +80,6 @@ def build_signal_rows(snapshot_rows: list[dict], keep_one_side_per_market: bool,
             notes.append(f"MoveOpen={row['move_from_open']}")
         if row.get("move_from_prev") is not None:
             notes.append(f"MovePrev={row['move_from_prev']}")
-
         signals.append({
             "signal_id": str(uuid.uuid4()),
             "scan_id": row["scan_id"],
@@ -121,22 +114,16 @@ def build_signal_rows(snapshot_rows: list[dict], keep_one_side_per_market: bool,
             "pnl_units": None,
             "notes": " | ".join(notes) if notes else None,
         })
-
     return signals
 
 
 def main() -> None:
     cfg = load_config()
-
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
-        handlers=[
-            logging.FileHandler(cfg.log_file, encoding="utf-8"),
-            logging.StreamHandler(),
-        ],
+        handlers=[logging.FileHandler(cfg.log_file, encoding="utf-8"), logging.StreamHandler()],
     )
-
     init_db(cfg.db_file)
 
     scan_id = str(uuid.uuid4())
@@ -148,31 +135,26 @@ def main() -> None:
         games = fetch_odds_for_sport(sport, cfg)
         if not games:
             continue
-
         total_games += len(games)
-
         for game in games:
-            rows = build_best_line_rows_for_game(game, sport, cfg)
-            all_best_line_rows.extend(rows)
+            all_best_line_rows.extend(build_best_line_rows_for_game(game, sport, cfg))
 
     snapshot_rows = insert_line_snapshots(cfg.db_file, scan_id, all_best_line_rows)
-
     for row in snapshot_rows:
         row["scan_id"] = scan_id
         row["signal_tier"] = classify_signal(row["edge_pct"], cfg)
 
     signal_rows = build_signal_rows(snapshot_rows, cfg.keep_one_side_per_market, cfg)
     total_signal_rows = insert_signals(cfg.db_file, scan_id, signal_rows)
-    new_predictions, repeat_observations = record_predictions(cfg.db_file, signal_rows)
+    new_predictions, skipped_predictions = record_market_signals(cfg.db_file, signal_rows)
     logging.info(
-        "Prediction ledger | new=%s | repeat_observations=%s",
+        "Canonical prediction ledger | new=%s | skipped_duplicates=%s",
         new_predictions,
-        repeat_observations,
+        skipped_predictions,
     )
 
     signal_df = get_signal_report_df(cfg.db_file, scan_id, cfg.max_report_rows)
     diagnostics_df = get_diagnostics_df(cfg.db_file, scan_id) if cfg.save_diagnostics_sheet else None
-
     save_excel_report(cfg.output_file, signal_df, diagnostics_df)
 
     insert_scan_log(
@@ -184,9 +166,7 @@ def main() -> None:
         len(snapshot_rows),
         total_signal_rows,
     )
-
     sync_hq_if_configured(cfg.db_file)
-
     logging.info(
         "Done | games=%s | snapshot_rows=%s | report_rows=%s",
         total_games,
