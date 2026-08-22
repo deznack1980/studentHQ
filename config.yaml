@@ -1,3 +1,18 @@
+# SportsModel market-data configuration
+# Secrets are NOT stored here. ODDS_API_KEY comes from the environment.
+
+sports:
+  - baseball_mlb
+  - basketball_wnba
+  - americanfootball_nfl
+  - americanfootball_ncaaf
+  - basketball_nba
+  - basketball_ncaab
+
+region: us
+markets: h2h,spreads,totals
+odds_format: american
+
 watch_threshold: 0.15
 bet_threshold: 0.35
 
@@ -17,3 +32,7 @@ min_books_required: 3
 min_edge_for_signal: 0.15
 movement_bonus_weight: 0.15
 disagreement_bonus_weight: 0.5
+
+output_file: value_bets.xlsx
+db_file: sports_intelligence.db
+log_file: sports_engine.log
