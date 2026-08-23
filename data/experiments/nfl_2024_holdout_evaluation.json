@@ -1,0 +1,173 @@
+{
+  "certification_id": "751b1b34-bafe-42b3-a2f0-d811e1c8d798",
+  "certified_candidate_manifest_path": "data\\manifests\\nfl_candidate_certification_v1.json",
+  "certified_candidate_manifest_sha256": "d11a65eb573a72f24aad34d0acc49f97894575fd7423b14330a96da43b1d6529",
+  "class_balance": {
+    "home_win_rate": 0.5331,
+    "n_away_wins": 127,
+    "n_home_wins": 145
+  },
+  "code_git_commit_sha_before_evaluation": "7b8043e8d525041d0ed420a8202464dbba11cd97",
+  "consumption_statement": "NFL season 2024 has now been evaluated as the final holdout for the certified candidate referenced above. It is PERMANENTLY CONSUMED as a fresh, untouched model-selection holdout and must never again be treated as such.",
+  "dataset_feature_set_version": "football-v1",
+  "dataset_manifest_id": "2e717c88-1398-4736-8ea4-7e462f30f935",
+  "dataset_manifest_path": "data\\manifests\\football_v1_nfl_2016_2025.json",
+  "evaluated_at": "2026-08-23T22:38:42.980223+00:00",
+  "feature_count": 30,
+  "feature_list": [
+    "depth_chart_player_count",
+    "explosive_play_rate_season",
+    "games_played_prior",
+    "injury_burden_count",
+    "is_home",
+    "off_epa_per_play_season",
+    "off_yards_per_play_season",
+    "opponent_rolling_win_rate_5",
+    "plays_per_game_season",
+    "rest_days",
+    "rest_days_differential",
+    "rolling_point_diff_10",
+    "rolling_point_diff_3",
+    "rolling_point_diff_5",
+    "rolling_points_allowed_10",
+    "rolling_points_allowed_3",
+    "rolling_points_allowed_5",
+    "rolling_points_scored_10",
+    "rolling_points_scored_3",
+    "rolling_points_scored_5",
+    "rolling_win_rate_10",
+    "rolling_win_rate_3",
+    "rolling_win_rate_5",
+    "roster_continuity_rate",
+    "short_rest_indicator",
+    "snap_share_avg_prior_game",
+    "strength_of_schedule_proxy",
+    "success_rate_season",
+    "third_down_conversion_rate_season",
+    "turnover_margin_season"
+  ],
+  "games": {
+    "eligible_games": 272,
+    "excluded_games": 0,
+    "exclusion_reason": "tied games excluded from the binary classification target (home_score == away_score), the same rule applied to every development-window season in the walk-forward phase",
+    "raw_season_games": 272
+  },
+  "holdout_season": 2024,
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "penalty": "l2"
+  },
+  "league": "NFL",
+  "metrics": {
+    "accuracy": 0.6691176470588235,
+    "brier_score": 0.2166274803956415,
+    "calibration_table": [
+      {
+        "mean_predicted": 0.2765,
+        "n": 28,
+        "observed_rate": 0.3214
+      },
+      {
+        "mean_predicted": 0.3861,
+        "n": 27,
+        "observed_rate": 0.3704
+      },
+      {
+        "mean_predicted": 0.4465,
+        "n": 27,
+        "observed_rate": 0.2963
+      },
+      {
+        "mean_predicted": 0.4763,
+        "n": 27,
+        "observed_rate": 0.2963
+      },
+      {
+        "mean_predicted": 0.5095,
+        "n": 27,
+        "observed_rate": 0.4074
+      },
+      {
+        "mean_predicted": 0.5546,
+        "n": 27,
+        "observed_rate": 0.6296
+      },
+      {
+        "mean_predicted": 0.6145,
+        "n": 27,
+        "observed_rate": 0.6296
+      },
+      {
+        "mean_predicted": 0.6675,
+        "n": 27,
+        "observed_rate": 0.7778
+      },
+      {
+        "mean_predicted": 0.7316,
+        "n": 27,
+        "observed_rate": 0.7778
+      },
+      {
+        "mean_predicted": 0.8291,
+        "n": 28,
+        "observed_rate": 0.8214
+      }
+    ],
+    "expected_calibration_error": 0.0744,
+    "log_loss": 0.6253437952964598,
+    "n": 272,
+    "roc_auc": 0.7204452891664404
+  },
+  "model_class": "sportsmodel.model_training.models.FullLogisticRegression",
+  "naive_baseline_metrics": {
+    "accuracy": 0.5330882352941176,
+    "brier_score": 0.24917048595033703,
+    "calibration_table": [
+      {
+        "mean_predicted": 0.5494,
+        "n": 272,
+        "observed_rate": 0.5331
+      }
+    ],
+    "expected_calibration_error": 0.0163,
+    "log_loss": 0.6914907154748221,
+    "n": 272,
+    "roc_auc": 0.5
+  },
+  "phase": "NFL Final Holdout Evaluation",
+  "prediction_distribution": {
+    "max": 0.9202,
+    "mean": 0.5492,
+    "min": 0.1179,
+    "quantiles": {
+      "0.1": 0.3457,
+      "0.25": 0.4445,
+      "0.5": 0.5206,
+      "0.75": 0.6627,
+      "0.9": 0.7615
+    },
+    "std": 0.1613
+  },
+  "prediction_level_output_n": 272,
+  "prediction_level_output_path": "data\\experiments\\nfl_2024_holdout_predictions.jsonl",
+  "prediction_level_output_sha256": "02e6a4063fc2510073ca2af7cfbb9ade67817dc63d764b986534d92741b32b33",
+  "preprocessing": {
+    "imputation": "per-training-fold median imputation (sklearn SimpleImputer, keep_empty_features=True)",
+    "missingness_indicators": "one binary __was_missing column per feature with any missingness in that training fold",
+    "post_model_calibration": "none -- dev-only isotonic/Platt comparison on the validation season did not improve calibration (see report)",
+    "scaling": "none -- raw home-minus-away diffed feature magnitudes, L2-regularized logistic regression"
+  },
+  "random_seed": 42,
+  "status": "CONSUMED",
+  "training_seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ]
+}

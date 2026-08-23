@@ -1,0 +1,8 @@
+{
+  "artifact_path": "data\\experiments\\nfl_2024_holdout_evaluation.json",
+  "artifact_sha256": "cc918d9e8d9df266b1e4ab94fd107171a8ca05f30e8f2d41c471c0fbd32c58c1",
+  "consumed_at": "2026-08-23T22:38:42.980223+00:00",
+  "holdout_season": 2024,
+  "league": "NFL",
+  "status": "CONSUMED"
+}
