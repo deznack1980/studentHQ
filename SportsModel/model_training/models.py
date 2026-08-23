@@ -126,6 +126,37 @@ class FullLogisticRegression:
 
 
 @dataclass
+class FeatureSubsetLogisticRegression:
+    """Logistic regression restricted to an explicit, named feature subset --
+    same imputation policy as FullLogisticRegression. Used only for the
+    controlled feature-family ablation family (Priority 3 of the NFL
+    diagnostics phase): core/simple, one-family-only, and full-minus-one-
+    family configurations, never for unrestricted feature search."""
+    features: tuple[str, ...]
+    name: str = "feature_subset_lr"
+    config: dict = field(default_factory=dict)
+    _model: LogisticRegression | None = field(init=False, default=None)
+    _imputer: _ImputeWithIndicators | None = field(init=False, default=None)
+
+    def __post_init__(self) -> None:
+        if not self.config:
+            self.config = {"C": 1.0, "features": list(self.features)}
+
+    def fit(self, X: pd.DataFrame, y: pd.Series) -> "FeatureSubsetLogisticRegression":
+        Xs = X[list(self.features)]
+        self._imputer = _ImputeWithIndicators()
+        Xt = self._imputer.fit_transform(Xs)
+        self._model = LogisticRegression(C=self.config["C"], max_iter=2000, random_state=RANDOM_SEED)
+        self._model.fit(Xt, y)
+        return self
+
+    def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
+        Xs = X[list(self.features)]
+        Xt = self._imputer.transform(Xs)
+        return self._model.predict_proba(Xt)[:, 1]
+
+
+@dataclass
 class HistGradientBoosting:
     """The one nonlinear candidate. Native NaN handling -- no imputation,
     no fabricated zeros, no missingness indicators needed (the algorithm

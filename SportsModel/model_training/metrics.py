@@ -44,6 +44,18 @@ def _calibration_table(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10)
     ]
 
 
+def expected_calibration_error(calibration_table: list[dict]) -> float:
+    """Sample-weighted mean absolute gap between predicted and observed rate
+    across the calibration table's bins -- the standard ECE definition."""
+    total_n = sum(bin_["n"] for bin_ in calibration_table)
+    if total_n == 0:
+        return 0.0
+    weighted_gap = sum(
+        bin_["n"] * abs(bin_["mean_predicted"] - bin_["observed_rate"]) for bin_ in calibration_table
+    )
+    return weighted_gap / total_n
+
+
 def evaluate(y_true, y_prob) -> EvalMetrics:
     y_true = np.asarray(y_true, dtype=float)
     y_prob = np.clip(np.asarray(y_prob, dtype=float), 1e-6, 1 - 1e-6)

@@ -1,0 +1,94 @@
+{
+  "certification_decision": "A",
+  "certification_decision_meaning": "The existing 30-feature logistic regression remains the candidate, unchanged. No feature family removed, no post-model calibration layer added.",
+  "certification_id": "751b1b34-bafe-42b3-a2f0-d811e1c8d798",
+  "certified_at": "2026-08-23T22:09:05.585241+00:00",
+  "code_git_commit_sha": "8fde74e750a3745a11c61dc9db417e63d7ba6ee0",
+  "dataset_feature_set_version": "football-v1",
+  "dataset_manifest_id": "2e717c88-1398-4736-8ea4-7e462f30f935",
+  "dataset_manifest_path": "data\\manifests\\football_v1_nfl_2016_2025.json",
+  "diagnostics_artifact_path": "data/experiments/nfl_diagnostics_report.json",
+  "evaluation_protocol": {
+    "excluded_metrics": [
+      "ROI",
+      "profit",
+      "any betting/wagering metric"
+    ],
+    "primary_metric": "log_loss",
+    "secondary_metrics": [
+      "brier_score",
+      "roc_auc",
+      "accuracy",
+      "calibration_table",
+      "expected_calibration_error"
+    ],
+    "selection_rule": "must beat naive_base_rate on log_loss in every development-window origin, not merely on average"
+  },
+  "feature_count": 30,
+  "feature_list": [
+    "depth_chart_player_count",
+    "explosive_play_rate_season",
+    "games_played_prior",
+    "injury_burden_count",
+    "is_home",
+    "off_epa_per_play_season",
+    "off_yards_per_play_season",
+    "opponent_rolling_win_rate_5",
+    "plays_per_game_season",
+    "rest_days",
+    "rest_days_differential",
+    "rolling_point_diff_10",
+    "rolling_point_diff_3",
+    "rolling_point_diff_5",
+    "rolling_points_allowed_10",
+    "rolling_points_allowed_3",
+    "rolling_points_allowed_5",
+    "rolling_points_scored_10",
+    "rolling_points_scored_3",
+    "rolling_points_scored_5",
+    "rolling_win_rate_10",
+    "rolling_win_rate_3",
+    "rolling_win_rate_5",
+    "roster_continuity_rate",
+    "short_rest_indicator",
+    "snap_share_avg_prior_game",
+    "strength_of_schedule_proxy",
+    "success_rate_season",
+    "third_down_conversion_rate_season",
+    "turnover_margin_season"
+  ],
+  "holdout_status": "2024 not evaluated; this manifest exists to make that evaluation reproducible when authorized",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "penalty": "l2"
+  },
+  "league": "NFL",
+  "model_class": "sportsmodel.model_training.models.FullLogisticRegression",
+  "model_family": "full_logistic_regression",
+  "phase": "NFL Model Diagnostics and Candidate Certification",
+  "preprocessing": {
+    "imputation": "per-training-fold median imputation (sklearn SimpleImputer, keep_empty_features=True)",
+    "missingness_indicators": "one binary __was_missing column per feature with any missingness in that training fold",
+    "post_model_calibration": "none -- dev-only isotonic/Platt comparison on the validation season did not improve calibration (see report)",
+    "scaling": "none -- raw home-minus-away diffed feature magnitudes, L2-regularized logistic regression"
+  },
+  "random_seed": 42,
+  "report_path": "docs/football_nfl_diagnostics_and_certification.md",
+  "training_window_policy": {
+    "development_seasons": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "starts_at_season": 2016,
+    "type": "expanding chronological window",
+    "validation_season": 2023,
+    "walk_forward_origins": "train on 2016..eval_season-1, evaluate on eval_season, for eval_season in 2019..2023"
+  }
+}

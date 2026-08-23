@@ -1,0 +1,2954 @@
+{
+  "ablation": {
+    "core_baseline_4feat": {
+      "aggregate": {
+        "accuracy": 0.5953,
+        "brier_score": 0.2367,
+        "log_loss": 0.667,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6345
+      },
+      "n_features": 4,
+      "per_origin_brier": {
+        "2019": 0.23951630400851034,
+        "2020": 0.23631943319380463,
+        "2021": 0.24351557476479144,
+        "2022": 0.22799137125809588,
+        "2023": 0.23635182182200395
+      },
+      "per_origin_log_loss": {
+        "2019": 0.6731836569866302,
+        "2020": 0.6663995430843922,
+        "2021": 0.684890271623684,
+        "2022": 0.6458300975986,
+        "2023": 0.6651026767202841
+      },
+      "validation_2023": {
+        "accuracy": 0.5919117647058824,
+        "brier_score": 0.23635182182200395,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.312,
+            "n": 28,
+            "observed_rate": 0.4643
+          },
+          {
+            "mean_predicted": 0.4608,
+            "n": 40,
+            "observed_rate": 0.4
+          },
+          {
+            "mean_predicted": 0.4966,
+            "n": 30,
+            "observed_rate": 0.5
+          },
+          {
+            "mean_predicted": 0.5297,
+            "n": 29,
+            "observed_rate": 0.5172
+          },
+          {
+            "mean_predicted": 0.5381,
+            "n": 34,
+            "observed_rate": 0.5385
+          },
+          {
+            "mean_predicted": 0.5419,
+            "n": 30,
+            "observed_rate": 0.4615
+          },
+          {
+            "mean_predicted": 0.5704,
+            "n": 27,
+            "observed_rate": 0.5185
+          },
+          {
+            "mean_predicted": 0.6317,
+            "n": 27,
+            "observed_rate": 0.7407
+          },
+          {
+            "mean_predicted": 0.6879,
+            "n": 27,
+            "observed_rate": 0.6667
+          },
+          {
+            "mean_predicted": 0.7884,
+            "n": 28,
+            "observed_rate": 0.7857
+          }
+        ],
+        "log_loss": 0.6651026767202841,
+        "n": 272,
+        "roc_auc": 0.6261835695911555
+      }
+    },
+    "efficiency_only": {
+      "aggregate": {
+        "accuracy": 0.6051,
+        "brier_score": 0.238,
+        "log_loss": 0.6698,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6408
+      },
+      "n_features": 7,
+      "per_origin_brier": {
+        "2019": 0.2493550203349932,
+        "2020": 0.2308044821697593,
+        "2021": 0.24064616363237684,
+        "2022": 0.22875838181071487,
+        "2023": 0.24066927354798745
+      },
+      "per_origin_log_loss": {
+        "2019": 0.695829000832796,
+        "2020": 0.6529624730902873,
+        "2021": 0.6757006842305715,
+        "2022": 0.6499985024015627,
+        "2023": 0.6751247051464497
+      },
+      "validation_2023": {
+        "accuracy": 0.6323529411764706,
+        "brier_score": 0.24066927354798745,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.3225,
+            "n": 28,
+            "observed_rate": 0.4643
+          },
+          {
+            "mean_predicted": 0.4203,
+            "n": 27,
+            "observed_rate": 0.4444
+          },
+          {
+            "mean_predicted": 0.4758,
+            "n": 33,
+            "observed_rate": 0.3939
+          },
+          {
+            "mean_predicted": 0.4951,
+            "n": 37,
+            "observed_rate": 0.3333
+          },
+          {
+            "mean_predicted": 0.5307,
+            "n": 27,
+            "observed_rate": 0.5926
+          },
+          {
+            "mean_predicted": 0.574,
+            "n": 27,
+            "observed_rate": 0.7407
+          },
+          {
+            "mean_predicted": 0.6009,
+            "n": 27,
+            "observed_rate": 0.7037
+          },
+          {
+            "mean_predicted": 0.6375,
+            "n": 27,
+            "observed_rate": 0.5926
+          },
+          {
+            "mean_predicted": 0.6878,
+            "n": 27,
+            "observed_rate": 0.5185
+          },
+          {
+            "mean_predicted": 0.7704,
+            "n": 28,
+            "observed_rate": 0.75
+          }
+        ],
+        "log_loss": 0.6751247051464497,
+        "n": 272,
+        "roc_auc": 0.6088336708445077
+      }
+    },
+    "full_30feat": {
+      "aggregate": {
+        "accuracy": 0.6157,
+        "brier_score": 0.2348,
+        "log_loss": 0.6631,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6519
+      },
+      "n_features": 30,
+      "per_origin_brier": {
+        "2019": 0.24410383010344266,
+        "2020": 0.22638265068112426,
+        "2021": 0.24698027784362328,
+        "2022": 0.22072731390118477,
+        "2023": 0.23556354345097907
+      },
+      "per_origin_log_loss": {
+        "2019": 0.682321300971233,
+        "2020": 0.6453545514969776,
+        "2021": 0.6932131445200618,
+        "2022": 0.6292895375347533,
+        "2023": 0.6649140277788945
+      },
+      "validation_2023": {
+        "accuracy": 0.5955882352941176,
+        "brier_score": 0.23556354345097907,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.2909,
+            "n": 28,
+            "observed_rate": 0.4286
+          },
+          {
+            "mean_predicted": 0.4044,
+            "n": 27,
+            "observed_rate": 0.3333
+          },
+          {
+            "mean_predicted": 0.4651,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.4975,
+            "n": 27,
+            "observed_rate": 0.6296
+          },
+          {
+            "mean_predicted": 0.5243,
+            "n": 27,
+            "observed_rate": 0.4074
+          },
+          {
+            "mean_predicted": 0.5657,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.607,
+            "n": 27,
+            "observed_rate": 0.6296
+          },
+          {
+            "mean_predicted": 0.6572,
+            "n": 27,
+            "observed_rate": 0.6667
+          },
+          {
+            "mean_predicted": 0.7062,
+            "n": 27,
+            "observed_rate": 0.7407
+          },
+          {
+            "mean_predicted": 0.8073,
+            "n": 28,
+            "observed_rate": 0.6786
+          }
+        ],
+        "log_loss": 0.6649140277788945,
+        "n": 272,
+        "roc_auc": 0.6300147775162827
+      }
+    },
+    "full_minus_efficiency": {
+      "aggregate": {
+        "accuracy": 0.5953,
+        "brier_score": 0.236,
+        "log_loss": 0.6656,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6448
+      },
+      "n_features": 23,
+      "per_origin_brier": {
+        "2019": 0.23916754007681063,
+        "2020": 0.23344239600664002,
+        "2021": 0.24903016941964118,
+        "2022": 0.2221197648059555,
+        "2023": 0.23621990955954686
+      },
+      "per_origin_log_loss": {
+        "2019": 0.6711666649147391,
+        "2020": 0.6606845269078978,
+        "2021": 0.6971870634268378,
+        "2022": 0.6330170927301842,
+        "2023": 0.665976841971221
+      },
+      "validation_2023": {
+        "accuracy": 0.5772058823529411,
+        "brier_score": 0.23621990955954686,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.3037,
+            "n": 28,
+            "observed_rate": 0.4286
+          },
+          {
+            "mean_predicted": 0.4236,
+            "n": 27,
+            "observed_rate": 0.4074
+          },
+          {
+            "mean_predicted": 0.4753,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.5069,
+            "n": 27,
+            "observed_rate": 0.5185
+          },
+          {
+            "mean_predicted": 0.5346,
+            "n": 27,
+            "observed_rate": 0.3333
+          },
+          {
+            "mean_predicted": 0.5621,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.5934,
+            "n": 27,
+            "observed_rate": 0.6296
+          },
+          {
+            "mean_predicted": 0.6389,
+            "n": 27,
+            "observed_rate": 0.6667
+          },
+          {
+            "mean_predicted": 0.6914,
+            "n": 27,
+            "observed_rate": 0.7407
+          },
+          {
+            "mean_predicted": 0.8016,
+            "n": 28,
+            "observed_rate": 0.7143
+          }
+        ],
+        "log_loss": 0.665976841971221,
+        "n": 272,
+        "roc_auc": 0.6272782004269061
+      }
+    },
+    "full_minus_personnel": {
+      "aggregate": {
+        "accuracy": 0.6082,
+        "brier_score": 0.2354,
+        "log_loss": 0.6641,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6481
+      },
+      "n_features": 26,
+      "per_origin_brier": {
+        "2019": 0.24448324333680796,
+        "2020": 0.22888776229966307,
+        "2021": 0.24288477213967616,
+        "2022": 0.222800127969067,
+        "2023": 0.23795046693510766
+      },
+      "per_origin_log_loss": {
+        "2019": 0.6818252528506015,
+        "2020": 0.6513850085631847,
+        "2021": 0.6840433046601232,
+        "2022": 0.633747260535768,
+        "2023": 0.6696371335796814
+      },
+      "validation_2023": {
+        "accuracy": 0.6102941176470589,
+        "brier_score": 0.23795046693510766,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.2815,
+            "n": 28,
+            "observed_rate": 0.4286
+          },
+          {
+            "mean_predicted": 0.3992,
+            "n": 27,
+            "observed_rate": 0.3704
+          },
+          {
+            "mean_predicted": 0.4602,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.4849,
+            "n": 27,
+            "observed_rate": 0.4444
+          },
+          {
+            "mean_predicted": 0.5248,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.5734,
+            "n": 27,
+            "observed_rate": 0.6667
+          },
+          {
+            "mean_predicted": 0.6115,
+            "n": 27,
+            "observed_rate": 0.6667
+          },
+          {
+            "mean_predicted": 0.6526,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.7074,
+            "n": 27,
+            "observed_rate": 0.6296
+          },
+          {
+            "mean_predicted": 0.8068,
+            "n": 28,
+            "observed_rate": 0.75
+          }
+        ],
+        "log_loss": 0.6696371335796814,
+        "n": 272,
+        "roc_auc": 0.623775381752504
+      }
+    },
+    "full_minus_rest_schedule": {
+      "aggregate": {
+        "accuracy": 0.6157,
+        "brier_score": 0.234,
+        "log_loss": 0.6615,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6545
+      },
+      "n_features": 26,
+      "per_origin_brier": {
+        "2019": 0.24197657703344636,
+        "2020": 0.22683127202678377,
+        "2021": 0.24469435489283936,
+        "2022": 0.22053828431769212,
+        "2023": 0.2361220231537636
+      },
+      "per_origin_log_loss": {
+        "2019": 0.6774914710665569,
+        "2020": 0.646399052518303,
+        "2021": 0.6883532057511289,
+        "2022": 0.6288936433730217,
+        "2023": 0.6660974907572726
+      },
+      "validation_2023": {
+        "accuracy": 0.5882352941176471,
+        "brier_score": 0.2361220231537636,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.2884,
+            "n": 28,
+            "observed_rate": 0.4286
+          },
+          {
+            "mean_predicted": 0.4045,
+            "n": 27,
+            "observed_rate": 0.3333
+          },
+          {
+            "mean_predicted": 0.4645,
+            "n": 27,
+            "observed_rate": 0.5185
+          },
+          {
+            "mean_predicted": 0.498,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.5252,
+            "n": 27,
+            "observed_rate": 0.4444
+          },
+          {
+            "mean_predicted": 0.5657,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.6077,
+            "n": 27,
+            "observed_rate": 0.6296
+          },
+          {
+            "mean_predicted": 0.657,
+            "n": 27,
+            "observed_rate": 0.6667
+          },
+          {
+            "mean_predicted": 0.7074,
+            "n": 27,
+            "observed_rate": 0.7037
+          },
+          {
+            "mean_predicted": 0.8073,
+            "n": 28,
+            "observed_rate": 0.7143
+          }
+        ],
+        "log_loss": 0.6660974907572726,
+        "n": 272,
+        "roc_auc": 0.6283728312626566
+      }
+    },
+    "full_minus_scoring_margin": {
+      "aggregate": {
+        "accuracy": 0.6097,
+        "brier_score": 0.2342,
+        "log_loss": 0.6617,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6512
+      },
+      "n_features": 21,
+      "per_origin_brier": {
+        "2019": 0.2446659700642848,
+        "2020": 0.22608791701022996,
+        "2021": 0.24656829839620986,
+        "2022": 0.21554268245619498,
+        "2023": 0.2379884621062891
+      },
+      "per_origin_log_loss": {
+        "2019": 0.6859802943778527,
+        "2020": 0.6443932748457312,
+        "2021": 0.6902989668158229,
+        "2022": 0.6175367176340664,
+        "2023": 0.6705691162746946
+      },
+      "validation_2023": {
+        "accuracy": 0.5992647058823529,
+        "brier_score": 0.2379884621062891,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.3072,
+            "n": 28,
+            "observed_rate": 0.4286
+          },
+          {
+            "mean_predicted": 0.409,
+            "n": 27,
+            "observed_rate": 0.4074
+          },
+          {
+            "mean_predicted": 0.459,
+            "n": 27,
+            "observed_rate": 0.4074
+          },
+          {
+            "mean_predicted": 0.5015,
+            "n": 27,
+            "observed_rate": 0.5185
+          },
+          {
+            "mean_predicted": 0.5268,
+            "n": 27,
+            "observed_rate": 0.5926
+          },
+          {
+            "mean_predicted": 0.5709,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.6169,
+            "n": 27,
+            "observed_rate": 0.6296
+          },
+          {
+            "mean_predicted": 0.6603,
+            "n": 27,
+            "observed_rate": 0.7037
+          },
+          {
+            "mean_predicted": 0.7054,
+            "n": 27,
+            "observed_rate": 0.7037
+          },
+          {
+            "mean_predicted": 0.792,
+            "n": 28,
+            "observed_rate": 0.6786
+          }
+        ],
+        "log_loss": 0.6705691162746946,
+        "n": 272,
+        "roc_auc": 0.623063871709266
+      }
+    },
+    "full_minus_team_form": {
+      "aggregate": {
+        "accuracy": 0.6135,
+        "brier_score": 0.2348,
+        "log_loss": 0.6628,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6526
+      },
+      "n_features": 24,
+      "per_origin_brier": {
+        "2019": 0.24285896931137188,
+        "2020": 0.22812251748129944,
+        "2021": 0.2469710243866771,
+        "2022": 0.22234497715446672,
+        "2023": 0.2334783766599444
+      },
+      "per_origin_log_loss": {
+        "2019": 0.6791301842877806,
+        "2020": 0.648765225836475,
+        "2021": 0.6916233081849492,
+        "2022": 0.6337486324778847,
+        "2023": 0.660810321476746
+      },
+      "validation_2023": {
+        "accuracy": 0.6176470588235294,
+        "brier_score": 0.2334783766599444,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.285,
+            "n": 28,
+            "observed_rate": 0.3571
+          },
+          {
+            "mean_predicted": 0.4038,
+            "n": 27,
+            "observed_rate": 0.3704
+          },
+          {
+            "mean_predicted": 0.4597,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.5035,
+            "n": 27,
+            "observed_rate": 0.5926
+          },
+          {
+            "mean_predicted": 0.535,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.5698,
+            "n": 27,
+            "observed_rate": 0.5185
+          },
+          {
+            "mean_predicted": 0.5957,
+            "n": 27,
+            "observed_rate": 0.5185
+          },
+          {
+            "mean_predicted": 0.6477,
+            "n": 27,
+            "observed_rate": 0.7407
+          },
+          {
+            "mean_predicted": 0.7171,
+            "n": 27,
+            "observed_rate": 0.7037
+          },
+          {
+            "mean_predicted": 0.8141,
+            "n": 28,
+            "observed_rate": 0.7143
+          }
+        ],
+        "log_loss": 0.660810321476746,
+        "n": 272,
+        "roc_auc": 0.638990750369438
+      }
+    },
+    "personnel_only": {
+      "aggregate": {
+        "accuracy": 0.5507,
+        "brier_score": 0.248,
+        "log_loss": 0.6893,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.5668
+      },
+      "n_features": 4,
+      "per_origin_brier": {
+        "2019": 0.24795372808838118,
+        "2020": 0.2464020197667935,
+        "2021": 0.2591400243224335,
+        "2022": 0.23841035832955146,
+        "2023": 0.2481161348739639
+      },
+      "per_origin_log_loss": {
+        "2019": 0.6891972875233826,
+        "2020": 0.6859986010091735,
+        "2021": 0.7121370758245106,
+        "2022": 0.6696057482031944,
+        "2023": 0.6891950943571206
+      },
+      "validation_2023": {
+        "accuracy": 0.5404411764705882,
+        "brier_score": 0.2481161348739639,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.4322,
+            "n": 28,
+            "observed_rate": 0.6429
+          },
+          {
+            "mean_predicted": 0.4816,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.5063,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.527,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.5457,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.5612,
+            "n": 27,
+            "observed_rate": 0.5926
+          },
+          {
+            "mean_predicted": 0.5804,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.601,
+            "n": 27,
+            "observed_rate": 0.6296
+          },
+          {
+            "mean_predicted": 0.6198,
+            "n": 27,
+            "observed_rate": 0.5185
+          },
+          {
+            "mean_predicted": 0.6609,
+            "n": 28,
+            "observed_rate": 0.6786
+          }
+        ],
+        "log_loss": 0.6891950943571206,
+        "n": 272,
+        "roc_auc": 0.5294182037107985
+      }
+    },
+    "rest_schedule_only": {
+      "aggregate": {
+        "accuracy": 0.5348,
+        "brier_score": 0.2506,
+        "log_loss": 0.6945,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.5005
+      },
+      "n_features": 4,
+      "per_origin_brier": {
+        "2019": 0.25700024641005614,
+        "2020": 0.2550872543201623,
+        "2021": 0.2512654726486396,
+        "2022": 0.2455393544522628,
+        "2023": 0.24495926176839333
+      },
+      "per_origin_log_loss": {
+        "2019": 0.7074597583362017,
+        "2020": 0.703426319071172,
+        "2021": 0.6957026255743177,
+        "2022": 0.6841913847035962,
+        "2023": 0.6830177106890559
+      },
+      "validation_2023": {
+        "accuracy": 0.5698529411764706,
+        "brier_score": 0.24495926176839333,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.502,
+            "n": 37,
+            "observed_rate": 0.4667
+          },
+          {
+            "mean_predicted": 0.5366,
+            "n": 43,
+            "observed_rate": 0.4615
+          },
+          {
+            "mean_predicted": 0.5497,
+            "n": 108,
+            "observed_rate": 0.5429
+          },
+          {
+            "mean_predicted": 0.5522,
+            "n": 75,
+            "observed_rate": 0.5595
+          },
+          {
+            "mean_predicted": 0.5527,
+            "n": 75,
+            "observed_rate": 0.7059
+          },
+          {
+            "mean_predicted": 0.5532,
+            "n": 105,
+            "observed_rate": 0.5938
+          },
+          {
+            "mean_predicted": 0.5617,
+            "n": 36,
+            "observed_rate": 0.3636
+          },
+          {
+            "mean_predicted": 0.5792,
+            "n": 34,
+            "observed_rate": 0.7692
+          }
+        ],
+        "log_loss": 0.6830177106890559,
+        "n": 272,
+        "roc_auc": 0.5518034043018991
+      }
+    },
+    "scoring_margin_only": {
+      "aggregate": {
+        "accuracy": 0.5847,
+        "brier_score": 0.2361,
+        "log_loss": 0.6654,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6423
+      },
+      "n_features": 9,
+      "per_origin_brier": {
+        "2019": 0.23485972705356345,
+        "2020": 0.23880091402340858,
+        "2021": 0.24146916367908483,
+        "2022": 0.2289050003987681,
+        "2023": 0.23653194684463533
+      },
+      "per_origin_log_loss": {
+        "2019": 0.660822653742728,
+        "2020": 0.6717342848813301,
+        "2021": 0.6802423856185822,
+        "2022": 0.6479248373259595,
+        "2023": 0.666104373288071
+      },
+      "validation_2023": {
+        "accuracy": 0.5808823529411765,
+        "brier_score": 0.23653194684463533,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.2953,
+            "n": 31,
+            "observed_rate": 0.3929
+          },
+          {
+            "mean_predicted": 0.4383,
+            "n": 30,
+            "observed_rate": 0.4444
+          },
+          {
+            "mean_predicted": 0.4955,
+            "n": 30,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.5217,
+            "n": 74,
+            "observed_rate": 0.5926
+          },
+          {
+            "mean_predicted": 0.5417,
+            "n": 48,
+            "observed_rate": 0.4821
+          },
+          {
+            "mean_predicted": 0.5656,
+            "n": 64,
+            "observed_rate": 0.48
+          },
+          {
+            "mean_predicted": 0.6238,
+            "n": 30,
+            "observed_rate": 0.6296
+          },
+          {
+            "mean_predicted": 0.6875,
+            "n": 30,
+            "observed_rate": 0.7407
+          },
+          {
+            "mean_predicted": 0.8015,
+            "n": 31,
+            "observed_rate": 0.75
+          }
+        ],
+        "log_loss": 0.666104373288071,
+        "n": 272,
+        "roc_auc": 0.6101472278474085
+      }
+    },
+    "team_form_only": {
+      "aggregate": {
+        "accuracy": 0.5772,
+        "brier_score": 0.2381,
+        "log_loss": 0.6696,
+        "n": 1322,
+        "origins": 5,
+        "roc_auc": 0.6324
+      },
+      "n_features": 6,
+      "per_origin_brier": {
+        "2019": 0.24069772284139945,
+        "2020": 0.23950799062033415,
+        "2021": 0.2443521146793988,
+        "2022": 0.22113469761023005,
+        "2023": 0.2449382181997863
+      },
+      "per_origin_log_loss": {
+        "2019": 0.6759785760328287,
+        "2020": 0.6743113824573584,
+        "2021": 0.6836584353429654,
+        "2022": 0.6295665784582016,
+        "2023": 0.6849844439458002
+      },
+      "validation_2023": {
+        "accuracy": 0.5551470588235294,
+        "brier_score": 0.2449382181997863,
+        "calibration_table": [
+          {
+            "mean_predicted": 0.3484,
+            "n": 28,
+            "observed_rate": 0.5
+          },
+          {
+            "mean_predicted": 0.4403,
+            "n": 27,
+            "observed_rate": 0.4815
+          },
+          {
+            "mean_predicted": 0.482,
+            "n": 27,
+            "observed_rate": 0.5556
+          },
+          {
+            "mean_predicted": 0.5197,
+            "n": 29,
+            "observed_rate": 0.4138
+          },
+          {
+            "mean_predicted": 0.5417,
+            "n": 56,
+            "observed_rate": 0.449
+          },
+          {
+            "mean_predicted": 0.5464,
+            "n": 51,
+            "observed_rate": 0.3333
+          },
+          {
+            "mean_predicted": 0.5681,
+            "n": 27,
+            "observed_rate": 0.6667
+          },
+          {
+            "mean_predicted": 0.6183,
+            "n": 27,
+            "observed_rate": 0.5926
+          },
+          {
+            "mean_predicted": 0.6877,
+            "n": 27,
+            "observed_rate": 0.8148
+          },
+          {
+            "mean_predicted": 0.7724,
+            "n": 28,
+            "observed_rate": 0.6429
+          }
+        ],
+        "log_loss": 0.6849844439458002,
+        "n": 272,
+        "roc_auc": 0.5882546111323956
+      }
+    }
+  },
+  "calibration_method_comparison": {
+    "calibration_training_pool_n": 1050,
+    "calibration_training_pool_seasons": [
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "isotonic_dev_calibrated": {
+      "accuracy": 0.5919117647058824,
+      "brier_score": 0.23742855692520237,
+      "calibration_table": [
+        {
+          "mean_predicted": 0.3235,
+          "n": 45,
+          "observed_rate": 0.3556
+        },
+        {
+          "mean_predicted": 0.3853,
+          "n": 91,
+          "observed_rate": 0.5
+        },
+        {
+          "mean_predicted": 0.4065,
+          "n": 66,
+          "observed_rate": 0.5357
+        },
+        {
+          "mean_predicted": 0.5553,
+          "n": 73,
+          "observed_rate": 0.5395
+        },
+        {
+          "mean_predicted": 0.5714,
+          "n": 91,
+          "observed_rate": 0.6667
+        },
+        {
+          "mean_predicted": 0.6503,
+          "n": 71,
+          "observed_rate": 0.6818
+        },
+        {
+          "mean_predicted": 0.7775,
+          "n": 56,
+          "observed_rate": 0.8333
+        }
+      ],
+      "ece": 0.0722,
+      "log_loss": 0.6671713473993047,
+      "n": 272,
+      "roc_auc": 0.6313830660609709
+    },
+    "platt_dev_calibrated": {
+      "accuracy": 0.6066176470588235,
+      "brier_score": 0.23592125043702392,
+      "calibration_table": [
+        {
+          "mean_predicted": 0.3335,
+          "n": 28,
+          "observed_rate": 0.4286
+        },
+        {
+          "mean_predicted": 0.4091,
+          "n": 27,
+          "observed_rate": 0.3333
+        },
+        {
+          "mean_predicted": 0.4524,
+          "n": 27,
+          "observed_rate": 0.5185
+        },
+        {
+          "mean_predicted": 0.4759,
+          "n": 27,
+          "observed_rate": 0.5556
+        },
+        {
+          "mean_predicted": 0.4957,
+          "n": 27,
+          "observed_rate": 0.4444
+        },
+        {
+          "mean_predicted": 0.5256,
+          "n": 27,
+          "observed_rate": 0.5185
+        },
+        {
+          "mean_predicted": 0.5556,
+          "n": 27,
+          "observed_rate": 0.6667
+        },
+        {
+          "mean_predicted": 0.5913,
+          "n": 27,
+          "observed_rate": 0.6667
+        },
+        {
+          "mean_predicted": 0.6252,
+          "n": 27,
+          "observed_rate": 0.7407
+        },
+        {
+          "mean_predicted": 0.6907,
+          "n": 28,
+          "observed_rate": 0.6786
+        }
+      ],
+      "ece": 0.0688,
+      "log_loss": 0.6644252427626512,
+      "n": 272,
+      "roc_auc": 0.6301789721416453
+    },
+    "raw": {
+      "accuracy": 0.5919117647058824,
+      "brier_score": 0.23557606651655227,
+      "calibration_table": [
+        {
+          "mean_predicted": 0.2907,
+          "n": 28,
+          "observed_rate": 0.4286
+        },
+        {
+          "mean_predicted": 0.4044,
+          "n": 27,
+          "observed_rate": 0.3333
+        },
+        {
+          "mean_predicted": 0.465,
+          "n": 27,
+          "observed_rate": 0.5185
+        },
+        {
+          "mean_predicted": 0.4975,
+          "n": 27,
+          "observed_rate": 0.5556
+        },
+        {
+          "mean_predicted": 0.5246,
+          "n": 27,
+          "observed_rate": 0.4444
+        },
+        {
+          "mean_predicted": 0.5657,
+          "n": 27,
+          "observed_rate": 0.5185
+        },
+        {
+          "mean_predicted": 0.6071,
+          "n": 27,
+          "observed_rate": 0.6667
+        },
+        {
+          "mean_predicted": 0.6572,
+          "n": 27,
+          "observed_rate": 0.6667
+        },
+        {
+          "mean_predicted": 0.7063,
+          "n": 27,
+          "observed_rate": 0.7407
+        },
+        {
+          "mean_predicted": 0.8074,
+          "n": 28,
+          "observed_rate": 0.6786
+        }
+      ],
+      "ece": 0.0685,
+      "log_loss": 0.6649229829035864,
+      "n": 272,
+      "roc_auc": 0.6301789721416453
+    }
+  },
+  "coefficient_stability": {
+    "mean_pairwise_correlation": 0.1789,
+    "pairwise_correlation": {
+      "2016-2017": 0.1773,
+      "2016-2018": 0.399,
+      "2016-2019": 0.6142,
+      "2016-2020": 0.4724,
+      "2016-2021": 0.2262,
+      "2016-2022": 0.1272,
+      "2016-2023": 0.1827,
+      "2017-2018": 0.0921,
+      "2017-2019": -0.1402,
+      "2017-2020": -0.3016,
+      "2017-2021": 0.3545,
+      "2017-2022": 0.117,
+      "2017-2023": 0.3238,
+      "2018-2019": 0.357,
+      "2018-2020": 0.2277,
+      "2018-2021": -0.0524,
+      "2018-2022": -0.0044,
+      "2018-2023": 0.3898,
+      "2019-2020": 0.5991,
+      "2019-2021": -0.0186,
+      "2019-2022": 0.1648,
+      "2019-2023": 0.0394,
+      "2020-2021": -0.2344,
+      "2020-2022": -0.1137,
+      "2020-2023": -0.2244,
+      "2021-2022": 0.3776,
+      "2021-2023": 0.5619,
+      "2022-2023": 0.2955
+    },
+    "seasons": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "sign_flip_features": [
+      "depth_chart_player_count",
+      "explosive_play_rate_season",
+      "games_played_prior",
+      "injury_burden_count",
+      "off_epa_per_play_season",
+      "off_yards_per_play_season",
+      "opponent_rolling_win_rate_5",
+      "plays_per_game_season",
+      "rest_days",
+      "rest_days_differential",
+      "rolling_point_diff_10",
+      "rolling_point_diff_3",
+      "rolling_points_allowed_10",
+      "rolling_points_allowed_3",
+      "rolling_points_allowed_5",
+      "rolling_points_scored_10",
+      "rolling_points_scored_3",
+      "rolling_points_scored_5",
+      "rolling_win_rate_10",
+      "rolling_win_rate_3",
+      "rolling_win_rate_5",
+      "roster_continuity_rate",
+      "short_rest_indicator",
+      "snap_share_avg_prior_game",
+      "strength_of_schedule_proxy",
+      "third_down_conversion_rate_season",
+      "turnover_margin_season"
+    ]
+  },
+  "development_seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "league": "NFL",
+  "manifest_id": "2e717c88-1398-4736-8ea4-7e462f30f935",
+  "schedule_diagnostics": {
+    "distinct_teams_per_season": {
+      "2016": 32,
+      "2017": 32,
+      "2018": 32,
+      "2019": 32,
+      "2020": 32,
+      "2021": 32,
+      "2022": 32,
+      "2023": 32
+    },
+    "games_per_season": {
+      "2016": 256,
+      "2017": 256,
+      "2018": 256,
+      "2019": 256,
+      "2020": 256,
+      "2021": 272,
+      "2022": 271,
+      "2023": 272
+    }
+  },
+  "season_feature_diagnostics": {
+    "2016": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0236,
+          "missing_rate": 0.0,
+          "std": 5.7387
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0008,
+          "missing_rate": 0.063,
+          "std": 0.0186
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0118,
+          "missing_rate": 0.0,
+          "std": 0.361
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0197,
+          "missing_rate": 0.0,
+          "std": 9.8881
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0049,
+          "missing_rate": 0.063,
+          "std": 0.1209
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0356,
+          "missing_rate": 0.063,
+          "std": 0.6316
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0327,
+          "missing_rate": 0.3268,
+          "std": 0.3738
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.6465,
+          "missing_rate": 0.063,
+          "std": 6.9598
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.2701,
+          "missing_rate": 0.063,
+          "std": 2.7641
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.5402,
+          "missing_rate": 0.063,
+          "std": 5.5281
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.6042,
+          "missing_rate": 0.626,
+          "std": 7.7343
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.8544,
+          "missing_rate": 0.189,
+          "std": 10.7382
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.9661,
+          "missing_rate": 0.3268,
+          "std": 9.2979
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.2653,
+          "missing_rate": 0.626,
+          "std": 5.1678
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1909,
+          "missing_rate": 0.189,
+          "std": 8.1949
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.4959,
+          "missing_rate": 0.3268,
+          "std": 6.6628
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3389,
+          "missing_rate": 0.626,
+          "std": 6.5249
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.6634,
+          "missing_rate": 0.189,
+          "std": 8.0428
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4702,
+          "missing_rate": 0.3268,
+          "std": 7.2521
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0284,
+          "missing_rate": 0.626,
+          "std": 0.2986
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0178,
+          "missing_rate": 0.189,
+          "std": 0.4257
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0327,
+          "missing_rate": 0.3268,
+          "std": 0.3738
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0,
+          "missing_rate": 0.4134,
+          "std": 0.0
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0378,
+          "missing_rate": 0.063,
+          "std": 0.3477
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0002,
+          "missing_rate": 0.063,
+          "std": 0.0063
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.013,
+          "missing_rate": 0.3937,
+          "std": 0.1673
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.002,
+          "missing_rate": 0.063,
+          "std": 0.0479
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0003,
+          "missing_rate": 0.063,
+          "std": 0.095
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0617,
+          "missing_rate": 0.063,
+          "std": 1.2334
+        }
+      },
+      "home_win_rate": 0.5787,
+      "n_games": 254
+    },
+    "2017": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0078,
+          "missing_rate": 0.0,
+          "std": 4.9365
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0004,
+          "missing_rate": 0.0664,
+          "std": 0.0244
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0078,
+          "missing_rate": 0.0,
+          "std": 0.396
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0234,
+          "missing_rate": 0.0,
+          "std": 13.9408
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0025,
+          "missing_rate": 0.0664,
+          "std": 0.1259
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0101,
+          "missing_rate": 0.0664,
+          "std": 0.6442
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.008,
+          "missing_rate": 0.3203,
+          "std": 0.3739
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4918,
+          "missing_rate": 0.0664,
+          "std": 6.5045
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.136,
+          "missing_rate": 0.0664,
+          "std": 2.5638
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.2719,
+          "missing_rate": 0.0664,
+          "std": 5.1277
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.2646,
+          "missing_rate": 0.625,
+          "std": 10.4675
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.6232,
+          "missing_rate": 0.1914,
+          "std": 13.1336
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4057,
+          "missing_rate": 0.3203,
+          "std": 11.3864
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.026,
+          "missing_rate": 0.625,
+          "std": 5.2246
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.5523,
+          "missing_rate": 0.1914,
+          "std": 8.5791
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.3,
+          "missing_rate": 0.3203,
+          "std": 6.6589
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.2385,
+          "missing_rate": 0.625,
+          "std": 6.7155
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0709,
+          "missing_rate": 0.1914,
+          "std": 9.2983
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1057,
+          "missing_rate": 0.3203,
+          "std": 7.5324
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0104,
+          "missing_rate": 0.625,
+          "std": 0.319
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0145,
+          "missing_rate": 0.1914,
+          "std": 0.4236
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.008,
+          "missing_rate": 0.3203,
+          "std": 0.3739
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 6,
+          "mean": -0.0005,
+          "missing_rate": 0.0,
+          "std": 0.0777
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0042,
+          "missing_rate": 0.0664,
+          "std": 0.3609
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0003,
+          "missing_rate": 0.0,
+          "std": 0.0062
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0097,
+          "missing_rate": 0.3867,
+          "std": 0.1478
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0002,
+          "missing_rate": 0.0664,
+          "std": 0.0506
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0049,
+          "missing_rate": 0.0664,
+          "std": 0.0825
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0004,
+          "missing_rate": 0.0664,
+          "std": 1.1543
+        }
+      },
+      "home_win_rate": 0.5664,
+      "n_games": 256
+    },
+    "2018": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0945,
+          "missing_rate": 0.0,
+          "std": 4.6326
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0014,
+          "missing_rate": 0.0591,
+          "std": 0.0291
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0315,
+          "missing_rate": 0.0,
+          "std": 0.3429
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.189,
+          "missing_rate": 0.0,
+          "std": 16.6281
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0017,
+          "missing_rate": 0.0591,
+          "std": 0.1426
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 2,
+          "mean": 0.0223,
+          "missing_rate": 0.0591,
+          "std": 0.8254
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0217,
+          "missing_rate": 0.311,
+          "std": 0.3551
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.2927,
+          "missing_rate": 0.0591,
+          "std": 7.841
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4349,
+          "missing_rate": 0.0591,
+          "std": 2.4038
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.8697,
+          "missing_rate": 0.0591,
+          "std": 4.8076
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1604,
+          "missing_rate": 0.622,
+          "std": 9.7512
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -1.4423,
+          "missing_rate": 0.1811,
+          "std": 11.9799
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4069,
+          "missing_rate": 0.311,
+          "std": 11.0104
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0187,
+          "missing_rate": 0.622,
+          "std": 5.3699
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.9792,
+          "missing_rate": 0.1811,
+          "std": 8.0174
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.3566,
+          "missing_rate": 0.311,
+          "std": 6.5079
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1792,
+          "missing_rate": 0.622,
+          "std": 7.1646
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4631,
+          "missing_rate": 0.1811,
+          "std": 9.7966
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0503,
+          "missing_rate": 0.311,
+          "std": 8.6691
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.001,
+          "missing_rate": 0.622,
+          "std": 0.3056
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0577,
+          "missing_rate": 0.1811,
+          "std": 0.4127
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0217,
+          "missing_rate": 0.311,
+          "std": 0.3551
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0022,
+          "missing_rate": 0.0,
+          "std": 0.3354
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0377,
+          "missing_rate": 0.0591,
+          "std": 0.3219
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0004,
+          "missing_rate": 0.0,
+          "std": 0.0062
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0091,
+          "missing_rate": 0.378,
+          "std": 0.1725
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0012,
+          "missing_rate": 0.0591,
+          "std": 0.0606
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0041,
+          "missing_rate": 0.0591,
+          "std": 0.0857
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0126,
+          "missing_rate": 0.0591,
+          "std": 1.3428
+        }
+      },
+      "home_win_rate": 0.6024,
+      "n_games": 254
+    },
+    "2019": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0824,
+          "missing_rate": 0.0,
+          "std": 5.3209
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0009,
+          "missing_rate": 0.0588,
+          "std": 0.0223
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0157,
+          "missing_rate": 0.0,
+          "std": 0.3761
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.349,
+          "missing_rate": 0.0,
+          "std": 18.4504
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 2,
+          "mean": 0.004,
+          "missing_rate": 0.0588,
+          "std": 0.1303
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0129,
+          "missing_rate": 0.0588,
+          "std": 0.8379
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0023,
+          "missing_rate": 0.3176,
+          "std": 0.3625
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0676,
+          "missing_rate": 0.0588,
+          "std": 6.0373
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1238,
+          "missing_rate": 0.0588,
+          "std": 2.6526
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.2477,
+          "missing_rate": 0.0588,
+          "std": 5.3052
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1189,
+          "missing_rate": 0.6275,
+          "std": 8.3856
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.7949,
+          "missing_rate": 0.1843,
+          "std": 12.7448
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.4046,
+          "missing_rate": 0.3176,
+          "std": 11.0803
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0305,
+          "missing_rate": 0.6275,
+          "std": 5.4663
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0224,
+          "missing_rate": 0.1843,
+          "std": 8.6369
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.7287,
+          "missing_rate": 0.3176,
+          "std": 7.5567
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1495,
+          "missing_rate": 0.6275,
+          "std": 6.041
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.7724,
+          "missing_rate": 0.1843,
+          "std": 8.8877
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3241,
+          "missing_rate": 0.3176,
+          "std": 7.5549
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0142,
+          "missing_rate": 0.6275,
+          "std": 0.2774
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0256,
+          "missing_rate": 0.1843,
+          "std": 0.4048
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0023,
+          "missing_rate": 0.3176,
+          "std": 0.3625
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0006,
+          "missing_rate": 0.0,
+          "std": 0.3437
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0292,
+          "missing_rate": 0.0588,
+          "std": 0.3471
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0002,
+          "missing_rate": 0.0,
+          "std": 0.006
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0031,
+          "missing_rate": 0.3843,
+          "std": 0.2109
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0001,
+          "missing_rate": 0.0588,
+          "std": 0.0505
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0024,
+          "missing_rate": 0.0588,
+          "std": 0.1213
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0619,
+          "missing_rate": 0.0588,
+          "std": 1.2155
+        }
+      },
+      "home_win_rate": 0.5176,
+      "n_games": 255
+    },
+    "2020": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.3176,
+          "missing_rate": 0.0,
+          "std": 5.3098
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0002,
+          "missing_rate": 0.0627,
+          "std": 0.0223
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0157,
+          "missing_rate": 0.0,
+          "std": 0.3761
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1059,
+          "missing_rate": 0.0,
+          "std": 22.0422
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0009,
+          "missing_rate": 0.0627,
+          "std": 0.1165
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0091,
+          "missing_rate": 0.0627,
+          "std": 0.6312
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0299,
+          "missing_rate": 0.3176,
+          "std": 0.3779
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 2,
+          "mean": 0.2839,
+          "missing_rate": 0.0627,
+          "std": 7.2129
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0684,
+          "missing_rate": 0.0627,
+          "std": 2.6727
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1368,
+          "missing_rate": 0.0627,
+          "std": 5.3454
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1116,
+          "missing_rate": 0.6275,
+          "std": 8.9266
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4391,
+          "missing_rate": 0.1843,
+          "std": 12.1644
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.8747,
+          "missing_rate": 0.3176,
+          "std": 10.7424
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0695,
+          "missing_rate": 0.6275,
+          "std": 5.3215
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1202,
+          "missing_rate": 0.1843,
+          "std": 7.8974
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.5632,
+          "missing_rate": 0.3176,
+          "std": 6.9519
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0421,
+          "missing_rate": 0.6275,
+          "std": 6.0943
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3189,
+          "missing_rate": 0.1843,
+          "std": 9.2345
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3115,
+          "missing_rate": 0.3176,
+          "std": 7.6533
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0032,
+          "missing_rate": 0.6275,
+          "std": 0.3238
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0096,
+          "missing_rate": 0.1843,
+          "std": 0.4446
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0299,
+          "missing_rate": 0.3176,
+          "std": 0.3779
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0013,
+          "missing_rate": 0.0,
+          "std": 0.3398
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0126,
+          "missing_rate": 0.0627,
+          "std": 0.3366
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0002,
+          "missing_rate": 0.0,
+          "std": 0.0072
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0227,
+          "missing_rate": 0.3843,
+          "std": 0.2279
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0013,
+          "missing_rate": 0.0627,
+          "std": 0.0522
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0055,
+          "missing_rate": 0.0627,
+          "std": 0.0853
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0166,
+          "missing_rate": 0.0627,
+          "std": 1.2224
+        }
+      },
+      "home_win_rate": 0.498,
+      "n_games": 255
+    },
+    "2021": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0775,
+          "missing_rate": 0.0,
+          "std": 5.5033
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0003,
+          "missing_rate": 0.059,
+          "std": 0.0262
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0,
+          "missing_rate": 0.0,
+          "std": 0.3944
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.4022,
+          "missing_rate": 0.0,
+          "std": 24.8889
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0018,
+          "missing_rate": 0.059,
+          "std": 0.1159
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0059,
+          "missing_rate": 0.059,
+          "std": 0.6918
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0073,
+          "missing_rate": 0.2952,
+          "std": 0.3614
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 2,
+          "mean": -0.4708,
+          "missing_rate": 0.059,
+          "std": 7.9582
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0005,
+          "missing_rate": 0.059,
+          "std": 2.4031
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.001,
+          "missing_rate": 0.059,
+          "std": 4.8062
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.6075,
+          "missing_rate": 0.6052,
+          "std": 9.9972
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1913,
+          "missing_rate": 0.1771,
+          "std": 13.9335
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.6607,
+          "missing_rate": 0.2952,
+          "std": 12.505
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1757,
+          "missing_rate": 0.6052,
+          "std": 5.1359
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.2317,
+          "missing_rate": 0.1771,
+          "std": 9.1324
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.356,
+          "missing_rate": 0.2952,
+          "std": 7.2102
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4318,
+          "missing_rate": 0.6052,
+          "std": 7.0702
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.423,
+          "missing_rate": 0.1771,
+          "std": 9.6851
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3047,
+          "missing_rate": 0.2952,
+          "std": 8.5689
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.015,
+          "missing_rate": 0.6052,
+          "std": 0.2503
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.009,
+          "missing_rate": 0.1771,
+          "std": 0.4299
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0073,
+          "missing_rate": 0.2952,
+          "std": 0.3614
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0028,
+          "missing_rate": 0.0,
+          "std": 0.3198
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0314,
+          "missing_rate": 0.059,
+          "std": 0.3305
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0009,
+          "missing_rate": 0.0,
+          "std": 0.0069
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0129,
+          "missing_rate": 0.3616,
+          "std": 0.1776
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0004,
+          "missing_rate": 0.059,
+          "std": 0.0515
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0036,
+          "missing_rate": 0.059,
+          "std": 0.0845
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0708,
+          "missing_rate": 0.059,
+          "std": 1.2336
+        }
+      },
+      "home_win_rate": 0.5166,
+      "n_games": 271
+    },
+    "2022": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0297,
+          "missing_rate": 0.0,
+          "std": 5.2907
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0007,
+          "missing_rate": 0.0558,
+          "std": 0.021
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0112,
+          "missing_rate": 0.0,
+          "std": 0.3813
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0855,
+          "missing_rate": 0.0,
+          "std": 23.1791
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0001,
+          "missing_rate": 0.0558,
+          "std": 0.106
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0229,
+          "missing_rate": 0.0558,
+          "std": 0.6128
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0153,
+          "missing_rate": 0.2937,
+          "std": 0.3774
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3109,
+          "missing_rate": 0.0558,
+          "std": 7.7264
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.3103,
+          "missing_rate": 0.0558,
+          "std": 2.4636
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.6206,
+          "missing_rate": 0.0558,
+          "std": 4.9272
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.2523,
+          "missing_rate": 0.6022,
+          "std": 7.581
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3799,
+          "missing_rate": 0.1747,
+          "std": 10.8519
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3053,
+          "missing_rate": 0.2937,
+          "std": 9.2344
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0056,
+          "missing_rate": 0.6022,
+          "std": 4.71
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1036,
+          "missing_rate": 0.1747,
+          "std": 7.9312
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.3895,
+          "missing_rate": 0.2937,
+          "std": 6.1412
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.2579,
+          "missing_rate": 0.6022,
+          "std": 6.4481
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.2763,
+          "missing_rate": 0.1747,
+          "std": 8.4277
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0842,
+          "missing_rate": 0.2937,
+          "std": 7.6652
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0131,
+          "missing_rate": 0.6022,
+          "std": 0.3158
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.015,
+          "missing_rate": 0.1747,
+          "std": 0.4496
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0153,
+          "missing_rate": 0.2937,
+          "std": 0.3774
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0036,
+          "missing_rate": 0.0,
+          "std": 0.2806
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0118,
+          "missing_rate": 0.0558,
+          "std": 0.361
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0002,
+          "missing_rate": 0.0,
+          "std": 0.0065
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0135,
+          "missing_rate": 0.3569,
+          "std": 0.1603
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.001,
+          "missing_rate": 0.0558,
+          "std": 0.0495
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0011,
+          "missing_rate": 0.0558,
+          "std": 0.0969
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 2,
+          "mean": -0.0666,
+          "missing_rate": 0.0558,
+          "std": 1.2561
+        }
+      },
+      "home_win_rate": 0.5613,
+      "n_games": 269
+    },
+    "2023": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.2169,
+          "missing_rate": 0.0,
+          "std": 5.1681
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0001,
+          "missing_rate": 0.0588,
+          "std": 0.0283
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0147,
+          "missing_rate": 0.0,
+          "std": 0.4027
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0404,
+          "missing_rate": 0.0,
+          "std": 25.814
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0015,
+          "missing_rate": 0.0588,
+          "std": 0.1287
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0012,
+          "missing_rate": 0.0588,
+          "std": 0.7763
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0,
+          "missing_rate": 0.3015,
+          "std": 0.3201
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.5612,
+          "missing_rate": 0.0588,
+          "std": 6.3076
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0273,
+          "missing_rate": 0.0588,
+          "std": 2.3349
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0545,
+          "missing_rate": 0.0588,
+          "std": 4.6698
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.4807,
+          "missing_rate": 0.5993,
+          "std": 8.2577
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3006,
+          "missing_rate": 0.1765,
+          "std": 12.7798
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1958,
+          "missing_rate": 0.3015,
+          "std": 10.5881
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1761,
+          "missing_rate": 0.5993,
+          "std": 4.5083
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.247,
+          "missing_rate": 0.1765,
+          "std": 7.8196
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0926,
+          "missing_rate": 0.3015,
+          "std": 6.0287
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3046,
+          "missing_rate": 0.5993,
+          "std": 6.3028
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0536,
+          "missing_rate": 0.1765,
+          "std": 9.2937
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1032,
+          "missing_rate": 0.3015,
+          "std": 7.834
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0156,
+          "missing_rate": 0.5993,
+          "std": 0.2385
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0268,
+          "missing_rate": 0.1765,
+          "std": 0.3946
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0,
+          "missing_rate": 0.3015,
+          "std": 0.3201
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0016,
+          "missing_rate": 0.0,
+          "std": 0.2466
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0039,
+          "missing_rate": 0.0588,
+          "std": 0.3486
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0006,
+          "missing_rate": 0.0,
+          "std": 0.0069
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0009,
+          "missing_rate": 0.364,
+          "std": 0.1592
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0003,
+          "missing_rate": 0.0588,
+          "std": 0.0553
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 2,
+          "mean": -0.0045,
+          "missing_rate": 0.0588,
+          "std": 0.097
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": 0.0843,
+          "missing_rate": 0.0588,
+          "std": 1.1863
+        }
+      },
+      "home_win_rate": 0.5551,
+      "n_games": 272
+    },
+    "2025": {
+      "feature_stats": {
+        "depth_chart_player_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.2841,
+          "missing_rate": 0.0,
+          "std": 7.1043
+        },
+        "explosive_play_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0002,
+          "missing_rate": 0.059,
+          "std": 0.024
+        },
+        "games_played_prior": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0074,
+          "missing_rate": 0.0,
+          "std": 0.3943
+        },
+        "injury_burden_count": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3137,
+          "missing_rate": 0.0,
+          "std": 29.01
+        },
+        "is_home": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 1.0,
+          "missing_rate": 0.0,
+          "std": 0.0
+        },
+        "off_epa_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0006,
+          "missing_rate": 0.059,
+          "std": 0.1294
+        },
+        "off_yards_per_play_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0249,
+          "missing_rate": 0.059,
+          "std": 0.6982
+        },
+        "opponent_rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0116,
+          "missing_rate": 0.2989,
+          "std": 0.4172
+        },
+        "plays_per_game_season": {
+          "extreme_count_gt4sigma": 2,
+          "mean": -0.4528,
+          "missing_rate": 0.059,
+          "std": 7.1892
+        },
+        "rest_days": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0044,
+          "missing_rate": 0.059,
+          "std": 2.3788
+        },
+        "rest_days_differential": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0089,
+          "missing_rate": 0.059,
+          "std": 4.7575
+        },
+        "rolling_point_diff_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1624,
+          "missing_rate": 0.5978,
+          "std": 9.5821
+        },
+        "rolling_point_diff_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.3468,
+          "missing_rate": 0.1771,
+          "std": 13.7065
+        },
+        "rolling_point_diff_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1632,
+          "missing_rate": 0.2989,
+          "std": 11.5622
+        },
+        "rolling_points_allowed_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.044,
+          "missing_rate": 0.5978,
+          "std": 5.9425
+        },
+        "rolling_points_allowed_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.1181,
+          "missing_rate": 0.1771,
+          "std": 9.0732
+        },
+        "rolling_points_allowed_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.2874,
+          "missing_rate": 0.2989,
+          "std": 7.4681
+        },
+        "rolling_points_scored_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.2064,
+          "missing_rate": 0.5978,
+          "std": 6.287
+        },
+        "rolling_points_scored_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.2287,
+          "missing_rate": 0.1771,
+          "std": 9.1462
+        },
+        "rolling_points_scored_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.1242,
+          "missing_rate": 0.2989,
+          "std": 7.5259
+        },
+        "rolling_win_rate_10": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0073,
+          "missing_rate": 0.5978,
+          "std": 0.3344
+        },
+        "rolling_win_rate_3": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0105,
+          "missing_rate": 0.1771,
+          "std": 0.4805
+        },
+        "rolling_win_rate_5": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0116,
+          "missing_rate": 0.2989,
+          "std": 0.4172
+        },
+        "roster_continuity_rate": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0043,
+          "missing_rate": 0.0,
+          "std": 0.2955
+        },
+        "short_rest_indicator": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0078,
+          "missing_rate": 0.059,
+          "std": 0.3549
+        },
+        "snap_share_avg_prior_game": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0001,
+          "missing_rate": 0.0,
+          "std": 0.0061
+        },
+        "strength_of_schedule_proxy": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0084,
+          "missing_rate": 0.3616,
+          "std": 0.1711
+        },
+        "success_rate_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": -0.0013,
+          "missing_rate": 0.059,
+          "std": 0.0506
+        },
+        "third_down_conversion_rate_season": {
+          "extreme_count_gt4sigma": 1,
+          "mean": -0.0012,
+          "missing_rate": 0.059,
+          "std": 0.0895
+        },
+        "turnover_margin_season": {
+          "extreme_count_gt4sigma": 0,
+          "mean": 0.0098,
+          "missing_rate": 0.059,
+          "std": 1.003
+        }
+      },
+      "home_win_rate": 0.5387,
+      "n_games": 271
+    }
+  },
+  "validation_season": 2023
+}
