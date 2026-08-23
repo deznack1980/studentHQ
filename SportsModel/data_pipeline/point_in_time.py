@@ -44,6 +44,28 @@ def is_visible_before_cutoff(known_at: str, data_cutoff_at: str) -> bool:
     return known <= cutoff
 
 
+def is_strictly_before_cutoff(source_time: str, data_cutoff_at: str) -> bool:
+    """True if `source_time` is strictly earlier than `data_cutoff_at`.
+
+    Used for postgame/historical facts (final scores, plays, team/player
+    game stats, snap counts): these are eligible only when their SOURCE
+    game's own commence_time is strictly earlier than the target game's
+    cutoff -- same-game and future-game records are always forbidden,
+    exactly at the boundary included. This is deliberately a separate,
+    stricter function from `is_visible_before_cutoff` (which is inclusive)
+    rather than a caller-supplied flag, so the strict/inclusive choice can
+    never be accidentally flipped at a call site.
+    """
+    source = _parse(source_time)
+    cutoff = _parse(data_cutoff_at)
+    if (source.tzinfo is None) != (cutoff.tzinfo is None):
+        raise ValueError(
+            f"Cannot compare naive and timezone-aware timestamps: source_time={source_time!r}, "
+            f"data_cutoff_at={data_cutoff_at!r}. Leakage-safety requires unambiguous timestamps."
+        )
+    return source < cutoff
+
+
 def filter_visible_rows(
     rows: Iterable[T], *, known_at_field: str, data_cutoff_at: str
 ) -> list[T]:

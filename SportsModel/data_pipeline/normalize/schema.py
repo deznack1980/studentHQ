@@ -206,6 +206,44 @@ NORMALIZATION_MIGRATIONS: tuple[tuple[int, str, str], ...] = (
         );
         CREATE INDEX IF NOT EXISTS idx_quarantine_entity ON quarantine(entity, reason);
     """),
+    (2, "feature_store", """
+        CREATE TABLE IF NOT EXISTS feature_store (
+            feature_row_id TEXT PRIMARY KEY,
+            feature_set_version TEXT NOT NULL,
+            league_id TEXT NOT NULL,
+            target_game_id TEXT NOT NULL REFERENCES games(game_id),
+            target_team_id TEXT REFERENCES teams(team_id),
+            opponent_team_id TEXT REFERENCES teams(team_id),
+            data_cutoff_at TEXT NOT NULL,
+            generated_at TEXT NOT NULL,
+            feature_name TEXT NOT NULL,
+            feature_value TEXT,
+            feature_value_type TEXT NOT NULL,
+            source_entity TEXT NOT NULL,
+            source_record_ref TEXT,
+            source_known_at TEXT NOT NULL,
+            eligibility_class TEXT NOT NULL,
+            transformation_name TEXT NOT NULL,
+            transformation_version TEXT NOT NULL,
+            UNIQUE(feature_set_version, target_game_id, target_team_id, feature_name, source_entity, source_record_ref)
+        );
+        CREATE INDEX IF NOT EXISTS idx_feature_store_target ON feature_store(feature_set_version, target_game_id);
+
+        CREATE TABLE IF NOT EXISTS dataset_snapshots (
+            snapshot_id TEXT PRIMARY KEY,
+            dataset_version TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            leagues_json TEXT NOT NULL,
+            seasons_json TEXT NOT NULL,
+            feature_set_version TEXT NOT NULL,
+            canonical_schema_version INTEGER NOT NULL,
+            source_provenance_json TEXT NOT NULL,
+            row_count INTEGER NOT NULL,
+            quarantine_count INTEGER NOT NULL,
+            cutoff_policy_version TEXT NOT NULL,
+            git_commit_sha TEXT
+        );
+    """),
 )
 
 

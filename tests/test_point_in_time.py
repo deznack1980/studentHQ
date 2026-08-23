@@ -9,6 +9,7 @@ import unittest
 
 from sportsmodel.data_pipeline.point_in_time import (
     filter_visible_rows,
+    is_strictly_before_cutoff,
     is_visible_before_cutoff,
 )
 
@@ -41,6 +42,29 @@ class IsVisibleBeforeCutoffTests(unittest.TestCase):
             is_visible_before_cutoff(
                 known_at="2026-09-07T12:00:00", data_cutoff_at="2026-09-07T17:00:00+00:00",
             )
+
+
+class IsStrictlyBeforeCutoffTests(unittest.TestCase):
+    def test_earlier_source_time_is_eligible(self):
+        self.assertTrue(is_strictly_before_cutoff(
+            "2026-08-31T17:00:00+00:00", "2026-09-07T17:00:00+00:00",
+        ))
+
+    def test_exact_boundary_is_not_eligible_strict_unlike_inclusive_variant(self):
+        """The core historical-facts rule: same-game (source_time == cutoff)
+        must be rejected, unlike is_visible_before_cutoff's inclusive boundary."""
+        same = "2026-09-07T17:00:00+00:00"
+        self.assertFalse(is_strictly_before_cutoff(same, same))
+        self.assertTrue(is_visible_before_cutoff(same, same))  # contrast: inclusive variant accepts it
+
+    def test_later_source_time_is_not_eligible(self):
+        self.assertFalse(is_strictly_before_cutoff(
+            "2026-09-14T17:00:00+00:00", "2026-09-07T17:00:00+00:00",
+        ))
+
+    def test_mixed_naive_and_aware_timestamps_raise(self):
+        with self.assertRaises(ValueError):
+            is_strictly_before_cutoff("2026-09-07T12:00:00", "2026-09-07T17:00:00+00:00")
 
 
 class FilterVisibleRowsTests(unittest.TestCase):
