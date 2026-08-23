@@ -1,0 +1,85 @@
+{
+  "by_season": {
+    "2016": {
+      "eligible": 719,
+      "fbs_vs_fcs": 113,
+      "fcs_vs_fcs": 616,
+      "non_fbs": 42,
+      "total": 1502,
+      "unknown_classification": 12
+    },
+    "2017": {
+      "eligible": 736,
+      "fbs_vs_fcs": 98,
+      "fcs_vs_fcs": 625,
+      "non_fbs": 35,
+      "total": 1505,
+      "unknown_classification": 11
+    },
+    "2018": {
+      "eligible": 733,
+      "fbs_vs_fcs": 112,
+      "fcs_vs_fcs": 607,
+      "non_fbs": 44,
+      "total": 1511,
+      "unknown_classification": 15
+    },
+    "2019": {
+      "eligible": 734,
+      "fbs_vs_fcs": 114,
+      "fcs_vs_fcs": 662,
+      "non_fbs": 44,
+      "total": 1577,
+      "unknown_classification": 23
+    },
+    "2020": {
+      "eligible": 508,
+      "fbs_vs_fcs": 34,
+      "fcs_vs_fcs": 15,
+      "non_fbs": 6,
+      "total": 563
+    },
+    "2021": {
+      "eligible": 732,
+      "fbs_vs_fcs": 117,
+      "fcs_vs_fcs": 629,
+      "non_fbs": 889,
+      "total": 2408,
+      "unknown_classification": 41
+    },
+    "2022": {
+      "eligible": 734,
+      "fbs_vs_fcs": 120,
+      "fcs_vs_fcs": 640,
+      "non_fbs": 2097,
+      "total": 3651,
+      "unknown_classification": 60
+    },
+    "2023": {
+      "eligible": 750,
+      "fbs_vs_fcs": 118,
+      "fcs_vs_fcs": 609,
+      "non_fbs": 2022,
+      "total": 3581,
+      "unknown_classification": 82
+    },
+    "2025": {
+      "eligible": 762,
+      "fbs_vs_fcs": 126,
+      "fcs_vs_fcs": 687,
+      "non_fbs": 2102,
+      "total": 3739,
+      "unknown_classification": 62
+    }
+  },
+  "classification_manifest_id": "1ab46e7a-4ca5-42b0-864f-dcf55e4ab2e5",
+  "eligible_games": 6408,
+  "excluded_by_reason": {
+    "fbs_vs_fcs": 952,
+    "fcs_vs_fcs": 5090,
+    "non_fbs": 7281,
+    "unknown_classification": 306
+  },
+  "excluded_games": 13629,
+  "total_input_games": 20037
+}
