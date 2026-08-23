@@ -225,13 +225,16 @@ class NcaafPlaysNormalizationTests(unittest.TestCase):
 
             # Three plays in the same game: "id" is identical (matches the real
             # source's behavior); only game_play_number distinguishes them.
+            # down/distance use "start.down"/"start.distance" -- the real,
+            # fully-populated fields (see DownDistanceColumnTests below for
+            # why the bare "down"/"distance" columns are NOT used).
             df = pd.DataFrame([
                 {"game_id": 555, "id": 555, "game_play_number": 1, "pos_team": 10, "def_pos_team": 20,
-                 "period": 1, "down": 1, "distance": 10, "playType": "Rush", "statYardage": 4, "EPA": 0.1, "scoringPlay": False},
+                 "period": 1, "start.down": 1, "start.distance": 10, "playType": "Rush", "statYardage": 4, "EPA": 0.1, "scoringPlay": False},
                 {"game_id": 555, "id": 555, "game_play_number": 2, "pos_team": 10, "def_pos_team": 20,
-                 "period": 1, "down": 2, "distance": 6, "playType": "Pass", "statYardage": 8, "EPA": 0.3, "scoringPlay": False},
+                 "period": 1, "start.down": 2, "start.distance": 6, "playType": "Pass", "statYardage": 8, "EPA": 0.3, "scoringPlay": False},
                 {"game_id": 555, "id": 555, "game_play_number": 3, "pos_team": 20, "def_pos_team": 10,
-                 "period": 1, "down": 1, "distance": 10, "playType": "Rush", "statYardage": -2, "EPA": -0.1, "scoringPlay": False},
+                 "period": 1, "start.down": 1, "start.distance": 10, "playType": "Rush", "statYardage": -2, "EPA": -0.1, "scoringPlay": False},
             ])
             parquet_path = tmp_path / "pbp.parquet"
             df.to_parquet(parquet_path)
@@ -250,6 +253,56 @@ class NcaafPlaysNormalizationTests(unittest.TestCase):
                 distinct_play_ids = conn.execute("SELECT COUNT(DISTINCT play_id) FROM plays").fetchone()[0]
             self.assertEqual(count, 3)
             self.assertEqual(distinct_play_ids, 3)
+
+
+class NcaafDownDistanceColumnTests(unittest.TestCase):
+    """Regression test for a real bug found via the football-feature-phase
+    empirical sanity report: third_down_conversion_rate_season was 100%
+    missing for NCAAF. Root cause: normalize_plays read the bare "down"/
+    "distance" columns, which are almost entirely null in this source
+    (confirmed against the real file: 130,088/137,046 null, and every
+    non-null value was "down=1" -- clearly not real per-play tracking).
+    "start.down"/"start.distance" are the real fields (0 nulls, realistic
+    1st-4th down distribution) and must be used instead.
+    """
+
+    def test_uses_start_down_and_start_distance_not_the_bare_columns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            db_file = str(tmp_path / "norm.db")
+            apply_normalization_schema(db_file)
+            games_csv = (
+                "game_id,season,week,season_type,home_id,home_team,away_id,away_team,"
+                "home_points,away_points,neutral_site,completed,venue,start_date\n"
+                "777,2025,1,regular,10,Home U,20,Away U,21,24,False,True,Stadium,2025-08-23T16:00:00.000Z\n"
+            )
+            csv_path = _write_raw_with_provenance(tmp_path / "sched.csv", games_csv, league="NCAAF", dataset_type="schedules_results")
+            ncaaf.normalize_games(db_file, str(csv_path))
+
+            # Mirrors the real source's shape: bare "down"/"distance" are null
+            # (or a misleading constant); "start.down"/"start.distance" carry
+            # the real values.
+            df = pd.DataFrame([
+                {"game_id": 777, "id": 777, "game_play_number": 1, "pos_team": 10, "def_pos_team": 20,
+                 "period": 1, "down": None, "distance": None, "start.down": 3, "start.distance": 7,
+                 "playType": "Pass", "statYardage": 9, "EPA": 0.2, "scoringPlay": False},
+            ])
+            parquet_path = tmp_path / "pbp.parquet"
+            df.to_parquet(parquet_path)
+            write_provenance_sidecar(parquet_path, Provenance(
+                source="test-fixture", source_url="https://example.invalid/fixture",
+                dataset_id="test", league="NCAAF", dataset_type="play_by_play", file_name=parquet_path.name,
+                retrieved_at="2026-01-01T00:00:00+00:00", observed_at="2026-01-01T00:00:00+00:00",
+                source_published_at=None, season=None, trust_status="trusted",
+                sha256=hashlib.sha256(parquet_path.read_bytes()).hexdigest(),
+            ))
+
+            ncaaf.normalize_plays(db_file, str(parquet_path))
+            with closing(sqlite3.connect(db_file)) as conn:
+                conn.row_factory = sqlite3.Row
+                play = conn.execute("SELECT down, distance FROM plays").fetchone()
+            self.assertEqual(play["down"], 3)
+            self.assertEqual(play["distance"], 7)
 
 
 class MalformedRowQuarantineTests(unittest.TestCase):

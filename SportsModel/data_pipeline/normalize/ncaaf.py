@@ -5,7 +5,13 @@ from contextlib import closing
 
 import pandas as pd
 
-from .common import NormalizeSummary, load_native_game_id_lookup, new_id, utc_now
+from .common import (
+    NormalizeSummary,
+    derive_team_game_stats as _shared_derive_team_game_stats,
+    load_native_game_id_lookup,
+    new_id,
+    utc_now,
+)
 from .identity import build_canonical_game_id, ncaaf_player_id, ncaaf_team_id
 from .lineage import register_raw_source_file
 from .quarantine import QuarantinedRow, quarantine_rows_batch
@@ -178,17 +184,33 @@ def normalize_plays(db_file: str, raw_parquet_path: str) -> NormalizeSummary:
         defense_team_id = ncaaf_team_id(def_team) if pd.notna(def_team) else None
         play_id = f"{game_id}::{int(play_id_native)}"
 
+        # "int" is this source's interception flag (confirmed via column
+        # inspection); "fumble_lost" is a direct fumble-recovered-by-defense
+        # flag. Excludes "downs_turnover" (turnover on downs) deliberately --
+        # that's a different football concept (not a giveaway), and excludes
+        # "turnover_vec" since it isn't documented as excluding downs_turnover.
+        interception, fumble_lost = row.get("int"), row.get("fumble_lost")
+        is_turnover = None
+        if pd.notna(interception) or pd.notna(fumble_lost):
+            is_turnover = int(bool(interception) or bool(fumble_lost))
+
+        # BUG FIX (found via the empirical sanity report -- third_down_conversion_rate
+        # was 100% missing for NCAAF): the bare "down"/"distance" columns are almost
+        # entirely null in this source (confirmed: 130,088/137,046 rows null, and the
+        # non-null values are 100% "down=1" -- clearly not real per-play data).
+        # "start.down"/"start.distance" are the real, fully-populated (0 nulls) fields
+        # with a realistic 1st/2nd/3rd/4th-down distribution.
         rows_to_insert.append((
             play_id, LEAGUE, game_id, offense_team_id, defense_team_id,
             None if pd.isna(row.get("period")) else int(row["period"]),
-            None if pd.isna(row.get("down")) else int(row["down"]),
-            None if pd.isna(row.get("distance")) else int(row["distance"]),
+            None if pd.isna(row.get("start.down")) else int(row["start.down"]),
+            None if pd.isna(row.get("start.distance")) else int(row["start.distance"]),
             None if pd.isna(row.get("start.yardsToEndzone")) else int(row["start.yardsToEndzone"]),
             row.get("playType") if pd.notna(row.get("playType")) else None,
             _num(row.get("statYardage")),
             _num(row.get("EPA")),
             None if pd.isna(row.get("scoringPlay")) else int(bool(row["scoringPlay"])),
-            raw_source_file_id, str(int(play_id_native)), utc_now(),
+            raw_source_file_id, str(int(play_id_native)), utc_now(), is_turnover,
         ))
 
     with closing(sqlite3.connect(db_file)) as conn, conn:
@@ -197,9 +219,10 @@ def normalize_plays(db_file: str, raw_parquet_path: str) -> NormalizeSummary:
             INSERT INTO plays (
                 play_id, league_id, game_id, offense_team_id, defense_team_id,
                 quarter, down, distance, yard_line, play_type, yards_gained,
-                epa, is_scoring_play, raw_source_file_id, raw_row_ref, normalized_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(play_id) DO NOTHING
+                epa, is_scoring_play, raw_source_file_id, raw_row_ref, normalized_at, is_turnover
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(play_id) DO UPDATE SET
+                is_turnover = excluded.is_turnover, down = excluded.down, distance = excluded.distance
             """,
             rows_to_insert,
         )
@@ -294,39 +317,4 @@ def ncaaf_player_id_from_stat_ref(raw_player_id: str) -> str:
 
 
 def derive_team_game_stats(db_file: str) -> NormalizeSummary:
-    """Derived from already-normalized `plays` -- same rationale as NFL: no
-    per-team-per-game stat file exists from any confirmed NCAAF source."""
-    with closing(sqlite3.connect(db_file)) as conn:
-        conn.row_factory = sqlite3.Row
-        agg_rows = conn.execute(
-            """
-            SELECT g.game_id, g.home_team_id, g.away_team_id,
-                   p.offense_team_id, COUNT(*) n, SUM(p.yards_gained) total_yards, AVG(p.epa) epa_per_play
-            FROM games g JOIN plays p ON p.game_id = g.game_id
-            WHERE g.league_id = ? AND p.offense_team_id IS NOT NULL
-            GROUP BY g.game_id, p.offense_team_id
-            """,
-            (LEAGUE,),
-        ).fetchall()
-        rows_to_insert = [
-            (
-                new_id(), LEAGUE, r["game_id"], r["offense_team_id"],
-                int(r["offense_team_id"] == r["home_team_id"]),
-                r["n"], r["total_yards"], r["epa_per_play"], "plays", utc_now(),
-            )
-            for r in agg_rows
-        ]
-        with conn:
-            conn.executemany(
-                """
-                INSERT INTO team_game_stats (
-                    team_game_stat_id, league_id, game_id, team_id, is_home,
-                    total_plays, total_yards, epa_per_play, derived_from, computed_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(game_id, team_id) DO UPDATE SET
-                    total_plays=excluded.total_plays, total_yards=excluded.total_yards,
-                    epa_per_play=excluded.epa_per_play, computed_at=excluded.computed_at
-                """,
-                rows_to_insert,
-            )
-    return NormalizeSummary("team_game_stats", len(agg_rows), len(rows_to_insert), 0)
+    return _shared_derive_team_game_stats(db_file, LEAGUE)

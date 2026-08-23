@@ -115,7 +115,11 @@ def write_feature_store_rows(db_file: str, rows: list[FeatureStoreRow]) -> int:
         )
         for r in rows
     ]
-    with closing(sqlite3.connect(db_file)) as conn, conn:
+    # timeout=30: the default 5s busy-timeout is too easily exceeded by an
+    # ordinary concurrent reader (e.g. a progress-check query against the
+    # same db file mid-run) and was observed crashing a real generation run
+    # with "database is locked" instead of just waiting briefly and retrying.
+    with closing(sqlite3.connect(db_file, timeout=30)) as conn, conn:
         conn.executemany(
             """
             INSERT INTO feature_store (

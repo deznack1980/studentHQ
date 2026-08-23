@@ -9,6 +9,7 @@ import pandas as pd
 
 from .common import (
     NormalizeSummary,
+    derive_team_game_stats as _shared_derive_team_game_stats,
     load_game_lookup,
     load_native_game_id_lookup,
     new_id,
@@ -183,6 +184,11 @@ def normalize_plays(db_file: str, raw_csv_path: str) -> NormalizeSummary:
         defense_team_id = nfl_team_id(str(defteam)) if pd.notna(defteam) else None
         play_id = f"{game_id}::{int(play_id_native)}"
 
+        interception, fumble_lost = row.get("interception"), row.get("fumble_lost")
+        is_turnover = None
+        if pd.notna(interception) or pd.notna(fumble_lost):
+            is_turnover = int(bool(interception) or bool(fumble_lost))
+
         rows_to_insert.append((
             play_id, LEAGUE, game_id, offense_team_id, defense_team_id,
             None if pd.isna(row.get("qtr")) else int(row["qtr"]),
@@ -193,7 +199,7 @@ def normalize_plays(db_file: str, raw_csv_path: str) -> NormalizeSummary:
             None if pd.isna(row.get("yards_gained")) else float(row["yards_gained"]),
             None if pd.isna(row.get("epa")) else float(row["epa"]),
             None if pd.isna(row.get("touchdown")) else int(row["touchdown"]),
-            raw_source_file_id, str(int(play_id_native)), utc_now(),
+            raw_source_file_id, str(int(play_id_native)), utc_now(), is_turnover,
         ))
 
     with closing(sqlite3.connect(db_file)) as conn, conn:
@@ -202,9 +208,9 @@ def normalize_plays(db_file: str, raw_csv_path: str) -> NormalizeSummary:
             INSERT INTO plays (
                 play_id, league_id, game_id, offense_team_id, defense_team_id,
                 quarter, down, distance, yard_line, play_type, yards_gained,
-                epa, is_scoring_play, raw_source_file_id, raw_row_ref, normalized_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(play_id) DO NOTHING
+                epa, is_scoring_play, raw_source_file_id, raw_row_ref, normalized_at, is_turnover
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(play_id) DO UPDATE SET is_turnover = excluded.is_turnover
             """,
             rows_to_insert,
         )
@@ -413,41 +419,4 @@ def normalize_depth_charts(db_file: str, raw_csv_path: str) -> NormalizeSummary:
 
 
 def derive_team_game_stats(db_file: str) -> NormalizeSummary:
-    """Derived from already-normalized `plays` -- never raw-ingested (no
-    per-team-per-game stat file exists from any confirmed source). Computed
-    with one aggregate SQL query per side, not per row, so this stays fast
-    even over hundreds of thousands of plays."""
-    with closing(sqlite3.connect(db_file)) as conn:
-        conn.row_factory = sqlite3.Row
-        agg_rows = conn.execute(
-            """
-            SELECT g.game_id, g.home_team_id, g.away_team_id,
-                   p.offense_team_id, COUNT(*) n, SUM(p.yards_gained) total_yards, AVG(p.epa) epa_per_play
-            FROM games g JOIN plays p ON p.game_id = g.game_id
-            WHERE g.league_id = ? AND p.offense_team_id IS NOT NULL
-            GROUP BY g.game_id, p.offense_team_id
-            """,
-            (LEAGUE,),
-        ).fetchall()
-        rows_to_insert = [
-            (
-                new_id(), LEAGUE, r["game_id"], r["offense_team_id"],
-                int(r["offense_team_id"] == r["home_team_id"]),
-                r["n"], r["total_yards"], r["epa_per_play"], "plays", utc_now(),
-            )
-            for r in agg_rows
-        ]
-        with conn:
-            conn.executemany(
-                """
-                INSERT INTO team_game_stats (
-                    team_game_stat_id, league_id, game_id, team_id, is_home,
-                    total_plays, total_yards, epa_per_play, derived_from, computed_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(game_id, team_id) DO UPDATE SET
-                    total_plays=excluded.total_plays, total_yards=excluded.total_yards,
-                    epa_per_play=excluded.epa_per_play, computed_at=excluded.computed_at
-                """,
-                rows_to_insert,
-            )
-    return NormalizeSummary("team_game_stats", len(agg_rows), len(rows_to_insert), 0)
+    return _shared_derive_team_game_stats(db_file, LEAGUE)

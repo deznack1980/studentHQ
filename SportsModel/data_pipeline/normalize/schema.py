@@ -244,6 +244,26 @@ NORMALIZATION_MIGRATIONS: tuple[tuple[int, str, str], ...] = (
             git_commit_sha TEXT
         );
     """),
+    (3, "plays_turnover_flag_and_team_game_stats_derived_metrics", """
+        ALTER TABLE plays ADD COLUMN is_turnover INTEGER;
+        ALTER TABLE team_game_stats ADD COLUMN turnovers INTEGER;
+        ALTER TABLE team_game_stats ADD COLUMN turnovers_forced INTEGER;
+        ALTER TABLE team_game_stats ADD COLUMN success_rate REAL;
+        ALTER TABLE team_game_stats ADD COLUMN explosive_play_rate REAL;
+        ALTER TABLE team_game_stats ADD COLUMN third_down_conversion_rate REAL;
+    """),
+    (4, "team_lookup_indexes", """
+        CREATE INDEX IF NOT EXISTS idx_games_home_team ON games(home_team_id, season);
+        CREATE INDEX IF NOT EXISTS idx_games_away_team ON games(away_team_id, season);
+        CREATE INDEX IF NOT EXISTS idx_team_game_stats_team ON team_game_stats(team_id);
+        CREATE INDEX IF NOT EXISTS idx_plays_offense_team ON plays(offense_team_id);
+        CREATE INDEX IF NOT EXISTS idx_plays_defense_team ON plays(defense_team_id);
+        CREATE INDEX IF NOT EXISTS idx_injuries_team ON injuries(team_id);
+        CREATE INDEX IF NOT EXISTS idx_depth_charts_team ON depth_charts(team_id);
+        CREATE INDEX IF NOT EXISTS idx_rosters_team ON rosters(team_id);
+        CREATE INDEX IF NOT EXISTS idx_snap_counts_team ON snap_counts(team_id);
+        CREATE INDEX IF NOT EXISTS idx_snap_counts_game ON snap_counts(game_id);
+    """),
 )
 
 
