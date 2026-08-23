@@ -1,11 +1,30 @@
 import sqlite3
 import json
+import sys
 import pandas as pd
 
 DB_FILE = "sports_intelligence.db"
 OUTPUT = "mlb_features.csv"
+SOURCE_TABLE = "sportsdata_mlb_historical_games"
 
 conn = sqlite3.connect(DB_FILE)
+
+table_exists = conn.execute(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (SOURCE_TABLE,)
+).fetchone()
+if not table_exists:
+    conn.close()
+    sys.exit(
+        f"ERROR: table '{SOURCE_TABLE}' does not exist in {DB_FILE}.\n"
+        "This table is populated by stockmodel/historical_mlb_import.py, a manual, "
+        "one-off script (requires SPORTSDATA_API_KEY; not part of daily_run.py's "
+        "automated pipeline). It is not recreated by database.init_db() or by any "
+        "schema migration, so if the db file was ever reset/recreated, this table "
+        "stays missing until someone reruns that importer by hand. See "
+        "docs/mlb_pipeline_investigation.md for the full root-cause writeup.\n"
+        "Fix: run `python stockmodel/historical_mlb_import.py` with a valid "
+        "SPORTSDATA_API_KEY set, then re-run this script."
+    )
 
 rows = conn.execute("""
 SELECT raw_json

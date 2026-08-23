@@ -17,7 +17,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from prediction_ledger import record_predictions
+from sportsmodel_runtime import ensure_sportsmodel_package
+
+ensure_sportsmodel_package()
+
+from sportsmodel.migrations import apply_migrations
+from sportsmodel.prediction_ledger import Prediction, record_prediction
 
 # ── Config ────────────────────────────────────────────────────────────────────
 DB_FILE           = "sports_intelligence.db"
@@ -279,6 +284,7 @@ def build_fallback_picks(validation_passes: bool) -> pd.DataFrame:
 def main():
     today_str = date.today().isoformat()
     DAILY_REPORT_DIR.mkdir(exist_ok=True)
+    apply_migrations(DB_FILE)  # additive/idempotent; makes this script safe to run standalone (--report-only)
 
     print(f"\n  Generating daily report  [{today_str}]")
 
@@ -293,38 +299,53 @@ def main():
     if not live.empty:
         print(f"  Live games from DB: {len(live)}")
         picks = build_live_picks(live, team_stats, validation_passes)
-        ledger_rows = []
+        prediction_time = datetime.utcnow().isoformat() + "Z"
+        ledger_written = 0
+        ledger_skipped = 0
         for _, pick_row in picks.iterrows():
-            ledger_rows.append({
-                "event_id": pick_row["_event_id"],
-                "snapshot_time": datetime.utcnow().isoformat() + "Z",
-                "sport": "baseball_mlb",
-                "commence_time": pick_row["Game Time (UTC)"],
-                "home_team": pick_row["_home_team"],
-                "away_team": pick_row["_away_team"],
-                "market": "h2h",
-                "selection": (
-                    pick_row["_home_team"]
-                    if pick_row["Pick"] == MLB_TEAM_MAP.get(pick_row["_home_team"], pick_row["_home_team"])
-                    else pick_row["_away_team"]
-                ),
-                "point": None,
-                "odds": int(pick_row["Pick Odds"]),
-                "bookmaker": "best-available",
-                "model_probability": float(pick_row["Model Probability"]),
-                "market_probability": float(pick_row["Market Probability"]),
-                "edge_pct": float(pick_row["Edge"]) * 100,
-                "signal_tier": str(pick_row["Recommendation"]),
-            })
-        new_count, repeat_count = record_predictions(
-            DB_FILE,
-            ledger_rows,
-            model_name="mlb-edge-model",
-            model_version="frozen-v1",
-        )
+            selection = (
+                pick_row["_home_team"]
+                if pick_row["Pick"] == MLB_TEAM_MAP.get(pick_row["_home_team"], pick_row["_home_team"])
+                else pick_row["_away_team"]
+            )
+            try:
+                record_prediction(
+                    DB_FILE,
+                    Prediction(
+                        league_id="MLB",
+                        event_id=str(pick_row["_event_id"]),
+                        market="h2h",
+                        selection=str(selection),
+                        model_probability=float(pick_row["Model Probability"]),
+                        market_probability=float(pick_row["Market Probability"]),
+                        edge_pct=float(pick_row["Edge"]) * 100,
+                        offered_odds=int(pick_row["Pick Odds"]),
+                        bookmaker="best-available",
+                        model_name="mlb-edge-model",
+                        model_version="frozen-v1",
+                        feature_version="mlb_features_v1",
+                        prediction_time=prediction_time,
+                        commence_time=str(pick_row["Game Time (UTC)"]),
+                        home_team=str(pick_row["_home_team"]),
+                        away_team=str(pick_row["_away_team"]),
+                        confidence_score=float(pick_row["Confidence Score"]),
+                        recommendation=str(pick_row["Recommendation"]),
+                        rationale=(
+                            f"Model {float(pick_row['Model Probability']):.1%} vs market "
+                            f"{float(pick_row['Market Probability']):.1%}; edge "
+                            f"{float(pick_row['Edge']):.1%}."
+                        ),
+                        data_mode="live_paper",
+                    ),
+                )
+                ledger_written += 1
+            except Exception as exc:
+                # A duplicate ledger record should not block the report itself.
+                ledger_skipped += 1
+                print(f"  Ledger skip: {pick_row['_event_id']} | {type(exc).__name__}")
         picks = picks.drop(columns=["_event_id", "_home_team", "_away_team"])
         print(f"  Picks generated: {len(picks)}")
-        print(f"  Prediction ledger: {new_count} new, {repeat_count} repeats")
+        print(f"  Prediction ledger: {ledger_written} written, {ledger_skipped} skipped")
     else:
         print("  No live games found — no current report will be published.")
         picks = pd.DataFrame()

@@ -2,3 +2,6 @@ pandas
 openpyxl
 PyYAML
 requests
+huggingface_hub
+pyarrow
+pytest

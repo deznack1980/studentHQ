@@ -10,11 +10,14 @@ all scheduled tasks can read it (see Step 0 below).
 
 STEP 0: Set ODDS_API_KEY as a persistent system environment variable
 --------------------------------------------------------------------
-Run in PowerShell (as Administrator):
+Run in PowerShell (as Administrator). Substitute your own key below --
+do not commit a real key to this file (see docs/ledger_consolidation_plan.md
+sibling security note / the assistant's Task F report for why this line was
+redacted: the previous literal key value was exposed in git history):
 
   [System.Environment]::SetEnvironmentVariable(
       "ODDS_API_KEY",
-      "6a13fd68edbbe3e6fb715253fd125d39",
+      "<your-odds-api-key>",
       [System.EnvironmentVariableTarget]::Machine
   )
 

@@ -27,6 +27,16 @@ alerts/
 *.csv
 *.xlsx
 
+# Football historical-data pipeline (immutable/derived, regenerable via ingest_football_data.py)
+# Audit reports and .gitkeep placeholders ARE tracked -- everything else under data/ is not.
+data/raw/**
+data/normalized/**
+data/features/**
+!data/raw/**/.gitkeep
+!data/normalized/**/.gitkeep
+!data/features/**/.gitkeep
+huggingface_cache/
+
 # Editor/system files
 .vscode/
 .idea/

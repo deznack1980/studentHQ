@@ -1,0 +1,95 @@
+# nflverse-data source registry (NFL). GitHub Releases, no API key, direct
+# HTTPS asset download. See data/source_research.md for the licensing/
+# reliability evaluation behind choosing this as the primary NFL source.
+#
+# License: code MIT; most data CC-BY 4.0; FTN-sourced data (participation,
+# some charting, 2023+) is CC-BY-SA 4.0 and must be attributed to
+# "FTN Data via nflverse". Commercial use is allowed under both licenses
+# with attribution. Source repo: https://github.com/nflverse/nflverse-data
+#
+# Scoped for this pass to the 2025 season (or the single combined
+# full-history file where nflverse publishes one) to prove the adapter
+# end-to-end without an hours-long bulk download. Deeper history is
+# available through the identical mechanism -- add more `asset:` entries
+# (e.g. play_by_play_2024.csv, play_by_play_1999.csv, ... back to 1999 for
+# PBP, or roster_1920.csv for rosters) whenever a full backfill is wanted.
+#
+# status: trusted -- nflverse is an actively-maintained, versioned, openly
+# licensed community-standard source (unlike the "unverified" Hugging Face
+# mirrors in data/sources.yaml), but the per-file audit report is still
+# generated and should still be reviewed before training on it.
+
+nfl:
+  schedules_results:
+    - tag: schedules
+      asset: games.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: >
+        Full history, all seasons, one file. Source: Lee Sharpe's nfldata,
+        maintained by nflverse. Updates automatically during the season.
+
+  play_by_play:
+    - tag: pbp
+      asset: play_by_play_2025.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: >
+        2025 season only in this pass. Full backfill available back to 1999
+        via play_by_play_{season}.csv for season in 1999..2024.
+
+  rosters:
+    - tag: rosters
+      asset: roster_2025.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: >
+        2025 season only in this pass. Full backfill available back to 1920
+        via roster_{season}.csv.
+
+  player_stats:
+    - tag: player_stats
+      asset: player_stats.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: Full history, all seasons, one combined file.
+
+  snap_counts:
+    - tag: snap_counts
+      asset: snap_counts_2025.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: >
+        2025 season only in this pass. Backfill available back to 2012
+        (snap counts are not tracked before then).
+
+  injuries:
+    - tag: injuries
+      asset: injuries_2025.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: >
+        2025 season only in this pass. Backfill available back to 2009
+        (official injury reports are not tracked before then). This is the
+        official weekly injury-report data, timestamped by report date --
+        safe for point-in-time features if gated on report date, not game date.
+
+  depth_charts:
+    - tag: depth_charts
+      asset: depth_charts_2025.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: >
+        2025 season only in this pass. Sourced from ESPN (nflverse switched
+        from NFL Data Exchange). Backfill available back to 2001.
+
+  participation:
+    - tag: pbp_participation
+      asset: pbp_participation_2025.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2025 season only in this pass. Backfill available back to 2016. Must
+        be attributed to "FTN Data via nflverse" if redistributed, per
+        CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.

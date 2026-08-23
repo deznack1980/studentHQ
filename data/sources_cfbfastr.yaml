@@ -1,0 +1,71 @@
+# cfbfastR-data source registry (NCAAF). No API key needed -- files are
+# committed directly to the sportsdataverse/cfbfastR-data GitHub repo and
+# fetched via raw.githubusercontent.com. This is the fallback documented in
+# data/source_research.md, used here as the PRIMARY working NCAAF source
+# because no CFBD_API_KEY is available in this environment (CollegeFootballData.com's
+# own API is the better long-term primary -- schedules, team stats, rosters,
+# AND point-in-time rankings all in one place -- once a key is provisioned).
+#
+# Confirmed by directly listing the repo (github.com/sportsdataverse/cfbfastR-data)
+# rather than assumed: schedules/rosters/player_stats run through the 2025
+# season; play-by-play stops at the 2021 season (no 2022-2025 PBP in this
+# repo). That gap is real and is not filled by any entry below -- see
+# data/source_research.md and the ingestion report for how it's documented,
+# not silently worked around.
+#
+# No team-game-stats dataset exists in this repo (only team metadata:
+# colors/logos). Team statistics for NCAAF must be derived from play-by-play
+# in the normalization phase (Priority 6), the same as the NFL plan.
+#
+# No rankings dataset exists in this repo at all. Point-in-time AP/Coaches/CFP
+# rankings require the CollegeFootballData.com API and a real API key --
+# not available in this environment. Left as an explicit gap (empty list
+# below), not fabricated or backfilled from a "current" endpoint.
+#
+# No NCAAF injuries source was found during Task A research either -- also
+# left explicit, not fabricated.
+
+ncaaf:
+  schedules_results:
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2025.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use (see data/source_research.md)"
+      notes: >
+        2025 season only in this pass. Full backfill available back to 2001
+        via schedules/csv/cfb_schedules_{season}.csv.
+
+  play_by_play:
+    - repo: sportsdataverse/cfbfastR-data
+      path: pbp/parquet/play_by_play_2021.parquet
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: >
+        Most recent PBP season available in this repo is 2021 -- confirmed by
+        directly listing pbp/parquet/, which has no 2022-2025 files. This is
+        a real coverage gap in this fallback source, not a scoping choice;
+        the CFBD API (with a key) has current-season PBP via /plays.
+
+  rosters:
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2025.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: >
+        2025 season only in this pass. Full backfill available back to 2004
+        via rosters/csv/cfb_rosters_{season}.csv.
+
+  player_stats:
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2025.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: >
+        2025 season only in this pass. Full backfill available back to 2014
+        via player_stats/csv/player_stats_{season}.csv.
+
+  team_statistics: []  # no raw source; derive from play_by_play in Priority 6 normalization
+
+  rankings: []  # requires CFBD_API_KEY (not available); explicit gap, not fabricated
+
+  injuries: []  # no reliable historical source found (Task A research); explicit gap, not fabricated

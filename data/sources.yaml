@@ -1,0 +1,67 @@
+# Configurable Hugging Face dataset registry for the NFL/NCAAF historical-data pipeline.
+#
+# This file is the single place dataset IDs are declared -- the ingestion layer
+# (SportsModel/data_pipeline/hf_ingest.py) is NOT hard-coded to any one dataset.
+#
+# status values:
+#   unverified  - downloaded/audited but NOT confirmed trustworthy (no README/license,
+#                 unverified uploader, or unclear provenance). Do not train on these
+#                 without human review of the generated audit report.
+#   trusted     - a human has reviewed the audit report and provenance and approved it.
+#   rejected    - reviewed and found unsuitable; kept here so it isn't re-proposed.
+#
+# Searching the Hub (huggingface_hub HfApi.list_datasets) for "nfl", "nflverse",
+# "college football", "cfbfastR" etc. on 2026-08-21 turned up no well-documented,
+# reputable schedules/rosters/injuries/depth-chart/snap-count dataset for either
+# league. The entries below are the best candidates found; most categories are
+# still empty and need a source before Phase 2 can be considered materially done
+# for NCAAF, and before NFL coverage goes beyond schedules/results.
+
+nfl:
+  schedules_results:
+    - repo_id: tuxmx/nfl_bets_scores
+      repo_type: dataset
+      filename: spreadspoke_scores.csv
+      source_url: https://huggingface.co/datasets/tuxmx/nfl_bets_scores
+      status: unverified
+      notes: >
+        Mirror of the community "spreadspoke" NFL scores/odds dataset (1966-present).
+        No README/license on the HF repo; uploader not verified. Carries sportsbook
+        odds/weather columns (team_favorite_id, spread_favorite, over_under_line) --
+        these must NEVER be used as independent-model features, only joined after
+        model probabilities exist, per the leakage rules in training_manifest.py.
+  team_stats: []
+  rosters: []
+  injuries: []
+  depth_charts: []
+  snap_counts: []
+  player_stats:
+    - repo_id: michaelmallari/nfl
+      repo_type: dataset
+      filename: nfl-players-1922-2022.csv
+      source_url: https://huggingface.co/datasets/michaelmallari/nfl
+      status: unverified
+      notes: >
+        NFL combine/player bio data 1922-2022. No README/license; original source
+        attribution unclear. Static player bios only -- not in-season performance
+        stats, so limited standalone value for pregame features.
+  play_by_play:
+    - repo_id: ran-codes/nfl_pbp_all
+      repo_type: dataset
+      filename: pbp_all.parquet
+      source_url: https://huggingface.co/datasets/ran-codes/nfl_pbp_all
+      status: unverified
+      notes: >
+        ~400MB play-by-play parquet. Not yet ingested/audited in this pass because
+        of size; uploader and original source unverified. Ingest deliberately, on
+        request, once a smaller trusted schedules source is confirmed first.
+
+ncaaf:
+  schedules_results: []
+  team_stats: []
+  rosters: []
+  injuries: []
+  depth_charts: []
+  snap_counts: []
+  player_stats: []
+  play_by_play: []
