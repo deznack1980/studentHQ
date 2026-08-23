@@ -5,3 +5,4 @@ requests
 huggingface_hub
 pyarrow
 pytest
+scikit-learn
