@@ -12,12 +12,13 @@ LEAKAGE_KEYWORDS = (
     "odds", "spread", "moneyline", "favorite", "over_under", "total_line",
     "closing", "close_", "final_score", "postgame", "post_game", "result",
     "outcome", "line_movement", "implied_prob", "vig", "payout", "cover",
+    "post_win_prob",
 )
 
 TIMESTAMP_CANDIDATES = (
     "commence_time", "schedule_date", "game_date", "kickoff", "observed_at",
     "retrieved_at", "source_published_at", "date", "updated_at", "game_datetime",
-    "gameday", "gametime",
+    "gameday", "gametime", "start_date",
 )
 
 TEAM_COLUMN_CANDIDATES = (
@@ -26,6 +27,7 @@ TEAM_COLUMN_CANDIDATES = (
 
 TARGET_CANDIDATES = (
     "home_score", "away_score", "score_home", "score_away", "home_win", "winner", "result",
+    "home_points", "away_points",
 )
 
 SEASON_COLUMN_CANDIDATES = ("season", "schedule_season", "year")

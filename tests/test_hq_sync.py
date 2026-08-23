@@ -1,60 +1,60 @@
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 from hq_sync import build_hq_payload
+from sportsmodel.migrations import apply_migrations
+from sportsmodel.prediction_ledger import Prediction, record_prediction
+
+# Regression note: this test used to hand-build OLD-shape `events`/`predictions`
+# tables (matching the legacy root-level prediction_ledger schema) and assert
+# payload["source"] == "sportsmodel-sqlite-ledger". hq_sync.build_hq_payload
+# was updated to read the canonical migrated schema and now returns
+# "sportsmodel-canonical-ledger" -- the fixture was never updated to match,
+# so it failed with "no such column: league_id" (a stale-test bug, not a bug
+# in hq_sync.py or the canonical migrations -- see
+# docs/ledger_consolidation_plan.md). This now builds the real canonical
+# schema via apply_migrations() and writes through the real canonical
+# record_prediction(), so it exercises the actual current behavior.
 
 
 class HqSyncTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.db_file = str(Path(self.temp_dir.name) / "sportsmodel.db")
-        with sqlite3.connect(self.db_file) as conn:
-            conn.executescript(
+        apply_migrations(self.db_file)
+        with closing(sqlite3.connect(self.db_file)) as conn, conn:
+            conn.execute(
                 """
-                CREATE TABLE events (
-                    event_id TEXT PRIMARY KEY, sport TEXT, commence_time TEXT,
-                    home_team TEXT, away_team TEXT
-                );
-                CREATE TABLE predictions (
-                    prediction_id TEXT PRIMARY KEY, event_id TEXT, market TEXT,
-                    selection TEXT, point REAL, entry_odds INTEGER,
-                    entry_bookmaker TEXT, model_probability REAL,
-                    market_probability REAL, edge_pct REAL, signal_tier TEXT,
-                    first_seen_at TEXT, last_seen_at TEXT, observation_count INTEGER
-                );
-                CREATE TABLE settlements (
-                    prediction_id TEXT PRIMARY KEY, result TEXT, pnl_units REAL,
-                    settled_at TEXT
-                );
                 CREATE TABLE scans (
-                    run_time TEXT, total_games INTEGER, total_best_line_rows INTEGER,
-                    total_signal_rows INTEGER
-                );
-                CREATE TABLE data_ingestion_runs (
-                    provider TEXT, completed_at TEXT, status TEXT,
-                    rows_received INTEGER, started_at TEXT
-                );
-                INSERT INTO events VALUES (
-                    'event-1', 'baseball_mlb', '2026-08-03T02:10:00Z',
-                    'Arizona Diamondbacks', 'San Diego Padres'
-                );
-                INSERT INTO predictions VALUES (
-                    'pick-1', 'event-1', 'h2h', 'Arizona Diamondbacks', NULL,
-                    -118, 'Example', 0.574, 0.541, 3.3, 'BET',
-                    '2026-08-02T20:40:00Z', '2026-08-02T20:45:00Z', 2
-                );
-                INSERT INTO scans VALUES ('2026-08-02T20:45:00Z', 56, 168, 10);
+                    scan_id TEXT PRIMARY KEY, run_time TEXT NOT NULL, sports_scanned TEXT,
+                    total_games INTEGER, total_best_line_rows INTEGER, total_signal_rows INTEGER
+                )
                 """
             )
+            conn.execute(
+                "INSERT INTO scans VALUES ('scan-1', '2026-08-02T20:45:00Z', 'baseball_mlb', 56, 168, 10)"
+            )
+        record_prediction(
+            self.db_file,
+            Prediction(
+                league_id="MLB", event_id="event-1", market="h2h", selection="Arizona Diamondbacks",
+                model_probability=0.574, model_name="market-consensus", model_version="market-consensus-v2",
+                prediction_time="2026-08-02T20:45:00Z", commence_time="2026-08-03T02:10:00Z",
+                home_team="Arizona Diamondbacks", away_team="San Diego Padres",
+                market_probability=0.541, edge_pct=3.3, offered_odds=-118, bookmaker="Example",
+                recommendation="BET",
+            ),
+        )
 
     def tearDown(self):
         self.temp_dir.cleanup()
 
     def test_builds_canonical_hq_payload(self):
         payload = build_hq_payload(self.db_file)
-        self.assertEqual(payload["source"], "sportsmodel-sqlite-ledger")
+        self.assertEqual(payload["source"], "sportsmodel-canonical-ledger")
         self.assertEqual(len(payload["picks"]), 1)
         self.assertEqual(payload["picks"][0]["league"], "MLB")
         self.assertEqual(payload["picks"][0]["entryOdds"], -118)

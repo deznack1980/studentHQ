@@ -1,27 +1,39 @@
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
-from prediction_ledger import init_prediction_ledger
 from sportsmodel.leagues import get_league, list_leagues
-from sportsmodel.migrations import apply_migrations, current_schema_version
+from sportsmodel.migrations import MIGRATIONS, apply_migrations, current_schema_version
+
+# Regression note: this test used to call the legacy root-level
+# prediction_ledger.init_prediction_ledger() in setUp before running
+# apply_migrations(). That module creates its own OLD-shape `predictions`
+# table, which silently wins over migration 2's CREATE TABLE IF NOT EXISTS
+# and made this test fail with "no such column: prediction_time" -- a test
+# fixture bug, not a bug in the canonical migrations themselves (verified:
+# apply_migrations succeeds cleanly against a genuinely fresh db). See
+# docs/ledger_consolidation_plan.md for the full legacy-vs-canonical writeup
+# and tests/test_ledger_conflict_regression.py for a dedicated repro of that
+# incompatibility. This test now exercises apply_migrations() on its own,
+# which is what it always meant to test.
+ALL_MIGRATION_VERSIONS = [version for version, _name, _sql in MIGRATIONS]
 
 
 class Sprint2ArchitectureTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.db = str(Path(self.temp_dir.name) / "sportsmodel.db")
-        init_prediction_ledger(self.db)
 
     def tearDown(self):
         self.temp_dir.cleanup()
 
     def test_migrations_are_additive_and_idempotent(self):
-        self.assertEqual(apply_migrations(self.db), [1])
+        self.assertEqual(apply_migrations(self.db), ALL_MIGRATION_VERSIONS)
         self.assertEqual(apply_migrations(self.db), [])
-        self.assertEqual(current_schema_version(self.db), 1)
-        with sqlite3.connect(self.db) as conn:
+        self.assertEqual(current_schema_version(self.db), max(ALL_MIGRATION_VERSIONS))
+        with closing(sqlite3.connect(self.db)) as conn:
             tables = {
                 row[0]
                 for row in conn.execute(

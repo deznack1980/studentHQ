@@ -34,6 +34,15 @@ ncaaf:
       notes: >
         2025 season only in this pass. Full backfill available back to 2001
         via schedules/csv/cfb_schedules_{season}.csv.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2021.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use (see data/source_research.md)"
+      notes: >
+        Added specifically to overlap with play_by_play's most recent
+        available season (2021 -- see the play_by_play entry below) so
+        normalize_plays has real games to link against, instead of only
+        having 2025 schedules against 2021 plays with zero season overlap.
 
   play_by_play:
     - repo: sportsdataverse/cfbfastR-data

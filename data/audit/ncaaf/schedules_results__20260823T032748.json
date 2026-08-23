@@ -36,7 +36,7 @@
   "dataset_source": "cfbfastr:sportsdataverse/cfbfastR-data/schedules/csv/cfb_schedules_2025.csv",
   "dataset_type": "schedules_results",
   "duplicate_row_count": 0,
-  "generated_at": "2026-08-23T02:46:57.962644+00:00",
+  "generated_at": "2026-08-23T03:27:48.866203+00:00",
   "league": "NCAAF",
   "missingness_pct": {
     "attendance": 100.0,
@@ -72,7 +72,9 @@
     "week": 0.0
   },
   "potential_leakage_columns": [
+    "home_post_win_prob",
     "home_postgame_elo",
+    "away_post_win_prob",
     "away_postgame_elo"
   ],
   "row_count": 3831,
@@ -80,7 +82,10 @@
     2025
   ],
   "source_url": "https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_2025.csv",
-  "target_columns_found": [],
+  "target_columns_found": [
+    "home_points",
+    "away_points"
+  ],
   "team_columns_found": [
     "home_team",
     "away_team"
@@ -145,7 +150,9 @@
       "Apprentice School"
     ]
   },
-  "timestamp_columns_found": [],
+  "timestamp_columns_found": [
+    "start_date"
+  ],
   "trust_notes": "License: Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use (see data/source_research.md). 2025 season only in this pass. Full backfill available back to 2001 via schedules/csv/cfb_schedules_{season}.csv.",
   "trust_status": "trusted"
 }

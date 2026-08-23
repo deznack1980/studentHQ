@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -20,7 +21,7 @@ def _utc_now() -> str:
 
 def build_hq_payload(db_file: str) -> dict[str, Any]:
     """Build HQ from the canonical prediction ledger only."""
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn:
         conn.row_factory = sqlite3.Row
         prediction_rows = conn.execute(
             """

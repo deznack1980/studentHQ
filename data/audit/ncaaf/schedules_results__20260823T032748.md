@@ -3,13 +3,13 @@
 - Source: cfbfastr:sportsdataverse/cfbfastR-data/schedules/csv/cfb_schedules_2025.csv
 - Source URL: https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_2025.csv
 - Trust status: **trusted**
-- Generated at: 2026-08-23T02:46:57.962644+00:00
+- Generated at: 2026-08-23T03:27:48.866203+00:00
 - Rows: 3831
 - Columns: 31
 - Duplicate rows: 0
 - Seasons covered: [2025]
-- Timestamp columns found: NONE
-- Target columns found: NONE
+- Timestamp columns found: ['start_date']
+- Target columns found: ['home_points', 'away_points']
 
 ## Trust notes
 
@@ -19,7 +19,9 @@ License: Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact 
 
 These columns must never be used as independent-model features. They may only be joined after model probabilities exist, for market comparison / edge / CLV / ROI evaluation.
 
+- `home_post_win_prob`
 - `home_postgame_elo`
+- `away_post_win_prob`
 - `away_postgame_elo`
 
 ## Columns (dtype, missingness %)

@@ -51,6 +51,19 @@ MIGRATIONS: tuple[tuple[int, str, str], ...] = (
         ALTER TABLE predictions ADD COLUMN qualified_at TEXT;
         CREATE INDEX IF NOT EXISTS idx_predictions_promotion ON predictions(promotion_status, data_mode, prediction_time DESC);
     """),
+    (5, "events_table", """
+        CREATE TABLE IF NOT EXISTS events (
+            event_id TEXT PRIMARY KEY,
+            league_id TEXT NOT NULL REFERENCES leagues(league_id),
+            commence_time TEXT,
+            home_team TEXT,
+            away_team TEXT,
+            status TEXT NOT NULL DEFAULT 'scheduled',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_events_league_status ON events(league_id, status);
+    """),
 )
 
 

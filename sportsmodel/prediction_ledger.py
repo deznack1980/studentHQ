@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import uuid
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Iterable, Mapping
@@ -34,7 +35,7 @@ class Prediction:
 
 def record_prediction(db_file: str, prediction: Prediction) -> str:
     prediction_id = str(uuid.uuid4()); row = {"prediction_id": prediction_id, "created_at": _utc_now(), **prediction.__dict__}
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn:
         conn.execute("""INSERT INTO predictions (prediction_id,created_at,prediction_time,league_id,event_id,commence_time,home_team,away_team,market,selection,point,model_probability,market_probability,edge_pct,offered_odds,bookmaker,model_name,model_version,feature_version,confidence_score,recommendation,stake_units,rationale,provider_event_id,data_mode,source_type) VALUES (:prediction_id,:created_at,:prediction_time,:league_id,:event_id,:commence_time,:home_team,:away_team,:market,:selection,:point,:model_probability,:market_probability,:edge_pct,:offered_odds,:bookmaker,:model_name,:model_version,:feature_version,:confidence_score,:recommendation,:stake_units,:rationale,:provider_event_id,:data_mode,:source_type)""", row)
         conn.execute("INSERT INTO prediction_audit(prediction_id,recorded_at,action,payload_json) VALUES (?,?,?,?)", (prediction_id,_utc_now(),"created",json.dumps(row,sort_keys=True)))
         conn.commit()
@@ -55,7 +56,7 @@ def record_market_signals(db_file: str, rows: Iterable[Mapping[str, object]], *,
 def evaluate_promotion_gates(db_file: str) -> dict[str,int]:
     """Promote live-paper candidates to QUALIFIED only. PUBLIC always requires an explicit publish action."""
     counts={"TRACK":0,"QUALIFIED":0,"PUBLIC":0}; now=_utc_now()
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn:
         conn.row_factory=sqlite3.Row
         rows=conn.execute("SELECT * FROM predictions WHERE data_mode='live_paper' AND status='open' AND is_published=0").fetchall()
         for r in rows:
@@ -74,7 +75,7 @@ def evaluate_promotion_gates(db_file: str) -> dict[str,int]:
 
 def mark_published(db_file: str,prediction_id: str,channel: str,public_slug: str|None=None)->None:
     now=_utc_now()
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn:
         row=conn.execute("SELECT promotion_status FROM predictions WHERE prediction_id=?",(prediction_id,)).fetchone()
         if not row or row[0] != "QUALIFIED": raise ValueError("Prediction must be QUALIFIED before it can be PUBLIC.")
         conn.execute("UPDATE predictions SET is_published=1,publish_channel=?,public_slug=?,promotion_status='PUBLIC',data_mode='published' WHERE prediction_id=?",(channel,public_slug,prediction_id))
@@ -101,7 +102,7 @@ def _grade(market:str,selection:str,point:float|None,home:str,away:str,home_scor
 
 def settle_provider_event(db_file:str,provider_event_id:str,home_team:str,away_team:str,home_score:float,away_score:float)->int:
     now=_utc_now(); settled=0
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn:
         conn.row_factory=sqlite3.Row; rows=conn.execute("SELECT * FROM predictions WHERE provider_event_id=? AND status='open' AND data_mode IN ('live_paper','published')",(provider_event_id,)).fetchall()
         for r in rows:
             result=_grade(r["market"],r["selection"],r["point"],home_team,away_team,home_score,away_score); pnl=_american_profit(r["offered_odds"]) if result=="win" else -1.0 if result=="loss" else 0.0; status="void" if result=="void" else "settled"
@@ -114,5 +115,5 @@ def performance_summary(db_file:str,*,published_only:bool=False,data_mode:str|No
     clauses=["status='settled'"]; params=[]
     if published_only:clauses.append("is_published=1")
     if data_mode:clauses.append("data_mode=?");params.append(data_mode)
-    with sqlite3.connect(db_file) as conn:
+    with closing(sqlite3.connect(db_file)) as conn:
         conn.row_factory=sqlite3.Row; rows=conn.execute(f"""SELECT league_id,COUNT(*) settled,SUM(CASE WHEN result='win' THEN 1 ELSE 0 END) wins,SUM(CASE WHEN result='loss' THEN 1 ELSE 0 END) losses,SUM(CASE WHEN result='push' THEN 1 ELSE 0 END) pushes,ROUND(SUM(COALESCE(pnl_units,0)),3) pnl_units,ROUND(AVG(clv_pct),3) avg_clv_pct,ROUND(AVG(model_probability),4) avg_model_probability FROM predictions WHERE {' AND '.join(clauses)} GROUP BY league_id ORDER BY pnl_units DESC""",params).fetchall(); return [dict(r) for r in rows]

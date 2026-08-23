@@ -46,18 +46,29 @@ class LegacyLedgerConflictReproTests(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_legacy_record_predictions_raises_against_canonical_schema(self):
+        """As of migration 5 (which adds the canonical `events` table -- see
+        docs/ledger_consolidation_plan.md), the legacy module's incompatible
+        `CREATE TABLE IF NOT EXISTS events` is now itself a no-op against the
+        canonical shape, so the INSERT fails one column earlier (events.sport
+        instead of predictions.model_version_id) than it used to. The
+        assertion checks for "no such column" generically rather than pinning
+        the exact column, since the point is the schema conflict itself, not
+        which column happens to be hit first.
+        """
         from prediction_ledger import record_predictions
 
         before = self._tables()
         with self.assertRaises(sqlite3.OperationalError) as ctx:
             record_predictions(str(self.db), [_row()])
-        self.assertIn("model_version_id", str(ctx.exception))
+        self.assertIn("no such column", str(ctx.exception))
 
         after = self._tables()
         new_tables = after - before
         self.assertEqual(
-            new_tables, {"events", "model_versions", "results", "settlements"},
-            "legacy init_prediction_ledger() creates orphan tables before the incompatible INSERT fails",
+            new_tables, {"model_versions", "results", "settlements"},
+            "legacy init_prediction_ledger() still creates orphan tables before the incompatible "
+            "INSERT fails -- 'events' is no longer one of them because migration 5 already created "
+            "the canonical version of that table",
         )
 
     def _tables(self) -> set[str]:
