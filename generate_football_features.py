@@ -14,14 +14,22 @@ from sportsmodel.data_pipeline.feature_store import FeatureStoreRow, LeakageReje
 
 DEFAULT_DB = "data/normalized/football.db"
 
+# Bounded historical target for this phase, per docs/TRAINING_READINESS_10Y.md:
+# 2016-2025 inclusive. Games outside this window may still exist in the
+# normalized `games` table (e.g. as lookback history for a 2016 target game,
+# or 2026 forward/out-of-sample data) but must never themselves become
+# target/training rows -- 2026 is forward-validation-only, never trained on.
+TARGET_SEASON_MIN = 2016
+TARGET_SEASON_MAX = 2025
+
 
 def _target_games(db_file: str, league: str) -> list[sqlite3.Row]:
     with closing(sqlite3.connect(db_file, timeout=30)) as conn:
         conn.row_factory = sqlite3.Row
         return conn.execute(
             "SELECT game_id, season, home_team_id, away_team_id, commence_time FROM games "
-            "WHERE league_id = ? ORDER BY commence_time",
-            (league,),
+            "WHERE league_id = ? AND season BETWEEN ? AND ? ORDER BY commence_time",
+            (league, TARGET_SEASON_MIN, TARGET_SEASON_MAX),
         ).fetchall()
 
 

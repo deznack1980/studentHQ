@@ -1,0 +1,89 @@
+{
+  "column_count": 16,
+  "columns": {
+    "defense_pct": "float64",
+    "defense_snaps": "int64",
+    "game_id": "str",
+    "game_type": "str",
+    "offense_pct": "float64",
+    "offense_snaps": "int64",
+    "opponent": "str",
+    "pfr_game_id": "str",
+    "pfr_player_id": "str",
+    "player": "str",
+    "position": "str",
+    "season": "int64",
+    "st_pct": "float64",
+    "st_snaps": "int64",
+    "team": "str",
+    "week": "int64"
+  },
+  "dataset_source": "nflverse:snap_counts/snap_counts_2023.csv",
+  "dataset_type": "snap_counts",
+  "duplicate_row_count": 0,
+  "generated_at": "2026-08-23T08:02:23.299756+00:00",
+  "league": "NFL",
+  "missingness_pct": {
+    "defense_pct": 0.0,
+    "defense_snaps": 0.0,
+    "game_id": 0.0,
+    "game_type": 0.0,
+    "offense_pct": 0.0,
+    "offense_snaps": 0.0,
+    "opponent": 0.0,
+    "pfr_game_id": 0.0,
+    "pfr_player_id": 0.0,
+    "player": 0.0,
+    "position": 0.0,
+    "season": 0.0,
+    "st_pct": 0.0,
+    "st_snaps": 0.0,
+    "team": 0.0,
+    "week": 0.0
+  },
+  "potential_leakage_columns": [],
+  "row_count": 26540,
+  "seasons_covered": [
+    2023
+  ],
+  "source_url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2023.csv",
+  "target_columns_found": [],
+  "team_columns_found": [
+    "team"
+  ],
+  "team_name_anomalies": {
+    "team": []
+  },
+  "team_name_samples": {
+    "team": [
+      "ARI",
+      "ATL",
+      "BAL",
+      "BUF",
+      "CAR",
+      "CHI",
+      "CIN",
+      "CLE",
+      "DAL",
+      "DEN",
+      "DET",
+      "GB",
+      "HOU",
+      "IND",
+      "JAX",
+      "KC",
+      "LA",
+      "LAC",
+      "LV",
+      "MIA",
+      "MIN",
+      "NE",
+      "NO",
+      "NYG",
+      "NYJ"
+    ]
+  },
+  "timestamp_columns_found": [],
+  "trust_notes": "License: CC-BY 4.0. 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).",
+  "trust_status": "trusted"
+}

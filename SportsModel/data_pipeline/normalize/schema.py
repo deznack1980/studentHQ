@@ -264,6 +264,10 @@ NORMALIZATION_MIGRATIONS: tuple[tuple[int, str, str], ...] = (
         CREATE INDEX IF NOT EXISTS idx_snap_counts_team ON snap_counts(team_id);
         CREATE INDEX IF NOT EXISTS idx_snap_counts_game ON snap_counts(game_id);
     """),
+    (5, "quarantine_dedup_index", """
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_quarantine_dedup
+            ON quarantine(entity, raw_source_file_id, row_index, reason);
+    """),
 )
 
 

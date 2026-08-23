@@ -30,23 +30,21 @@ def run_nfl(db_file: str) -> None:
     games = _latest("data/raw/nfl/schedules_results/*games.csv")
     if games:
         summaries.append(nfl.normalize_games(db_file, games))
-    rosters = _latest("data/raw/nfl/rosters/*.csv")
-    if rosters:
+    # Season-scoped dataset types: one raw file per season (2016-2025 after the
+    # TRAINING_READINESS_10Y backfill), each ON CONFLICT-upserted by a
+    # season-qualified key, so every file must be normalized, not just the
+    # newest -- `_latest()` would silently drop 9 of the 10 backfilled seasons.
+    for rosters in _all("data/raw/nfl/rosters/*.csv"):
         summaries.append(nfl.normalize_rosters(db_file, rosters))
-    plays = _latest("data/raw/nfl/play_by_play/*.csv")
-    if plays:
+    for plays in _all("data/raw/nfl/play_by_play/*.csv"):
         summaries.append(nfl.normalize_plays(db_file, plays))
-    player_stats = _latest("data/raw/nfl/player_stats/*.csv")
-    if player_stats:
+    for player_stats in _all("data/raw/nfl/player_stats/*.csv"):
         summaries.append(nfl.normalize_player_game_stats(db_file, player_stats))
-    snaps = _latest("data/raw/nfl/snap_counts/*.csv")
-    if snaps:
+    for snaps in _all("data/raw/nfl/snap_counts/*.csv"):
         summaries.append(nfl.normalize_snap_counts(db_file, snaps))
-    injuries = _latest("data/raw/nfl/injuries/*.csv")
-    if injuries:
+    for injuries in _all("data/raw/nfl/injuries/*.csv"):
         summaries.append(nfl.normalize_injuries(db_file, injuries))
-    depth_charts = _latest("data/raw/nfl/depth_charts/*.csv")
-    if depth_charts:
+    for depth_charts in _all("data/raw/nfl/depth_charts/*.csv"):
         summaries.append(nfl.normalize_depth_charts(db_file, depth_charts))
     summaries.append(nfl.derive_team_game_stats(db_file))
     for s in summaries:
@@ -58,14 +56,11 @@ def run_ncaaf(db_file: str) -> None:
     summaries = []
     for schedule_file in _all("data/raw/ncaaf/schedules_results/*.csv"):
         summaries.append(ncaaf.normalize_games(db_file, schedule_file))
-    rosters = _latest("data/raw/ncaaf/rosters/*.csv")
-    if rosters:
+    for rosters in _all("data/raw/ncaaf/rosters/*.csv"):
         summaries.append(ncaaf.normalize_rosters(db_file, rosters))
-    plays = _latest("data/raw/ncaaf/play_by_play/*.parquet")
-    if plays:
+    for plays in _all("data/raw/ncaaf/play_by_play/*.parquet"):
         summaries.append(ncaaf.normalize_plays(db_file, plays))
-    player_stats = _latest("data/raw/ncaaf/player_stats/*.csv")
-    if player_stats:
+    for player_stats in _all("data/raw/ncaaf/player_stats/*.csv"):
         summaries.append(ncaaf.normalize_player_game_stats(db_file, player_stats))
     summaries.append(ncaaf.derive_team_game_stats(db_file))
     for s in summaries:

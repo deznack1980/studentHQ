@@ -160,10 +160,14 @@ class NflGamesNormalizationTests(unittest.TestCase):
                 count = conn.execute("SELECT COUNT(*) FROM games").fetchone()[0]
             self.assertEqual(count, 2)
 
-    def test_rerunning_does_not_duplicate_quarantine_rows_conceptually_tracked(self):
-        """Quarantine is an append-only log (each run is its own record), but
-        the *normalized* tables must never duplicate -- this is the duplicate-
-        prevention guarantee that matters for correctness."""
+    def test_rerunning_does_not_duplicate_quarantine_rows(self):
+        """Re-running normalize on the exact same raw file (idempotency
+        migration `quarantine_dedup_index`, added in the TRAINING_READINESS_10Y
+        phase) must not inflate quarantine counts -- a season backfill that
+        gets normalized twice by mistake must report the same rejected-record
+        counts both times, not double them. Fixed a real bug found while
+        building docs/football_training_eligibility_matrix.md: repeated
+        normalize runs were silently doubling/tripling quarantine counts."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             db_file = str(tmp_path / "norm.db")
@@ -173,8 +177,8 @@ class NflGamesNormalizationTests(unittest.TestCase):
             counts_before = quarantine_counts(db_file)
             nfl.normalize_games(db_file, str(csv_path))
             counts_after = quarantine_counts(db_file)
-            # Same reasons re-appear (append-only quarantine log); normalized rows above stayed at 2 either way.
-            self.assertEqual(set(counts_before), set(counts_after))
+            self.assertEqual(counts_before, counts_after)
+            self.assertTrue(counts_before, "fixture must exercise at least one quarantine reason")
 
 
 class NcaafGamesNormalizationTests(unittest.TestCase):

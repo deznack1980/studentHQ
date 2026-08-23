@@ -7,12 +7,12 @@
 # "FTN Data via nflverse". Commercial use is allowed under both licenses
 # with attribution. Source repo: https://github.com/nflverse/nflverse-data
 #
-# Scoped for this pass to the 2025 season (or the single combined
-# full-history file where nflverse publishes one) to prove the adapter
-# end-to-end without an hours-long bulk download. Deeper history is
-# available through the identical mechanism -- add more `asset:` entries
-# (e.g. play_by_play_2024.csv, play_by_play_1999.csv, ... back to 1999 for
-# PBP, or roster_1920.csv for rosters) whenever a full backfill is wanted.
+# Widened in the TRAINING_READINESS_10Y phase to the bounded historical
+# target 2016-2025 inclusive for every season-scoped dataset type (schedules
+# and player_stats were already full-history single files and are
+# unchanged). 2026 is deliberately NOT configured here -- it is
+# forward/out-of-sample validation only, never a training season, per
+# docs/TRAINING_READINESS_10Y.md.
 #
 # status: trusted -- nflverse is an actively-maintained, versioned, openly
 # licensed community-standard source (unlike the "unverified" Hugging Face
@@ -31,21 +31,107 @@ nfl:
 
   play_by_play:
     - tag: pbp
+      asset: play_by_play_2016.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
+      asset: play_by_play_2017.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
+      asset: play_by_play_2018.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
+      asset: play_by_play_2019.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
+      asset: play_by_play_2020.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
+      asset: play_by_play_2021.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
+      asset: play_by_play_2022.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
+      asset: play_by_play_2023.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
+      asset: play_by_play_2024.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
+    - tag: pbp
       asset: play_by_play_2025.csv
       status: trusted
       license: "CC-BY 4.0"
-      notes: >
-        2025 season only in this pass. Full backfill available back to 1999
-        via play_by_play_{season}.csv for season in 1999..2024.
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1999-2025).
 
   rosters:
+    - tag: rosters
+      asset: roster_2016.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
+    - tag: rosters
+      asset: roster_2017.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
+    - tag: rosters
+      asset: roster_2018.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
+    - tag: rosters
+      asset: roster_2019.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
+    - tag: rosters
+      asset: roster_2020.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
+    - tag: rosters
+      asset: roster_2021.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
+    - tag: rosters
+      asset: roster_2022.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
+    - tag: rosters
+      asset: roster_2023.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
+    - tag: rosters
+      asset: roster_2024.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
     - tag: rosters
       asset: roster_2025.csv
       status: trusted
       license: "CC-BY 4.0"
-      notes: >
-        2025 season only in this pass. Full backfill available back to 1920
-        via roster_{season}.csv.
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 1920-2026).
 
   player_stats:
     - tag: player_stats
@@ -56,40 +142,248 @@ nfl:
 
   snap_counts:
     - tag: snap_counts
+      asset: snap_counts_2016.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
+      asset: snap_counts_2017.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
+      asset: snap_counts_2018.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
+      asset: snap_counts_2019.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
+      asset: snap_counts_2020.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
+      asset: snap_counts_2021.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
+      asset: snap_counts_2022.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
+      asset: snap_counts_2023.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
+      asset: snap_counts_2024.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
+    - tag: snap_counts
       asset: snap_counts_2025.csv
       status: trusted
       license: "CC-BY 4.0"
-      notes: >
-        2025 season only in this pass. Backfill available back to 2012
-        (snap counts are not tracked before then).
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2012-2025).
 
   injuries:
+    - tag: injuries
+      asset: injuries_2016.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
+    - tag: injuries
+      asset: injuries_2017.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
+    - tag: injuries
+      asset: injuries_2018.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
+    - tag: injuries
+      asset: injuries_2019.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
+    - tag: injuries
+      asset: injuries_2020.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
+    - tag: injuries
+      asset: injuries_2021.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
+    - tag: injuries
+      asset: injuries_2022.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
+    - tag: injuries
+      asset: injuries_2023.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
+    - tag: injuries
+      asset: injuries_2024.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
     - tag: injuries
       asset: injuries_2025.csv
       status: trusted
       license: "CC-BY 4.0"
-      notes: >
-        2025 season only in this pass. Backfill available back to 2009
-        (official injury reports are not tracked before then). This is the
-        official weekly injury-report data, timestamped by report date --
-        safe for point-in-time features if gated on report date, not game date.
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.
 
   depth_charts:
+    - tag: depth_charts
+      asset: depth_charts_2016.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
+    - tag: depth_charts
+      asset: depth_charts_2017.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
+    - tag: depth_charts
+      asset: depth_charts_2018.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
+    - tag: depth_charts
+      asset: depth_charts_2019.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
+    - tag: depth_charts
+      asset: depth_charts_2020.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
+    - tag: depth_charts
+      asset: depth_charts_2021.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
+    - tag: depth_charts
+      asset: depth_charts_2022.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
+    - tag: depth_charts
+      asset: depth_charts_2023.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
+    - tag: depth_charts
+      asset: depth_charts_2024.csv
+      status: trusted
+      license: "CC-BY 4.0"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
     - tag: depth_charts
       asset: depth_charts_2025.csv
       status: trusted
       license: "CC-BY 4.0"
-      notes: >
-        2025 season only in this pass. Sourced from ESPN (nflverse switched
-        from NFL Data Exchange). Backfill available back to 2001.
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2001-2025, ESPN-sourced from 2016+).
 
   participation:
+    - tag: pbp_participation
+      asset: pbp_participation_2016.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
+    - tag: pbp_participation
+      asset: pbp_participation_2017.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
+    - tag: pbp_participation
+      asset: pbp_participation_2018.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
+    - tag: pbp_participation
+      asset: pbp_participation_2019.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
+    - tag: pbp_participation
+      asset: pbp_participation_2020.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
+    - tag: pbp_participation
+      asset: pbp_participation_2021.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
+    - tag: pbp_participation
+      asset: pbp_participation_2022.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
+    - tag: pbp_participation
+      asset: pbp_participation_2023.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
+    - tag: pbp_participation
+      asset: pbp_participation_2024.csv
+      status: trusted
+      license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
+      notes: >
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        publication of this data.
     - tag: pbp_participation
       asset: pbp_participation_2025.csv
       status: trusted
       license: "CC-BY-SA 4.0 (FTN Data via nflverse -- attribution required)"
       notes: >
-        2025 season only in this pass. Backfill available back to 2016. Must
-        be attributed to "FTN Data via nflverse" if redistributed, per
-        CC-BY-SA 4.0 -- carry this notes field forward into any downstream
+        2016-2025 backfill (source begins 2016, a clean match for this phase's
+        window). Must be attributed to "FTN Data via nflverse" if redistributed,
+        per CC-BY-SA 4.0 -- carry this notes field forward into any downstream
         publication of this data.

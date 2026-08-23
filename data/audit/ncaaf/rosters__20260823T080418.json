@@ -1,0 +1,93 @@
+{
+  "column_count": 18,
+  "columns": {
+    "athlete_id": "int64",
+    "first_name": "str",
+    "headshot_url": "str",
+    "height": "float64",
+    "home_city": "str",
+    "home_country": "str",
+    "home_county_fips": "float64",
+    "home_latitude": "float64",
+    "home_longitude": "float64",
+    "home_state": "str",
+    "jersey": "float64",
+    "last_name": "str",
+    "position": "str",
+    "recruit_ids": "float64",
+    "season": "int64",
+    "team": "str",
+    "weight": "float64",
+    "year": "int64"
+  },
+  "dataset_source": "cfbfastr:sportsdataverse/cfbfastR-data/rosters/csv/cfb_rosters_2024.csv",
+  "dataset_type": "rosters",
+  "duplicate_row_count": 0,
+  "generated_at": "2026-08-23T08:04:18.276481+00:00",
+  "league": "NCAAF",
+  "missingness_pct": {
+    "athlete_id": 0.0,
+    "first_name": 0.0,
+    "headshot_url": 0.0,
+    "height": 12.93,
+    "home_city": 13.29,
+    "home_country": 13.3,
+    "home_county_fips": 17.13,
+    "home_latitude": 17.13,
+    "home_longitude": 17.13,
+    "home_state": 13.9,
+    "jersey": 13.68,
+    "last_name": 0.0,
+    "position": 12.73,
+    "recruit_ids": 100.0,
+    "season": 0.0,
+    "team": 0.0,
+    "weight": 12.93,
+    "year": 0.0
+  },
+  "potential_leakage_columns": [],
+  "row_count": 22846,
+  "seasons_covered": [
+    2024
+  ],
+  "source_url": "https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/rosters/csv/cfb_rosters_2024.csv",
+  "target_columns_found": [],
+  "team_columns_found": [
+    "team"
+  ],
+  "team_name_anomalies": {
+    "team": []
+  },
+  "team_name_samples": {
+    "team": [
+      "Abilene Christian",
+      "Air Force",
+      "Akron",
+      "Alabama",
+      "Alabama A&M",
+      "Alabama State",
+      "Alcorn State",
+      "App State",
+      "Arizona",
+      "Arizona State",
+      "Arkansas",
+      "Arkansas State",
+      "Arkansas-Pine Bluff",
+      "Army",
+      "Auburn",
+      "Augustana University (SD)",
+      "Austin Peay",
+      "Ave Maria University",
+      "BYU",
+      "Ball State",
+      "Baylor",
+      "Bethune-Cookman",
+      "Black Hills State",
+      "Boise State",
+      "Boston College"
+    ]
+  },
+  "timestamp_columns_found": [],
+  "trust_notes": "License: Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use. 2016-2025 backfill for the TRAINING_READINESS_10Y phase.",
+  "trust_status": "trusted"
+}

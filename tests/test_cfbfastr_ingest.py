@@ -39,9 +39,12 @@ class CfbfastrSourcesRegistryTests(unittest.TestCase):
         self.assertEqual(raw["ncaaf"]["team_statistics"], [])
 
     def test_filters_by_dataset_type(self):
+        # 2016-2021 backfill (TRAINING_READINESS_10Y phase) -- PBP is capped
+        # at 2021 because cfbfastR-data has no 2022-2025 files upstream (a
+        # real, documented source gap, not a scoping choice).
         only_pbp = list(iter_cfbfastr_sources(dataset_type="play_by_play"))
-        self.assertEqual(len(only_pbp), 1)
-        self.assertIn("play_by_play", only_pbp[0].path)
+        self.assertEqual(len(only_pbp), 6)
+        self.assertTrue(all("play_by_play" in entry.path for entry in only_pbp))
 
 
 class IngestCfbfastrFileTests(unittest.TestCase):

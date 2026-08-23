@@ -1,0 +1,89 @@
+{
+  "column_count": 16,
+  "columns": {
+    "date_modified": "str",
+    "first_name": "str",
+    "full_name": "str",
+    "game_type": "str",
+    "gsis_id": "str",
+    "last_name": "str",
+    "position": "str",
+    "practice_primary_injury": "str",
+    "practice_secondary_injury": "str",
+    "practice_status": "str",
+    "report_primary_injury": "str",
+    "report_secondary_injury": "str",
+    "report_status": "str",
+    "season": "int64",
+    "team": "str",
+    "week": "int64"
+  },
+  "dataset_source": "nflverse:injuries/injuries_2024.csv",
+  "dataset_type": "injuries",
+  "duplicate_row_count": 0,
+  "generated_at": "2026-08-23T08:02:37.517427+00:00",
+  "league": "NFL",
+  "missingness_pct": {
+    "date_modified": 0.0,
+    "first_name": 0.0,
+    "full_name": 0.0,
+    "game_type": 0.0,
+    "gsis_id": 0.0,
+    "last_name": 0.0,
+    "position": 0.0,
+    "practice_primary_injury": 0.69,
+    "practice_secondary_injury": 92.86,
+    "practice_status": 0.0,
+    "report_primary_injury": 54.58,
+    "report_secondary_injury": 96.98,
+    "report_status": 54.48,
+    "season": 0.0,
+    "team": 0.0,
+    "week": 0.0
+  },
+  "potential_leakage_columns": [],
+  "row_count": 6215,
+  "seasons_covered": [
+    2024
+  ],
+  "source_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.csv",
+  "target_columns_found": [],
+  "team_columns_found": [
+    "team"
+  ],
+  "team_name_anomalies": {
+    "team": []
+  },
+  "team_name_samples": {
+    "team": [
+      "ARI",
+      "ATL",
+      "BAL",
+      "BUF",
+      "CAR",
+      "CHI",
+      "CIN",
+      "CLE",
+      "DAL",
+      "DEN",
+      "DET",
+      "GB",
+      "HOU",
+      "IND",
+      "JAX",
+      "KC",
+      "LA",
+      "LAC",
+      "LV",
+      "MIA",
+      "MIN",
+      "NE",
+      "NO",
+      "NYG",
+      "NYJ"
+    ]
+  },
+  "timestamp_columns_found": [],
+  "trust_notes": "License: CC-BY 4.0. 2016-2025 backfill for the TRAINING_READINESS_10Y phase (source has 2009-2025). Official weekly injury-report data, timestamped by report date -- safe for point-in-time features if gated on report date, not game date.",
+  "trust_status": "trusted"
+}

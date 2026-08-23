@@ -34,7 +34,7 @@ def quarantine_row(db_file: str, row: QuarantinedRow) -> None:
     with closing(sqlite3.connect(db_file)) as conn, conn:
         conn.execute(
             """
-            INSERT INTO quarantine (
+            INSERT OR IGNORE INTO quarantine (
                 quarantine_id, entity, league, reason, raw_source_file_id,
                 row_index, row_payload_json, quarantined_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -63,7 +63,7 @@ def quarantine_rows_batch(db_file: str, rows: list[QuarantinedRow]) -> None:
     with closing(sqlite3.connect(db_file)) as conn, conn:
         conn.executemany(
             """
-            INSERT INTO quarantine (
+            INSERT OR IGNORE INTO quarantine (
                 quarantine_id, entity, league, reason, raw_source_file_id,
                 row_index, row_payload_json, quarantined_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)

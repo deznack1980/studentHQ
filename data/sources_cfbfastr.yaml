@@ -6,75 +6,226 @@
 # own API is the better long-term primary -- schedules, team stats, rosters,
 # AND point-in-time rankings all in one place -- once a key is provisioned).
 #
-# Confirmed by directly listing the repo (github.com/sportsdataverse/cfbfastR-data)
-# rather than assumed: schedules/rosters/player_stats run through the 2025
-# season; play-by-play stops at the 2021 season (no 2022-2025 PBP in this
-# repo). That gap is real and is not filled by any entry below -- see
-# data/source_research.md and the ingestion report for how it's documented,
-# not silently worked around.
+# Widened in the TRAINING_READINESS_10Y phase to the bounded historical
+# target 2016-2025 inclusive for schedules/rosters/player_stats. 2026 is
+# deliberately NOT configured -- forward/out-of-sample validation only.
+#
+# Play-by-play is capped at 2016-2021: confirmed by directly listing the repo
+# (github.com/sportsdataverse/cfbfastR-data), cfbfastR-data has NO 2022-2025
+# PBP files at all -- this is a real, documented upstream coverage gap (see
+# docs/football_10y_coverage.md), not a scoping choice. 2022-2025 NCAAF PBP
+# and everything derived from it (team_game_stats) is UNAVAILABLE, not
+# fabricated or worked around.
 #
 # No team-game-stats dataset exists in this repo (only team metadata:
-# colors/logos). Team statistics for NCAAF must be derived from play-by-play
-# in the normalization phase (Priority 6), the same as the NFL plan.
+# colors/logos). Team statistics for NCAAF are derived from play-by-play in
+# normalization, same as the NFL plan.
 #
 # No rankings dataset exists in this repo at all. Point-in-time AP/Coaches/CFP
 # rankings require the CollegeFootballData.com API and a real API key --
 # not available in this environment. Left as an explicit gap (empty list
 # below), not fabricated or backfilled from a "current" endpoint.
 #
-# No NCAAF injuries source was found during Task A research either -- also
-# left explicit, not fabricated.
+# No NCAAF injuries/snap_counts/depth_charts/participation source was found
+# during Task A research either -- also left explicit, not fabricated.
 
 ncaaf:
   schedules_results:
     - repo: sportsdataverse/cfbfastR-data
-      path: schedules/csv/cfb_schedules_2025.csv
+      path: schedules/csv/cfb_schedules_2016.csv
       status: trusted
-      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use (see data/source_research.md)"
-      notes: >
-        2025 season only in this pass. Full backfill available back to 2001
-        via schedules/csv/cfb_schedules_{season}.csv.
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2017.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2018.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2019.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2020.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
     - repo: sportsdataverse/cfbfastR-data
       path: schedules/csv/cfb_schedules_2021.csv
       status: trusted
-      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use (see data/source_research.md)"
-      notes: >
-        Added specifically to overlap with play_by_play's most recent
-        available season (2021 -- see the play_by_play entry below) so
-        normalize_plays has real games to link against, instead of only
-        having 2025 schedules against 2021 plays with zero season overlap.
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2022.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2023.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2024.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: schedules/csv/cfb_schedules_2025.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
 
   play_by_play:
+    - repo: sportsdataverse/cfbfastR-data
+      path: pbp/parquet/play_by_play_2016.parquet
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2021 backfill -- 2022-2025 do not exist upstream in this repo (confirmed gap, see data/sources_cfbfastr.yaml header).
+    - repo: sportsdataverse/cfbfastR-data
+      path: pbp/parquet/play_by_play_2017.parquet
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2021 backfill -- 2022-2025 do not exist upstream in this repo (confirmed gap, see data/sources_cfbfastr.yaml header).
+    - repo: sportsdataverse/cfbfastR-data
+      path: pbp/parquet/play_by_play_2018.parquet
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2021 backfill -- 2022-2025 do not exist upstream in this repo (confirmed gap, see data/sources_cfbfastr.yaml header).
+    - repo: sportsdataverse/cfbfastR-data
+      path: pbp/parquet/play_by_play_2019.parquet
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2021 backfill -- 2022-2025 do not exist upstream in this repo (confirmed gap, see data/sources_cfbfastr.yaml header).
+    - repo: sportsdataverse/cfbfastR-data
+      path: pbp/parquet/play_by_play_2020.parquet
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2021 backfill -- 2022-2025 do not exist upstream in this repo (confirmed gap, see data/sources_cfbfastr.yaml header).
     - repo: sportsdataverse/cfbfastR-data
       path: pbp/parquet/play_by_play_2021.parquet
       status: trusted
       license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
-      notes: >
-        Most recent PBP season available in this repo is 2021 -- confirmed by
-        directly listing pbp/parquet/, which has no 2022-2025 files. This is
-        a real coverage gap in this fallback source, not a scoping choice;
-        the CFBD API (with a key) has current-season PBP via /plays.
+      notes: 2016-2021 backfill -- 2022-2025 do not exist upstream in this repo (confirmed gap, see data/sources_cfbfastr.yaml header).
 
   rosters:
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2016.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2017.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2018.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2019.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2020.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2021.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2022.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2023.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: rosters/csv/cfb_rosters_2024.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
     - repo: sportsdataverse/cfbfastR-data
       path: rosters/csv/cfb_rosters_2025.csv
       status: trusted
       license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
-      notes: >
-        2025 season only in this pass. Full backfill available back to 2004
-        via rosters/csv/cfb_rosters_{season}.csv.
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
 
   player_stats:
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2016.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2017.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2018.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2019.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2020.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2021.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2022.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2023.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
+    - repo: sportsdataverse/cfbfastR-data
+      path: player_stats/csv/player_stats_2024.csv
+      status: trusted
+      license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
     - repo: sportsdataverse/cfbfastR-data
       path: player_stats/csv/player_stats_2025.csv
       status: trusted
       license: "Same sportsdataverse/CFBD-derived ecosystem as nflverse; confirm exact license file before production use"
-      notes: >
-        2025 season only in this pass. Full backfill available back to 2014
-        via player_stats/csv/player_stats_{season}.csv.
+      notes: 2016-2025 backfill for the TRAINING_READINESS_10Y phase.
 
   team_statistics: []  # no raw source; derive from play_by_play in Priority 6 normalization
 
   rankings: []  # requires CFBD_API_KEY (not available); explicit gap, not fabricated
 
   injuries: []  # no reliable historical source found (Task A research); explicit gap, not fabricated
+
+  snap_counts: []  # UNAVAILABLE -- no source found (Task A research); explicit gap, not fabricated
+
+  depth_charts: []  # UNAVAILABLE -- no source found; explicit gap, not fabricated
+
+  participation: []  # UNAVAILABLE -- no source found; explicit gap, not fabricated

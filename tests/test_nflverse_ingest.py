@@ -31,9 +31,16 @@ class NflverseSourcesRegistryTests(unittest.TestCase):
             self.assertTrue(entry.source_url.endswith(entry.asset))
 
     def test_filters_by_dataset_type(self):
+        # 2016-2025 backfill (TRAINING_READINESS_10Y phase): one entry per
+        # season, not a single file, so this asserts the filter is correct
+        # rather than pinning a stale single-season count.
         only_pbp = list(iter_nflverse_sources(dataset_type="play_by_play"))
-        self.assertEqual(len(only_pbp), 1)
-        self.assertEqual(only_pbp[0].tag, "pbp")
+        self.assertEqual(len(only_pbp), 10)
+        self.assertTrue(all(entry.tag == "pbp" for entry in only_pbp))
+        self.assertEqual(
+            {entry.asset for entry in only_pbp},
+            {f"play_by_play_{season}.csv" for season in range(2016, 2026)},
+        )
 
 
 class IngestNflverseFileTests(unittest.TestCase):

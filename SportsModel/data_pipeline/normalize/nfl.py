@@ -375,27 +375,69 @@ def normalize_injuries(db_file: str, raw_csv_path: str) -> NormalizeSummary:
 
 
 def normalize_depth_charts(db_file: str, raw_csv_path: str) -> NormalizeSummary:
+    """nflverse depth_charts has two source schemas, confirmed by directly
+    reading both raw files:
+      - ESPN-sourced (2025+): has an exact per-snapshot `dt` timestamp --
+        used as-is, known_at_is_approximated=0.
+      - Legacy NFL Data Exchange (2016-2024, confirmed via column diff --
+        club_code/depth_position/depth_team/formation/season/week, no `dt`):
+        only (season, week) granularity, so known_at is approximated as the
+        start of that week (earliest kickoff among that week's games) --
+        same conservative, documented approach as normalize_injuries, and
+        the same known_at_is_approximated=1 flag."""
     raw_source_file_id = register_raw_source_file(db_file, raw_csv_path)
     df = pd.read_csv(raw_csv_path, low_memory=False)
+    is_legacy = "dt" not in df.columns
+
+    week_start: dict[tuple[int, int], str] = {}
+    if is_legacy:
+        with closing(sqlite3.connect(db_file)) as conn:
+            conn.row_factory = sqlite3.Row
+            for r in conn.execute(
+                "SELECT season, week, MIN(commence_time) AS earliest FROM games WHERE league_id = ? GROUP BY season, week",
+                (LEAGUE,),
+            ):
+                week_start[(r["season"], r["week"])] = r["earliest"]
 
     rows_to_insert = []
     team_rows: dict[str, tuple] = {}
     quarantined: list[QuarantinedRow] = []
 
     for idx, row in df.iterrows():
-        team, dt, gsis_id = row.get("team"), row.get("dt"), row.get("gsis_id")
-        if pd.isna(team) or pd.isna(dt):
-            quarantined.append(QuarantinedRow("depth_charts", LEAGUE, "missing_required_field",
-                                               raw_source_file_id, int(idx), row.to_dict()))
-            continue
-        team_id = nfl_team_id(str(team))
-        team_rows.setdefault(team_id, (team_id, LEAGUE, str(team), str(team)))
-        player_id = nfl_player_id(str(gsis_id)) if pd.notna(gsis_id) else None
-        rows_to_insert.append((
-            new_id(), LEAGUE, team_id, player_id, row.get("pos_grp"), row.get("pos_slot"),
-            None if pd.isna(row.get("pos_rank")) else int(row["pos_rank"]),
-            str(dt), raw_source_file_id, utc_now(),
-        ))
+        if is_legacy:
+            team, season, week = row.get("club_code"), row.get("season"), row.get("week")
+            gsis_id = row.get("gsis_id")
+            if pd.isna(team) or pd.isna(season) or pd.isna(week):
+                quarantined.append(QuarantinedRow("depth_charts", LEAGUE, "missing_required_field",
+                                                   raw_source_file_id, int(idx), row.to_dict()))
+                continue
+            known_at = week_start.get((int(season), int(week)))
+            if known_at is None:
+                quarantined.append(QuarantinedRow("depth_charts", LEAGUE, "no_games_found_for_week_to_anchor_known_at",
+                                                   raw_source_file_id, int(idx), {"season": season, "week": week}))
+                continue
+            team_id = nfl_team_id(str(team))
+            team_rows.setdefault(team_id, (team_id, LEAGUE, str(team), str(team)))
+            player_id = nfl_player_id(str(gsis_id)) if pd.notna(gsis_id) else None
+            rows_to_insert.append((
+                new_id(), LEAGUE, team_id, player_id, row.get("formation"), row.get("depth_position"),
+                None if pd.isna(row.get("depth_team")) else int(row["depth_team"]),
+                known_at, 1, raw_source_file_id, utc_now(),
+            ))
+        else:
+            team, dt, gsis_id = row.get("team"), row.get("dt"), row.get("gsis_id")
+            if pd.isna(team) or pd.isna(dt):
+                quarantined.append(QuarantinedRow("depth_charts", LEAGUE, "missing_required_field",
+                                                   raw_source_file_id, int(idx), row.to_dict()))
+                continue
+            team_id = nfl_team_id(str(team))
+            team_rows.setdefault(team_id, (team_id, LEAGUE, str(team), str(team)))
+            player_id = nfl_player_id(str(gsis_id)) if pd.notna(gsis_id) else None
+            rows_to_insert.append((
+                new_id(), LEAGUE, team_id, player_id, row.get("pos_grp"), row.get("pos_slot"),
+                None if pd.isna(row.get("pos_rank")) else int(row["pos_rank"]),
+                str(dt), 0, raw_source_file_id, utc_now(),
+            ))
 
     with closing(sqlite3.connect(db_file)) as conn, conn:
         conn.executemany(
@@ -409,7 +451,7 @@ def normalize_depth_charts(db_file: str, raw_csv_path: str) -> NormalizeSummary:
                 depth_chart_entry_id, league_id, team_id, player_id,
                 position_group, position_slot, depth_rank, known_at, known_at_is_approximated,
                 raw_source_file_id, normalized_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(team_id, player_id, position_slot, known_at) DO NOTHING
             """,
             rows_to_insert,
