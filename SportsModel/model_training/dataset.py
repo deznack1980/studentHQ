@@ -32,6 +32,13 @@ VALIDATION_SEASON = 2023
 FINAL_HOLDOUT_SEASON = 2024
 RESERVED_SEASON = 2025
 
+# Each league's raw source uses its own native season_type vocabulary, passed
+# through normalization unmapped: nflverse uses "REG" (postseason rounds get
+# their own codes: WC/DIV/CON/SB), cfbfastR uses "regular"/"postseason". This
+# maps league -> the token that means "regular season" in `games.season_type`
+# for that league, so a single query can stay correct across leagues.
+REGULAR_SEASON_TYPE: dict[str, str] = {"NFL": "REG", "NCAAF": "regular"}
+
 
 class HoldoutProtectionError(Exception):
     """Raised when code tries to load the 2024 final holdout without the
@@ -111,10 +118,10 @@ def _load_long_feature_rows(db_file: str, league: str, feature_set_version: str,
             FROM feature_store fs
             JOIN games g ON g.game_id = fs.target_game_id
             WHERE fs.league_id = ? AND fs.feature_set_version = ?
-              AND g.season IN ({placeholders}) AND g.season_type = 'REG'
+              AND g.season IN ({placeholders}) AND g.season_type = ?
               AND fs.feature_name NOT LIKE '%__missing_reason'
             """,
-            conn, params=(league, feature_set_version, *seasons),
+            conn, params=(league, feature_set_version, *seasons, REGULAR_SEASON_TYPE[league]),
         )
     return df
 
@@ -127,9 +134,9 @@ def _load_games(db_file: str, league: str, seasons: tuple[int, ...]) -> pd.DataF
             SELECT game_id, season, week, commence_time, home_team_id, away_team_id,
                    home_score, away_score
             FROM games
-            WHERE league_id = ? AND season IN ({placeholders}) AND season_type = 'REG'
+            WHERE league_id = ? AND season IN ({placeholders}) AND season_type = ?
             """,
-            conn, params=(league, *seasons),
+            conn, params=(league, *seasons, REGULAR_SEASON_TYPE[league]),
         )
     return games
 
