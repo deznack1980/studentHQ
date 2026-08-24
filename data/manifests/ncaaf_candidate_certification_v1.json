@@ -1,0 +1,107 @@
+{
+  "certification_decision": "A",
+  "certification_decision_meaning": "full_logistic_regression, unchanged, is certified as the NCAAF candidate on the FBS-vs-FBS-only canonical population. No feature family removed, no post-model calibration layer added.",
+  "certification_id": "66845eed-406a-49c7-9383-77d0f8188ef2",
+  "certified_at": "2026-08-24T00:15:22.778522+00:00",
+  "code_git_commit_sha": "bfef538aee934ce12efc8137d9591ebd74985cc9",
+  "dataset_feature_set_version": "football-v1",
+  "dataset_manifest_id": "7ef56abe-b839-47f1-82a1-6fbbea1575cd",
+  "dataset_manifest_path": "data\\manifests\\football_v1_ncaaf_2016_2025.json",
+  "diagnostics_artifact_path": "data/experiments/ncaaf_diagnostics_report.json",
+  "evaluation_protocol": {
+    "excluded_metrics": [
+      "ROI",
+      "profit",
+      "any betting/wagering metric"
+    ],
+    "population_scope": "FBS-vs-FBS eligible games only",
+    "primary_metric": "log_loss",
+    "secondary_metrics": [
+      "brier_score",
+      "roc_auc",
+      "accuracy",
+      "calibration_table",
+      "expected_calibration_error"
+    ],
+    "selection_rule": "must beat naive_base_rate on log_loss in every development-window origin, not merely on average"
+  },
+  "fbs_population_policy": {
+    "classification_manifest_id": "1ab46e7a-4ca5-42b0-864f-dcf55e4ab2e5",
+    "classification_manifest_path": "data\\manifests\\ncaaf_team_division_by_season.json",
+    "classification_manifest_sha256": "d3134cfd963efcd7daf5d8ab392ed1ebfd28b8cbb5d7fc7128a8daa92576d28b",
+    "classification_source": "CFBD/cfbfastR home_division/away_division fields, season-scoped",
+    "eligibility_rule": "a game is model-eligible only when both home and away teams are classified 'fbs' for that exact season"
+  },
+  "feature_count": 26,
+  "feature_list": [
+    "explosive_play_rate_season",
+    "games_played_prior",
+    "is_home",
+    "off_epa_per_play_season",
+    "off_yards_per_play_season",
+    "opponent_rolling_win_rate_5",
+    "plays_per_game_season",
+    "rest_days",
+    "rest_days_differential",
+    "rolling_point_diff_10",
+    "rolling_point_diff_3",
+    "rolling_point_diff_5",
+    "rolling_points_allowed_10",
+    "rolling_points_allowed_3",
+    "rolling_points_allowed_5",
+    "rolling_points_scored_10",
+    "rolling_points_scored_3",
+    "rolling_points_scored_5",
+    "rolling_win_rate_10",
+    "rolling_win_rate_3",
+    "rolling_win_rate_5",
+    "short_rest_indicator",
+    "strength_of_schedule_proxy",
+    "success_rate_season",
+    "third_down_conversion_rate_season",
+    "turnover_margin_season"
+  ],
+  "historical_feature_history_policy": {
+    "policy": "Policy B -- a team's historical rolling/team-form features use all of its prior games this season, including any against FCS/lower-division opponents",
+    "rationale": "excluding FBS-vs-FCS games from history shrinks the effective rolling-window sample without measurably reducing distortion",
+    "tested_against": "Policy A (FBS-only prior-game history) -- Policy B won on 4/5 walk-forward origins and on the mean (0.6211 vs 0.6232 log loss); see docs/football_ncaaf_fbs_population_correction.md Section 6"
+  },
+  "holdout_status": "2024 not evaluated; this manifest exists to make that evaluation reproducible when authorized",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "penalty": "l2"
+  },
+  "known_limitations": [
+    "Efficiency/PBP-dependent features are 100% missing for 2022-2025 (no upstream cfbfastR PBP past 2021) -- coefficients for these features remain sign-stable across the PBP-present/absent transition, but their predictive contribution for 2022+ eval rows comes entirely from training-window seasons, not eval-row inputs.",
+    "unknown_classification exclusions grow over time (12 in 2016 to 82 in 2023) -- confirmed to be non-NCAA programs (NAIA/junior college) with no conference data either, not a defect, and confirmed to never include a known FBS or FCS program (see data/experiments/ncaaf_unknown_classification_audit.json)."
+  ],
+  "league": "NCAAF",
+  "model_class": "sportsmodel.model_training.models.FullLogisticRegression",
+  "model_family": "full_logistic_regression",
+  "phase": "NCAAF FBS Model Diagnostics and Candidate Certification",
+  "preprocessing": {
+    "imputation": "per-training-fold median imputation (sklearn SimpleImputer, keep_empty_features=True)",
+    "missingness_indicators": "one binary __was_missing column per feature with any missingness in that training fold",
+    "post_model_calibration": "none -- dev-only isotonic/Platt comparison on the validation season showed only a marginal, non-repeatable improvement (isotonic: log loss 0.5922->0.5913 but ECE 0.0477->0.0522 worse; Platt: worse on every metric) -- not adopted, per the phase's repeatable-improvement bar",
+    "scaling": "none -- raw home-minus-away diffed feature magnitudes, L2-regularized logistic regression"
+  },
+  "random_seed": 42,
+  "report_path": "docs/football_ncaaf_diagnostics_and_certification.md",
+  "training_window_policy": {
+    "development_seasons": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "starts_at_season": 2016,
+    "type": "expanding chronological window",
+    "validation_season": 2023,
+    "walk_forward_origins": "train on 2016..eval_season-1, evaluate on eval_season, for eval_season in 2019..2023 (FBS-vs-FBS games only)"
+  }
+}

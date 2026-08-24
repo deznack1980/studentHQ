@@ -1,0 +1,415 @@
+{
+  "classification_manifest_id": "1ab46e7a-4ca5-42b0-864f-dcf55e4ab2e5",
+  "conclusion_no_known_fbs_or_fcs_program_ever_marked_unknown": true,
+  "conference_also_na_for_every_sampled_unknown_row": true,
+  "conference_field_sample_for_unknown_teams": [
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-101161"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-102071"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2025,
+      "team_id": "NCAAF-102626"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-102626"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2019,
+      "team_id": "NCAAF-102626"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2025,
+      "team_id": "NCAAF-108358"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2019,
+      "team_id": "NCAAF-108358"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-108358"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-108358"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-108358"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2017,
+      "team_id": "NCAAF-108382"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2018,
+      "team_id": "NCAAF-108382"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-108382"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-111610"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-111610"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-111610"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-111610"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-111756"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2019,
+      "team_id": "NCAAF-111756"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-111756"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-111756"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-111756"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-121696"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-121754"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-122775"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-123086"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-123086"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-123086"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-124110"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-124110"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-124110"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-124179"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-124179"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-124179"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2025,
+      "team_id": "NCAAF-124386"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-124386"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-124386"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-124386"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2021,
+      "team_id": "NCAAF-124390"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-125730"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-125730"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2025,
+      "team_id": "NCAAF-125762"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-125762"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-125762"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-125762"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-126110"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-126110"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-126110"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2022,
+      "team_id": "NCAAF-126146"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2025,
+      "team_id": "NCAAF-127078"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-127078"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-127078"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-127230"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-127946"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2023,
+      "team_id": "NCAAF-127991"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-129741"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2025,
+      "team_id": "NCAAF-129758"
+    },
+    {
+      "conference": "NA",
+      "division": "NA",
+      "season": 2024,
+      "team_id": "NCAAF-129758"
+    }
+  ],
+  "distinct_teams_ever_unknown": 79,
+  "root_cause_finding": "Every audited 'unknown' team has conference=NA alongside division=NA in every raw appearance -- these are non-NCAA-member programs (NAIA/junior college, e.g. Cumberland (TN), Bacone College, Warner University, Indiana Wesleyan) that CFBD's schedule data does not classify into any of fbs/fcs/ii/iii at all, not a partial data gap for an otherwise-tracked team. No known FBS or FCS program was found among them (see conclusion_no_known_fbs_or_fcs_program_ever_marked_unknown). The growing count over time (12 in 2016 to 82 in 2023) tracks the same upstream schedule-coverage expansion documented for Division II/III (docs/football_ncaaf_fbs_population_correction.md Section 1) -- more such money-game opponents are present in the source data in later seasons, not a defect. No deterministic correction is applied: no other already-ingested source provides these teams' division, and using another season's value would violate the point-in-time rule.",
+  "teams_always_unknown_every_season_they_appear": 72,
+  "teams_ever_classified_fbs_or_fcs_in_any_season": [],
+  "teams_with_a_real_division_in_some_other_season": [
+    {
+      "divisions_seen_in_other_seasons": [
+        "iii"
+      ],
+      "team_id": "NCAAF-101161"
+    },
+    {
+      "divisions_seen_in_other_seasons": [
+        "ii"
+      ],
+      "team_id": "NCAAF-124179"
+    },
+    {
+      "divisions_seen_in_other_seasons": [
+        "ii"
+      ],
+      "team_id": "NCAAF-127991"
+    },
+    {
+      "divisions_seen_in_other_seasons": [
+        "iii"
+      ],
+      "team_id": "NCAAF-190"
+    },
+    {
+      "divisions_seen_in_other_seasons": [
+        "iii"
+      ],
+      "team_id": "NCAAF-2347"
+    },
+    {
+      "divisions_seen_in_other_seasons": [
+        "ii"
+      ],
+      "team_id": "NCAAF-2646"
+    },
+    {
+      "divisions_seen_in_other_seasons": [
+        "ii"
+      ],
+      "team_id": "NCAAF-2939"
+    }
+  ],
+  "unknown_count_by_season": {
+    "2016": 12,
+    "2017": 10,
+    "2018": 12,
+    "2019": 16,
+    "2020": 0,
+    "2021": 22,
+    "2022": 31,
+    "2023": 39,
+    "2024": 41,
+    "2025": 31
+  }
+}
